@@ -1090,8 +1090,8 @@
     .guardio-metric-pulso {
       animation: reboteSeleccionBoton 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-  </style>
-  
+
+  </style>  
 </head>
 <body id="app-body">
 
@@ -2431,40 +2431,6 @@ function copiarResultado() {
   });
 }
 
-  
-  // POSTITS
-  let postits = JSON.parse(localStorage.getItem('perrito_postits')) || [];
-
-  function renderizarPostits() {
-    const board = document.getElementById('notesBoard');
-    board.innerHTML = '';
-    postits.forEach((txt, idx) => {
-      const p = document.createElement('div');
-      p.className = 'postit';
-      p.innerHTML = `
-        <span class="postit-del" onclick="eliminarPostit(${idx})">&times;</span>
-        <textarea onchange="actualizarPostit(${idx}, this.value)">${txt}</textarea>
-      `;
-      board.appendChild(p);
-    });
-  }
-
-  function agregarPostit() {
-    postits.push("Nota rápida...");
-    localStorage.setItem('perrito_postits', JSON.stringify(postits));
-    renderizarPostits();
-  }
-
-  function actualizarPostit(idx, val) {
-    postits[idx] = val;
-    localStorage.setItem('perrito_postits', JSON.stringify(postits));
-  }
-
-  function eliminarPostit(idx) {
-    postits.splice(idx, 1);
-    localStorage.setItem('perrito_postits', JSON.stringify(postits));
-    renderizarPostits();
-  }
 
   // Inicialización
   renderizarLista(usuarios);
@@ -2752,213 +2718,7 @@ const paletas = [
         document.head.appendChild(style);
     })();
   
-  // ==========================================
-    // NOTAS (POST-ITS) CON BOTÓN DE GUARDADO EN LA NUBE
-    // ==========================================
-    let notasGlobales = JSON.parse(localStorage.getItem('perrito_notas')) || [
-        { id: 1, texto: "Turno / Pendientes generales", color: "yellow" },
-        { id: 2, texto: "Cuentas o notas importantes", color: "blue" }
-    ];
-
-    async function cargarNotasNube() {
-        try {
-            const res = await fetch(API_URL + "?action=get_notes");
-            const data = await res.json();
-            if (data && Array.isArray(data) && data.length > 0) {
-                notasGlobales = data;
-                localStorage.setItem('perrito_notas', JSON.stringify(notasGlobales));
-                renderizarNotas();
-            }
-        } catch (e) {
-            renderizarNotas();
-        }
-    }
-
-function renderizarNotas() {
-    const board = document.getElementById('notesBoard');
-    if (!board) return;
-    board.innerHTML = '';
-    notasGlobales.forEach((n, idx) => {
-        const div = document.createElement('div');
-        div.className = `postit ${n.color || 'yellow'}`;
-        div.innerHTML = `
-            <span class="postit-del" onclick="eliminarPostit(${idx})">×</span>
-            <textarea oninput="actualizarTextoLocal(${idx}, this.value)" placeholder="Escribe aquí...">${n.texto || ''}</textarea>
-        `;
-        board.appendChild(div);
-    });
-}
-
-    function actualizarTextoLocal(idx, texto) {
-        notasGlobales[idx].texto = texto;
-        localStorage.setItem('perrito_notas', JSON.stringify(notasGlobales));
-    }
-
-function agregarPostit() {
-    const colores = ['yellow', 'blue', 'pink', 'green'];
-    const colorActual = colores[notasGlobales.length % colores.length];
-    
-    notasGlobales.push({
-        id: Date.now(),
-        texto: "",
-        color: colorActual
-    });
-    
-    localStorage.setItem('perrito_notas', JSON.stringify(notasGlobales));
-    renderizarNotas();
-}
-
-    function eliminarPostit(idx) {
-        notasGlobales.splice(idx, 1);
-        localStorage.setItem('perrito_notas', JSON.stringify(notasGlobales));
-        renderizarNotas();
-    }
-
-    async function guardarNotasEnNube() {
-        const btn = document.getElementById('btnSaveNotes');
-        const textoOriginal = btn ? btn.innerHTML : '';
-        if (btn) {
-            btn.innerHTML = "⏳ Guardando...";
-            btn.disabled = true;
-        }
-
-        try {
-            await fetch(API_URL, {
-                method: "POST",
-                body: JSON.stringify({ action: "save_notes", notes: notasGlobales })
-            });
-            if (btn) btn.innerHTML = "✅ ¡Guardado!";
-        } catch(e) {
-            if (btn) btn.innerHTML = "❌ Error";
-        }
-
-        setTimeout(() => {
-            if (btn) {
-                btn.innerHTML = textoOriginal;
-                btn.disabled = false;
-            }
-        }, 2000);
-    }
-
-    // Cargar notas al abrir la app
-    cargarNotasNube();
-
-  
-  // --- LÓGICA DEL JUEGO TIRO AL BLANCO ---
-  const enemigosGuardia = [
-    "📋 Nota sin Firma",
-    "📋 Ubi del Sub",
-    "📞 MIP de pedia",
-    "💉 Foleos",
-    "🧪 Labs perdidos",
-    "💻 SIPEM MALO",
-    "📞 Interconsulta",
-    "🍕 Que dieron de comer",
-    "📞 MIP de UCI",
-    "📋 Alta del bebe",
-    "💉 Gaso Difícil",
-    "🍕 Pizza Fría",
-    "📄 Indicas",
-    "📄 La nota",
-    "📞 MIP a Laboor",
-  ];
-
-  let targetPuntos = 0;
-  let targetRecord = localStorage.getItem('perrito_target_record') || 0;
-  let targetVelocidad = 1200;
-  let targetTimer = null;
-
-  const elHighScore = document.getElementById('targetHighScore');
-  if (elHighScore) elHighScore.textContent = targetRecord;
-
-  function moverTarget() {
-    const area = document.getElementById('targetArea');
-    const item = document.getElementById('targetItem');
-    if (!area || !item) return;
-
-    const maxX = area.clientWidth - item.clientWidth - 10;
-    const maxY = area.clientHeight - item.clientHeight - 10;
-
-    const randomX = Math.max(5, Math.floor(Math.random() * maxX));
-    const randomY = Math.max(5, Math.floor(Math.random() * maxY));
-
-    item.style.left = `${randomX}px`;
-    item.style.top = `${randomY}px`;
-  }
-
-  function impactoTarget(event) {
-    event.stopPropagation();
-    targetPuntos += 10;
-    document.getElementById('targetScore').textContent = targetPuntos;
-
-    if (targetPuntos > targetRecord) {
-      targetRecord = targetPuntos;
-      localStorage.setItem('perrito_target_record', targetRecord);
-      document.getElementById('targetHighScore').textContent = targetRecord;
-    }
-
-    const item = document.getElementById('targetItem');
-    const enemigoRandom = enemigosGuardia[Math.floor(Math.random() * enemigosGuardia.length)];
-    item.textContent = enemigoRandom;
-
-    if (targetVelocidad > 400) {
-      targetVelocidad -= 50;
-      clearInterval(targetTimer);
-      targetTimer = setInterval(moverTarget, targetVelocidad);
-    }
-
-    moverTarget();
-  }
-
-  function reiniciarJuegoTarget() {
-    targetPuntos = 0;
-    targetVelocidad = 1200;
-    document.getElementById('targetScore').textContent = 0;
-    clearInterval(targetTimer);
-    moverTarget();
-    targetTimer = setInterval(moverTarget, targetVelocidad);
-  }
-
-  targetTimer = setInterval(moverTarget, targetVelocidad);
-</script>
-
-   
-<script>
-
-  //AGREGAR CUENTAS DESPLEGABLE
-function copiarTextoConversor() {
-    const txt = document.getElementById('textoConversor');
-    if (!txt || !txt.value) return;
-    
-    // Buscamos el botón de copiar dentro del cuadro
-    const btn = event.target;
-    const textoOriginal = btn.textContent;
-    
-    txt.select();
-    navigator.clipboard.writeText(txt.value).then(() => {
-        // Cambiamos el texto y estilo del botón temporalmente
-        btn.classList.add('btn-copiado');
-        btn.textContent = '✓ ¡Copiado!';
-        
-        setTimeout(() => {
-            btn.classList.remove('btn-copiado');
-            btn.textContent = textoOriginal;
-        }, 1200);
-    });
-}
-function toggleAgregarCuenta() {
-  const contenido = document.getElementById('contenidoAgregarCuenta');
-  const flecha = document.getElementById('flechaAgregarCuenta');
-  if (!contenido) return;
-
-  const estaOculto = contenido.style.display === 'none';
-  contenido.style.display = estaOculto ? 'block' : 'none';
-  if (flecha) {
-    flecha.textContent = estaOculto ? '▾' : '▸';
-  }
-}
-
-
+ 
 // MAYUSCULAS
 
 function convertirTexto(modo) {
@@ -3013,89 +2773,6 @@ function copiarTextoConversor() {
 }
 
 
-
-let tiroCombo = 1;
-let ultimoImpactoMs = 0;
-let arenaTiroNoche = false;
-
-const BLANCOS_GUARDIA = [
-  { texto: "📋 Nota sin Firma", bg: "linear-gradient(135deg, #EF4444, #DC2626)" },
-  { texto: "🚨 Pendiente Urgente", bg: "linear-gradient(135deg, #F97316, #EA580C)" },
-  { texto: "☕ Café Frío", bg: "linear-gradient(135deg, #8B5CF6, #6D28D9)" },
-  { texto: "🔔 Interconsulta", bg: "linear-gradient(135deg, #EC4899, #DB2777)" }
-];
-
-function toggleTiroBlanco() {
-  const cont = document.getElementById("contenidoTiroBlanco");
-  const flecha = document.getElementById("flechaTiroBlanco");
-  if (!cont) return;
-
-  const estaOculto = cont.style.display === "none" || !cont.style.display;
-  cont.style.display = estaOculto ? "block" : "none";
-  if (flecha) {
-    flecha.textContent = estaOculto ? "▾" : "▸";
-  }
-}
-
-function alternarArenaNocheTiro() {
-  arenaTiroNoche = !arenaTiroNoche;
-  const arena = document.getElementById("targetArea");
-  if (arena) arena.classList.toggle("noche", arenaTiroNoche);
-}
-
-function moverMiraTiro(e) {
-  const arena = document.getElementById("targetArea");
-  const mira = document.getElementById("tiroMira");
-  if (!arena || !mira) return;
-
-  const rect = arena.getBoundingClientRect();
-  mira.style.left = `${e.clientX - rect.left}px`;
-  mira.style.top = `${e.clientY - rect.top}px`;
-  mira.classList.add("activa");
-}
-
-function ocultarMiraTiro() {
-  const mira = document.getElementById("tiroMira");
-  if (mira) mira.classList.remove("activa");
-}
-
-function mostrarPopupTiro(clientX, clientY, texto) {
-  const arena = document.getElementById("targetArea");
-  if (!arena) return;
-
-  const rect = arena.getBoundingClientRect();
-  const pop = document.createElement("span");
-  pop.className = "tiro-popup";
-  pop.textContent = texto;
-  pop.style.left = `${Math.max(24, Math.min(rect.width - 24, clientX - rect.left))}px`;
-  pop.style.top = `${Math.max(20, Math.min(rect.height - 16, clientY - rect.top))}px`;
-  arena.appendChild(pop);
-  setTimeout(() => pop.remove(), 750);
-}
-
-// Mejora visual al hacer clic o tocar el blanco
-document.addEventListener("click", (e) => {
-  const item = e.target.closest("#targetItem");
-  if (!item) return;
-
-  const ahora = Date.now();
-  tiroCombo = (ahora - ultimoImpactoMs < 1800) ? Math.min(5, tiroCombo + 1) : 1;
-  ultimoImpactoMs = ahora;
-
-  const comboEl = document.getElementById("tiroComboBadge");
-  if (comboEl) comboEl.textContent = `⚡ Combo x${tiroCombo}`;
-
-  const blanco = BLANCOS_GUARDIA[Math.floor(Math.random() * BLANCOS_GUARDIA.length)];
-  item.textContent = blanco.texto;
-  item.style.background = blanco.bg;
-  item.classList.remove("acertado");
-  void item.offsetWidth;
-  item.classList.add("acertado");
-  setTimeout(() => item.classList.remove("acertado"), 160);
-
-  mostrarPopupTiro(e.clientX || 120, e.clientY || 80, tiroCombo > 1 ? `💥 x${tiroCombo}!` : "🎯 ¡Blanco!");
-});
-
 function limpiarBusquedaCuentas() {
   const input = document.getElementById("searchInput");
   if (!input) return;
@@ -3121,7 +2798,6 @@ function normalizarTextoBuscador(str) {
     .toLowerCase()
     .trim();
 }
-
 
 
 function limpiarTextoConversor() {
