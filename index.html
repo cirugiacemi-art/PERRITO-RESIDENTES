@@ -2797,66 +2797,66 @@ const cuentasMedicos = {
     // ==========================================
     (function aplicarPaletaDiariaCoordinada() {
 const paletas = [
-  // 01. Azul Quirúrgico (Scrub) + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0c4a6e, #0284c7, #ffffff, #0369a1, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0f172a" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 02. Azul Cobalto + Header Azul Quirúrgico Profundo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1e3a8a, #2563eb, #ffffff, #1d4ed8, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 03. Azul Acero / Cian Clínico + Header Azul Zafiro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #164e63, #0891b2, #ffffff, #155e75, #22d3ee)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0c4a6e" , titleColor : "#ffffff" , primary : "#0891b2" } ,
-// 04. Azul Medianoche + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #172554, #1d4ed8, #ffffff, #1e40af, #93c5fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1d4ed8" , titleColor : "#ffffff" , primary : "#1e40af" } ,
-// 05. Azul Petrol / Quirófano + Header Azul Marino Oscuro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #082f49, #0369a1, #ffffff, #075985, #7dd3fc)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#082f49" , titleColor : "#ffffff" , primary : "#0369a1" } ,
-// 06. Azul Zafiro Intenso + Header Azul Real + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1e40af, #3b82f6, #ffffff, #1d4ed8, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#172554" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 07. Azul Celeste Quirúrgico + Header Azul Cobalto Oscuro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0369a1, #0ea5e9, #ffffff, #0284c7, #7dd3fc)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0c4a6e" , titleColor : "#ffffff" , primary : "#0ea5e9" } ,
-// 08. Azul Pizarra Clínico + Header Azul Acero + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0f172a, #1e40af, #ffffff, #1e3a8a, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 09. Azul Turquesa Quirófano + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #155e75, #06b6d4, #ffffff, #0891b2, #67e8f9)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0f172a" , titleColor : "#ffffff" , primary : "#0891b2" } ,
-// 10. Azul Royal Quirúrgico + Header Azul Medianoche + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1d4ed8, #3b82f6, #ffffff, #2563eb, #93c5fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#172554" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 11. Azul Scrub Clásico + Header Azul Zafiro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0c4a6e, #0ea5e9, #ffffff, #0284c7, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0369a1" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 12. Azul Abismo Clínico + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #082f49, #2563eb, #ffffff, #0369a1, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e40af" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 13. Azul Cian Profundo + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #164e63, #0284c7, #ffffff, #0891b2, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#082f49" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 14. Azul Eléctrico Quirúrgico + Header Azul Profundo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1e3a8a, #3b82f6, #ffffff, #2563eb, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0f172a" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 15. Azul Oceánico Clínico + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #075985, #0ea5e9, #ffffff, #0369a1, #7dd3fc)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 16. Azul Marino Hospitalario + Header Azul Zafiro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0f172a, #2563eb, #ffffff, #1d4ed8, #93c5fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0369a1" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 17. Azul Glaciar Quirófano + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0369a1, #38bdf8, #ffffff, #0284c7, #bae6fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#082f49" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 18. Azul Cobalto Clínico + Header Azul Acero + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #172554, #0284c7, #ffffff, #1e40af, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0c4a6e" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 19. Azul Cerúleo Quirúrgico + Header Azul Medianoche + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0284c7, #38bdf8, #ffffff, #0ea5e9, #7dd3fc)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#172554" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 20. Azul Tinta Quirúrgica + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0f172a, #0369a1, #ffffff, #1e3a8a, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1d4ed8" , titleColor : "#ffffff" , primary : "#1e40af" } ,
-// 21. Azul Agua Quirúrgica + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #155e75, #0ea5e9, #ffffff, #0891b2, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0f172a" , titleColor : "#ffffff" , primary : "#0891b2" } ,
-// 22. Azul Zafiro Quirófano + Header Azul Profundo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1e40af, #0284c7, #ffffff, #2563eb, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#082f49" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 23. Azul Cielo Clínico + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0369a1, #60a5fa, #ffffff, #0284c7, #93c5fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 24. Azul Profundo Quirúrgico + Header Azul Zafiro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #082f49, #1d4ed8, #ffffff, #075985, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0369a1" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 25. Azul Acero Quirófano + Header Azul Medianoche + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0c4a6e, #2563eb, #ffffff, #0369a1, #93c5fd)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#172554" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 26. Azul Cian Clínico + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #164e63, #38bdf8, #ffffff, #0891b2, #7dd3fc)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#0891b2" } ,
-// 27. Azul Noche Quirúrgica + Header Azul Zafiro + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #172554, #2563eb, #ffffff, #1e40af, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0284c7" , titleColor : "#ffffff" , primary : "#1d4ed8" } ,
-// 28. Azul Scrub Profundo + Header Azul Marino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #075985, #0284c7, #ffffff, #0369a1, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#0f172a" , titleColor : "#ffffff" , primary : "#0284c7" } ,
-// 29. Azul Cobalto Brillante + Header Azul Profundo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #1d4ed8, #0ea5e9, #ffffff, #2563eb, #38bdf8)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#082f49" , titleColor : "#ffffff" , primary : "#2563eb" } ,
-// 30. Azul Quirúrgico Completo + Header Azul Cobalto + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #0c4a6e, #2563eb, #ffffff, #0284c7, #60a5fa)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#1e3a8a" , titleColor : "#ffffff" , primary : "#0284c7" } ,
+ // 01. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 02. Fondo Rojo Navidad + Header Verde Pino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 03. Fondo Verde Esmeralda + Header Rojo Carmesí + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 04. Fondo Rojo Vino + Header Dorado Navideño + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #450a0a, #b91c1c, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#d97706" } ,
+// 05. Fondo Verde Pino + Header Dorado Brillante + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #14532d, #15803d, #ffffff, #166534, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#d97706" , titleColor : "#ffffff" , primary : "#b45309" } ,
+// 06. Fondo Rojo Muérdago + Header Verde Bosque + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #b91c1c, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 07. Fondo Verde Menta Invernal + Header Rojo Navidad + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #065f46, #34d399, #ffffff, #059669, #a7f3d0)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 08. Fondo Dorado Champán + Header Rojo Carmesí + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #78350f, #f59e0b, #ffffff, #b45309, #fde047)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 09. Fondo Verde Abeto + Header Rojo Acebo + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #052e16, #15803d, #ffffff, #166534, #86efac)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b91c1c" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 10. Fondo Rojo Cereza Navideño + Header Verde Esmeralda + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #e11d48, #ffffff, #9f1239, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#047857" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 11. Fondo Verde Jade Invernal + Header Rojo Vino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #064e3b, #059669, #ffffff, #047857, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#7f1d1d" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 12. Fondo Rojo Navidad Clásico + Header Verde Bosque + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #b91c1c, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 13. Fondo Dorado Festivo + Header Verde Pino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #78350f, #eab308, #ffffff, #ca8a04, #fef08a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 14. Fondo Verde Bosque + Header Rojo Carmesí + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #15803d, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 15. Fondo Rojo Carmesí + Header Verde Menta + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #be123c, #fda4af)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#065f46" , titleColor : "#ffffff" , primary : "#059669" } ,
+// 16. Fondo Verde Pino + Header Rojo Navidad + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #166534, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#ef4444" } ,
+// 17. Fondo Rojo Acebo + Header Dorado Navideño + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #991b1b, #dc2626, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#f59e0b" } ,
+// 18. Fondo Verde Esmeralda + Header Dorado Festivo + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #059669, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#ca8a04" , titleColor : "#ffffff" , primary : "#eab308" } ,
+// 19. Fondo Rojo Navidad + Header Verde Esmeralda + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #ef4444, #ffffff, #991b1b, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#047857" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 20. Fondo Verde Bosque + Header Dorado Brillante + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #052e16, #15803d, #ffffff, #14532d, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#d97706" , titleColor : "#ffffff" , primary : "#f59e0b" } ,
+// 21. Fondo Rojo Vino + Header Verde Bosque + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #991b1b, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 22. Fondo Dorado Ámbar + Header Rojo Navidad + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #78350f, #f59e0b, #ffffff, #d97706, #fde68a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 23. Fondo Verde Menta + Header Verde Pino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #10b981, #a7f3d0)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 24. Fondo Rojo Carmesí + Header Rojo Vino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #e11d48, #ffffff, #b91c1c, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#450a0a" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 25. Fondo Verde Pino + Header Verde Bosque + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #14532d, #10b981, #ffffff, #15803d, #86efac)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 26. Fondo Rojo Navidad + Header Dorado Navideño + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #dc2626, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#d97706" } ,
+// 27. Fondo Verde Esmeralda + Header Rojo Navidad + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #047857, #34d399, #ffffff, #065f46, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 28. Fondo Dorado Navideño + Header Verde Bosque + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #92400e, #f59e0b, #ffffff, #b45309, #fef08a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 29. Fondo Rojo Acebo + Header Verde Pino + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 30. Fondo Verde Bosque + Header Rojo Carmesí + Detalles Blanco Brillante
+{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #15803d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#15803d" } ,
  ];
 
         // Calcular día del año (1-366)
