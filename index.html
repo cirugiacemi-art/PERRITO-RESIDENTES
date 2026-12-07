@@ -302,42 +302,6 @@
       color: #A16207;
     }
 
-/* Contenedor y estilo base de botones de filtro por especialidad */
-.filtro-especialidades {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.btn-filtro-esp {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px !important;
-  border-radius: 999px !important;
-  border: 1.5px solid #CBD5E1 !important;
-  background-color: #F8FAFC !important;
-  color: #1E293B !important;
-  font-size: 0.72rem !important;
-  font-weight: 800 !important;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
-}
-
-.btn-filtro-esp:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.04);
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
-}
-
-.btn-filtro-esp.activo {
-  outline: 2.5px solid var(--primary-dark, #1D4ED8);
-  outline-offset: 1px;
-  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
-}
-
 /* Insignias de color por especialidad en tarjetas de cuenta */
 .badge-esp {
   display: inline-flex;
@@ -349,17 +313,16 @@
   font-weight: 800;
   margin-left: 6px;
   vertical-align: middle;
-  border: 1px solid transparent;
 }
 
-/* 1. CIRUGIA - Azul marino (prioritario) */
+/* CIRUGIA - Azul marino */
 .btn-filtro-esp[data-esp="CIRUGIA"],
 .badge-esp.esp-CIRUGIA {
   background-color: #1E3A8A !important;
   color: #FFFFFF !important;
   border-color: #172554 !important;
 }
-
+    
 /* GYO - Rosado */
 .btn-filtro-esp[data-esp="GYO"],
 .badge-esp.esp-GYO {
@@ -1282,6 +1245,112 @@ div[class*="postit-green"] {
   animation: reboteSeleccionBoton 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Contenedor y estilo base de botones de filtro por especialidad */
+.filtro-especialidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.btn-filtro-esp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-filtro-esp:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.btn-filtro-esp.activo {
+  outline: 2.5px solid var(--primary-dark, #1D4ED8);
+  outline-offset: 1px;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+}
+
+/* Insignias de color por especialidad en tarjetas de cuenta */
+.badge-esp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  margin-left: 6px;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+
+/* 1. CIRUGIA - Azul marino (prioritario) */
+.btn-filtro-esp[data-esp="CIRUGIA"],
+.badge-esp.esp-CIRUGIA {
+  background-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+  border-color: #172554 !important;
+}
+
+/* GYO - Rosado */
+.btn-filtro-esp[data-esp="GYO"],
+.badge-esp.esp-GYO {
+  background-color: #FCE7F3 !important;
+  color: #9D174D !important;
+  border-color: #EC4899 !important;
+}
+
+/* MI - Azul celeste */
+.btn-filtro-esp[data-esp="MI"],
+.badge-esp.esp-MI {
+  background-color: #E0F2FE !important;
+  color: #0369A1 !important;
+  border-color: #0EA5E9 !important;
+}
+
+/* TYO - Rojo */
+.btn-filtro-esp[data-esp="TYO"],
+.badge-esp.esp-TYO {
+  background-color: #FEE2E2 !important;
+  color: #B91C1C !important;
+  border-color: #EF4444 !important;
+}
+
+/* URG - Rojo sangre */
+.btn-filtro-esp[data-esp="URG"],
+.badge-esp.esp-URG {
+  background-color: #FCA5A5 !important;
+  color: #7F1D1D !important;
+  border-color: #991B1B !important;
+}
+
+/* PEDIA - Amarillo */
+.btn-filtro-esp[data-esp="PEDIA"],
+.badge-esp.esp-PEDIA {
+  background-color: #FEF08A !important;
+  color: #854D0E !important;
+  border-color: #EAB308 !important;
+}
+
+/* APOYO - Médicos de Apoyo */
+.btn-filtro-esp[data-esp="APOYO"],
+.badge-esp.esp-APOYO {
+  background-color: #EDE9FE !important;
+  color: #5B21B6 !important;
+  border-color: #8B5CF6 !important;
+}    
+
   </style>
   
 </head>
@@ -1466,6 +1535,9 @@ div[class*="postit-green"] {
           </div>
         </div>
 
+
+ </div>
+    
 
 <script>
 
@@ -2797,7 +2869,7 @@ const cuentasMedicos = {
     // ==========================================
     (function aplicarPaletaDiariaCoordinada() {
 const paletas = [
- // 01. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
+// 01. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
 { bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
 // 02. Fondo Rojo Navidad + Header Verde Pino + Detalles Blanco Brillante
 { bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
