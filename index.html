@@ -1359,86 +1359,77 @@ div[class*="postit-green"] {
     
    </div> 
 
-  
-<!-- COLUMNA 3: Laboratorios y Post-its -->
-  <div class="column">
-    
-    <div class="card lab-analizador-card">
-      <div class="card-title lab-analizador-titulo">
-        <span>🧪 Procesador de Laboratorios</span>
-        <span id="labEstadoBadge" class="lab-estado-badge">
-          <span class="lab-led"></span>
-          <span id="labEstadoTexto">READY</span>
-        </span>
-      </div>
+<!-- COLUMNA 3: Laboratorios y Conversor de Texto -->
+<div class="column">
 
-      <textarea
-        id="labInput"
-        class="lab-input-muestra"
-        placeholder="Ejemplo: Hemoglobina 10.8 Leucocitos..."
-        onfocus="this.value='';"
-        oninput="procesarLaboratorios(); actualizarEstadoLab();"
-      ></textarea>
-
-      <label class="lab-etiqueta-salida">Resultado:</label>
-      <div class="lab-result lab-output-cientifico" id="labOutput">Esperando datos...</div>
-
-      <div class="lab-acciones-fila">
-        <button type="button" id="btnCopiarLab" class="lab-btn-accion lab-btn-copiar" onclick="animarYEjecutar(this, () => copiarResultadoConCheck(this))">
-          Copiar Formato
-        </button>
-        <button type="button" class="lab-btn-accion lab-btn-limpiar" onclick="animarYEjecutar(this, () => { limpiarResultadoLaboratorios(); actualizarEstadoLab(); })">
-          Limpiar
-        </button>
-      </div>
+  <div class="card lab-analizador-card">
+    <div class="card-title lab-analizador-titulo">
+      <span>🧪 Procesador de Laboratorios</span>
+      <span id="labEstadoBadge" class="lab-estado-badge">
+        <span class="lab-led"></span>
+        <span id="labEstadoTexto">READY</span>
+      </span>
     </div>
 
-<!-- MÓDULO: CONVERSOR DE MAYÚSCULAS Y MINÚSCULAS -->
-        <div class="card conversor-texto-card">
-          <div class="card-title conversor-texto-titulo">
-            <span>🔤 MAYUSCULAS/minusculas</span>
-            <span id="conversorContador" class="conversor-contador">0 car.</span>
-          </div>
+    <textarea
+      id="labInput"
+      class="lab-input-muestra"
+      placeholder="Ejemplo: Hemoglobina 10.8 Leucocitos..."
+      onfocus="this.value='';"
+      oninput="procesarLaboratorios(); actualizarEstadoLab();"
+    ></textarea>
 
-          <textarea
-            id="textoConversor"
-            class="conversor-textarea"
-            oninput="actualizarContadorConversor()"
-            placeholder="Escribe o pega aquí el texto..."
-          ></textarea>
+    <label class="lab-etiqueta-salida">Resultado:</label>
+    <div class="lab-result lab-output-cientifico" id="labOutput">Esperando datos...</div>
 
-          <div class="conversor-botones-fila">
-            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('mayusculas'))" title="Convertir a MAYÚSCULAS">
-              MAYUS
-            </button>
-            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('minusculas'))" title="Convertir a minúsculas">
-              minus
-            </button>
-            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('capitalizar'))" title="Capitalizar Palabras">
-              Capital
-            </button>
-            <button type="button" class="conversor-btn conversor-btn-justif" onclick="animarYEjecutar(this, () => justificarTextoConversor())" title="Alternar justificado">
-              Justif
-            </button>
-            <button type="button" class="conversor-btn conversor-btn-copiar" onclick="animarYEjecutar(this, () => copiarTextoConversorConPalomita(this))" title="Copiar texto">
-              📋
-            </button>
-            <button type="button" class="conversor-btn conversor-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarTextoConversor())" title="Limpiar texto">
-              Limpiar
-            </button>
-          </div>
-        </div>
-
-     <div class="card">
-  <div class="card-title">
-    <span>📌 Post-its</span>
-    <div class="btn-group-row">
-      <button onclick="guardarNotasEnNube()" id="btnSaveNotes" style="font-size:0.75rem; padding:4px 8px; background-color:#10B981;">💾 Guardar</button>
-      <button onclick="agregarPostit()" style="font-size:0.75rem; padding:4px 8px;">+ Nueva</button>
+    <div class="lab-acciones-fila">
+      <button type="button" id="btnCopiarLab" class="lab-btn-accion lab-btn-copiar" onclick="animarYEjecutar(this, () => copiarResultadoConCheck(this))">
+        Copiar Formato
+      </button>
+      <button type="button" class="lab-btn-accion lab-btn-limpiar" onclick="animarYEjecutar(this, () => { limpiarResultadoLaboratorios(); actualizarEstadoLab(); })">
+        Limpiar
+      </button>
     </div>
   </div>
-  <div class="notes-grid" id="notesBoard"></div>
- </div>
+
+  <!-- MÓDULO: CONVERSOR DE MAYÚSCULAS Y MINÚSCULAS -->
+  <div class="card conversor-texto-card">
+    <div class="card-title conversor-texto-titulo">
+      <span>🔤 MAYUSCULAS/minusculas</span>
+      <span id="conversorContador" class="conversor-contador">0 car.</span>
+    </div>
+
+    <textarea
+      id="textoConversor"
+      class="conversor-textarea"
+      oninput="actualizarContadorConversor()"
+      placeholder="Escribe o pega aquí el texto..."
+    ></textarea>
+
+    <div class="conversor-botones-fila">
+      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('mayusculas'))" title="Convertir a MAYÚSCULAS">
+        MAYUS
+      </button>
+      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('minusculas'))" title="Convertir a minúsculas">
+        minus
+      </button>
+      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('capitalizar'))" title="Capitalizar Palabras">
+        Capital
+      </button>
+      <button type="button" class="conversor-btn conversor-btn-justif" onclick="animarYEjecutar(this, () => justificarTextoConversor())" title="Alternar justificado">
+        Justif
+      </button>
+      <button type="button" class="conversor-btn conversor-btn-copiar" onclick="animarYEjecutar(this, () => copiarTextoConversorConPalomita(this))" title="Copiar texto">
+        📋
+      </button>
+      <button type="button" class="conversor-btn conversor-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarTextoConversor())" title="Limpiar texto">
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+</div> <!-- Cierra la Columna 3 -->  
+
     
 
 <script>
