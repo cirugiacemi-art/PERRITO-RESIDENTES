@@ -302,6 +302,42 @@
       color: #A16207;
     }
 
+/* Contenedor y estilo base de botones de filtro por especialidad */
+.filtro-especialidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.btn-filtro-esp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-filtro-esp:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.btn-filtro-esp.activo {
+  outline: 2.5px solid var(--primary-dark, #1D4ED8);
+  outline-offset: 1px;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+}
+
 /* Insignias de color por especialidad en tarjetas de cuenta */
 .badge-esp {
   display: inline-flex;
@@ -313,16 +349,17 @@
   font-weight: 800;
   margin-left: 6px;
   vertical-align: middle;
+  border: 1px solid transparent;
 }
 
-/* CIRUGIA - Azul marino */
+/* 1. CIRUGIA - Azul marino (prioritario) */
 .btn-filtro-esp[data-esp="CIRUGIA"],
 .badge-esp.esp-CIRUGIA {
   background-color: #1E3A8A !important;
   color: #FFFFFF !important;
   border-color: #172554 !important;
 }
-    
+
 /* GYO - Rosado */
 .btn-filtro-esp[data-esp="GYO"],
 .badge-esp.esp-GYO {
@@ -1261,61 +1298,62 @@ div[class*="postit-green"] {
 <div class="dashboard">
 
 <!-- COLUMNA 1: Buscador y Agregar/Editar -->
-        <div class="column">
-          <div class="card">  
-                <div class="card-title"><span>🔍 Buscador de Cuentas</span></div>
-                <!-- Leyenda de ayuda para copiar Usr / Pass -->
-                <div style="display: flex; align-items: center; justify-content: space-between; background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.72rem;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Usr</span>
-                        <span style="color: #334155;">Copiar usuario</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Pass</span>
-                        <span style="color: #334155;">Copiar contraseña</span>
-                    </div>
-                </div>
-                <!-- Botones de filtro por especialidad debajo de Usr / Pass -->
-                <div id="filtrosEspecialidad" class="filtro-especialidades"></div>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <input type="text" id="searchInput" oninput="filtrarUsuarios()" placeholder="Buscar usuario, servicio o clave..." style="flex: 1; margin: 0;">
-                    <button type="button" onclick="limpiarBusquedaCuentas()" title="Limpiar búsqueda" style="margin: 0; padding: 7px 10px; font-size: 0.78rem; font-weight: 700; border-radius: 8px; white-space: nowrap;">✕</button>
-                </div>
-                <div class="user-list" id="userList"></div>
-            </div>
+<div class="column">
+  <div class="card">
+    <div class="card-title"><span>🔍 Buscador de Cuentas</span></div>
+    <!-- Leyenda de ayuda para copiar Usr / Pass -->
+    <div style="display: flex; align-items: center; justify-content: space-between; background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.72rem;">
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Usr</span>
+        <span style="color: #334155;">Copiar usuario</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Pass</span>
+        <span style="color: #334155;">Copiar contraseña</span>
+      </div>
+    </div>
+    <!-- Botones de filtro por especialidad debajo de Usr / Pass -->
+    <div id="filtrosEspecialidad" class="filtro-especialidades"></div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <input type="text" id="searchInput" oninput="filtrarUsuarios()" placeholder="Buscar usuario, servicio o clave..." style="flex: 1; margin: 0;">
+      <button type="button" onclick="limpiarBusquedaCuentas()" title="Limpiar texto de búsqueda" style="margin: 0; padding: 7px 10px; font-size: 0.78rem; font-weight: 700; border-radius: 8px; white-space: nowrap;">✕</button>
+    </div>
+    <div class="user-list" id="userList"></div>
+  </div>
 
-          <div class="card">
-            <div class="card-title" onclick="toggleAgregarCuenta()" style="cursor: pointer; user-select: none;">
-              <span>➕ Agregar / Editar Cuenta <small id="flechaAgregarCuenta" style="font-size: 0.85rem; margin-left: 6px;">▸</small></span>
-            </div>
-            <div id="contenidoAgregarCuenta" style="display: none; margin-top: 8px;">
-              <p style="font-size: 0.72rem; color: #64748B; background: #F8FAFC; border-left: 3px solid #0284C7; padding: 5px 8px; border-radius: 6px; margin: 0 0 8px 0; line-height: 1.3;">
-                💡 Para editar contraseña, pon el mismo usuario con la nueva clave y da clic en <strong>Guardar Cuenta</strong>.
-              </p>
-              <label style="font-size:0.8rem;">Usuario / Servicio</label>
-              <input type="text" id="usernameInput" placeholder="Ej. ZAMIR.SANT">
-              <label style="font-size:0.8rem;">Contraseña / Clave</label>
-              <input type="text" id="passwordInput" placeholder="Ej. ZSANT2026">
-              <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
-                <label for="selectEspecialidadCuenta" style="font-size: 0.8rem; font-weight: 700;">Especialidad:</label>
-                <select id="selectEspecialidadCuenta" onchange="actualizarMuestraColorEspecialidad()" style="padding: 6px 8px; border-radius: 8px; border: 1px solid #CBD5E1; font-weight: 600;">
-                  <option value="">Sin especialidad</option>
-                  <option value="GYO">🤰 GYO (Rosado)</option>
-                  <option value="MI">🩺 MI (Azul celeste)</option>
-                  <option value="TYO">🦴 TYO (Rojo)</option>
-                  <option value="URG">🚨 URG (Rojo sangre)</option>
-                  <option value="CIRUGIA">🔪 CIRUGIA (Azul marino)</option>
-                  <option value="PEDIA">🧸 PEDIA (Amarillo)</option>
-                  <option value="APOYO">🤝 APOYO (Médicos de Apoyo)</option>
-                </select>
-                <span id="muestraColorEsp" style="display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #334155; background: #E2E8F0;"></span>
-              </div>
-              <div class="btn-group-row">
-                <button onclick="guardarUsuario()" style="width: 100%;">Guardar Cuenta</button>
-                <button class="btn-danger" onclick="eliminarUsuario()">Eliminar</button>
-              </div>
-            </div>
-          </div>
+  <div class="card">
+    <div class="card-title" onclick="toggleAgregarCuenta()" title="Mostrar u ocultar formulario para agregar o editar cuenta" style="cursor: pointer; user-select: none;">
+      <span>➕ Agregar / Editar Cuenta <small id="flechaAgregarCuenta" style="font-size: 0.85rem; margin-left: 6px;">▸</small></span>
+    </div>
+    <div id="contenidoAgregarCuenta" style="display: none; margin-top: 8px;">
+      <p style="font-size: 0.72rem; color: #64748B; background: #F8FAFC; border-left: 3px solid #0284C7; padding: 5px 8px; border-radius: 6px; margin: 0 0 8px 0; line-height: 1.3;">
+        💡 Para editar contraseña, pon el mismo usuario con la nueva clave y da clic en <strong>Guardar Cuenta</strong>.
+      </p>
+      <label style="font-size:0.8rem;">Usuario / Servicio</label>
+      <input type="text" id="usernameInput" placeholder="Ej. ZAMIR.SANT">
+      <label style="font-size:0.8rem;">Contraseña / Clave</label>
+      <input type="text" id="passwordInput" placeholder="Ej. ZSANT2026">
+      <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
+        <label for="selectEspecialidadCuenta" style="font-size: 0.8rem; font-weight: 700;">Especialidad:</label>
+        <select id="selectEspecialidadCuenta" title="Seleccionar especialidad de la cuenta" onchange="actualizarMuestraColorEspecialidad()" style="padding: 6px 8px; border-radius: 8px; border: 1px solid #CBD5E1; font-weight: 600;">
+          <option value="CIRUGIA" selected>🔪 CIRUGIA (Azul marino)</option>
+          <option value="">Sin especialidad</option>
+          <option value="GYO">🤰 GYO (Rosado)</option>
+          <option value="MI">🩺 MI (Azul celeste)</option>
+          <option value="TYO">🦴 TYO (Rojo)</option>
+          <option value="URG">🚨 URG (Rojo sangre)</option>
+          <option value="PEDIA">🧸 PEDIA (Amarillo)</option>
+          <option value="APOYO">🤝 APOYO (Médicos de Apoyo)</option>
+        </select>
+        <span id="muestraColorEsp" style="display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #1E3A8A; background: #1E3A8A;"></span>
+      </div>
+      <div class="btn-group-row">
+        <button type="button" onclick="guardarUsuario()" title="Guardar o actualizar cuenta" style="width: 100%;">Guardar Cuenta</button>
+        <button type="button" class="btn-danger" onclick="eliminarUsuario()" title="Eliminar cuenta seleccionada">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
           
   </div> <!-- Cierra la Columna 1 -->
   
