@@ -1308,7 +1308,7 @@
     </div>
   </main>
 
-  <!-- DASHBOARD INFERIOR SEPARADO: COLUMNA ANCHA (COL 1 + COL 2) A LA IZQUIERDA Y COLUMNA 3 A LA DERECHA -->
+<!-- DASHBOARD INFERIOR SEPARADO: BLOQUE ANCHO (COL 1 + COL 2) A LA IZQUIERDA Y COLUMNA 3 A LA DERECHA -->
   <section class="dashboard-inferior" aria-label="Interconsultas y columna derecha">
     <!-- BLOQUE IZQUIERDO: ABARCA COLUMNA 1 Y COLUMNA 2 JUNTAS -->
     <div class="card interconsulta-card-retro ic-bloque-1-2" id="moduloInterconsultas">
@@ -1333,8 +1333,8 @@
             </div>
           </div>
 
-          <label class="ic-lbl" for="icCamaArea">CAMA [NUMERO CAMA] - [AREA]</label>
-          <input type="text" id="icCamaArea" class="ic-input ic-mayus" placeholder="EJ. CAMA 08 - CIRUGIA GENERAL" oninput="forzarMayusculasCampo(this)">
+          <label class="ic-lbl" for="icCamaArea">CAMA</label>
+          <input type="text" id="icCamaArea" class="ic-input ic-mayus" placeholder="EJ. 08 - CIRUGIA GENERAL" oninput="forzarMayusculasCampo(this)">
 
           <label class="ic-lbl" for="icNombre">NOMBRE:</label>
           <input type="text" id="icNombre" class="ic-input ic-mayus" placeholder="NOMBRE COMPLETO DEL PACIENTE" oninput="forzarMayusculasCampo(this)">
@@ -2746,6 +2746,7 @@
     sincronizarCuentasNube();
 
   // INTERCONSULTAS
+ // INTERCONSULTAS
 function forzarMayusculasCampo(el) {
   if (!el) return;
   const inicio = el.selectionStart;
@@ -2780,75 +2781,101 @@ function limpiarInterconsulta() {
   if (primera) primera.checked = true;
 }
 
-function construirFormatoISSET(d) {
+function construirCopiaICPerrito(d) {
   return `
-    <section class="formato-card">
-      <header class="enc-isset">
-        <div class="sigla-izq">ISSET</div>
-        <div class="enc-centro">
-          <div class="linea-1">CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
-          <div class="linea-2">INTERCONSULTA A ESPECIALIDAD</div>
+    <div class="icp-formato">
+      <div class="icp-encabezado">
+        <div class="icp-marca-izq">ISSET</div>
+        <div class="icp-titulos">
+          <div class="icp-t1">CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
+          <div class="icp-t2">INTERCONSULTA A ESPECIALIDAD</div>
         </div>
-        <div class="sigla-der" aria-hidden="true">ISSET</div>
-      </header>
-
-      <div class="fila-flex">
-        <div class="campo-celda w-38"><span class="lbl">NOMBRE:</span><span class="dato">${d.nombre}</span></div>
-        <div class="campo-celda w-24"><span class="lbl">CUENTA</span><span class="dato">${d.cuenta}</span></div>
-        <div class="campo-celda w-16"><span class="lbl">EDAD:</span><span class="dato">${d.edad}</span></div>
-        <div class="campo-celda w-22"><span class="lbl">SEXO:</span><span class="dato">${d.sexo}</span></div>
+        <div class="icp-marca-izq icp-oculto" aria-hidden="true">ISSET</div>
       </div>
 
-      <div class="fila-flex">
-        <div class="campo-celda w-24"><span class="lbl">FECHA</span><span class="dato">${d.fecha}</span></div>
-        <div class="campo-celda w-42"><span class="lbl">ESPECIALIDAD SOLICITANTE:</span><span class="dato">${d.espSolicitante}</span></div>
-        <div class="campo-celda w-34"><span class="lbl">TURNO:</span><span class="dato">${d.turno}</span></div>
-      </div>
-
-      <div class="fila-flex">
-        <div class="campo-celda w-52"><span class="lbl">CAMA [NUMERO CAMA] - [AREA]</span><span class="dato">${d.camaArea}</span></div>
-        <div class="campo-celda w-48"><span class="lbl">ESPECIALIDAD SOLICITADA:</span><span class="dato">${d.espSolicitada}</span></div>
-      </div>
-
-      <div class="fila-tipo">
-        <div class="tipo-item">
-          <span>PRIMERA VEZ</span>
-          <span class="marca-x">${d.xPrimera}</span>
-          <span class="marca-box">${d.boxPrimera}</span>
+      <div class="icp-cuerpo-principal">
+        <div class="icp-col-izq">
+          <table class="icp-grilla">
+            <tr>
+              <td class="icp-etq">NOMBRE:</td>
+              <td colspan="3" class="icp-val">${d.nombre}</td>
+            </tr>
+            <tr>
+              <td class="icp-etq">CUENTA</td>
+              <td class="icp-val">${d.cuenta}</td>
+              <td class="icp-etq">EDAD:</td>
+              <td class="icp-val">${d.edad}</td>
+            </tr>
+            <tr>
+              <td class="icp-etq">SEXO:</td>
+              <td class="icp-val">${d.sexo}</td>
+              <td class="icp-etq">FECHA</td>
+              <td class="icp-val">${d.fecha}</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITANTE:</td>
+              <td colspan="2" class="icp-val">${d.espSolicitante}</td>
+            </tr>
+            <tr>
+              <td class="icp-etq">TURNO:</td>
+              <td class="icp-val">${d.turno}</td>
+              <td class="icp-etq">CAMA</td>
+              <td class="icp-val">${d.camaArea}</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITADA:</td>
+              <td colspan="2" class="icp-val">${d.espSolicitada}</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="icp-tipo-celda">
+                <span>PRIMERA VEZ</span>
+                <span class="icp-x">${d.xPrimera}</span>
+                <span class="icp-box">${d.boxPrimera}</span>
+              </td>
+              <td colspan="2" class="icp-tipo-celda">
+                <span>SUBSECUENTE</span>
+                <span class="icp-x">${d.xSubsecuente}</span>
+                <span class="icp-box">${d.boxSubsecuente}</span>
+              </td>
+            </tr>
+          </table>
         </div>
-        <div class="tipo-item">
-          <span>SUBSECUENTE</span>
-          <span class="marca-x">${d.xSubsecuente}</span>
-          <span class="marca-box">${d.boxSubsecuente}</span>
+
+        <div class="icp-col-der">
+          <div class="icp-cuadro-blanco">
+            <div class="icp-linea-bloque">
+              <div class="icp-subetq">PRESENTACION DE PACIENTE:</div>
+              <div class="icp-texto-inline">${d.presentacion}</div>
+            </div>
+            <div class="icp-linea-bloque">
+              <div class="icp-subetq">MOTIVO DE INGRESO:</div>
+              <div class="icp-texto-inline">${d.motivoIngreso}</div>
+            </div>
+            <div class="icp-linea-bloque">
+              <div class="icp-subetq">MOTIVO DE LA INTERCONSULTA:</div>
+              <div class="icp-texto-inline">${d.motivoInterconsulta}</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="bloque-nota">
-        <div class="nota-titulo">PRESENTACION DE PACIENTE:</div>
-        <div class="nota-contenido">${d.presentacion}</div>
-      </div>
-
-      <div class="bloque-nota">
-        <div class="nota-titulo">MOTIVO DE INGRESO:</div>
-        <div class="nota-contenido">${d.motivoIngreso}</div>
-      </div>
-
-      <div class="bloque-nota">
-        <div class="nota-titulo">MOTIVO DE LA INTERCONSULTA:</div>
-        <div class="nota-contenido">${d.motivoInterconsulta}</div>
-      </div>
-
-      <div class="fila-firmas">
-        <div class="col-firma">
-          <div class="valor-firma">${d.medicoSolicita}</div>
-          <div class="pie-firma">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO QUE SOLICITA INTERCONSULTA</div>
-        </div>
-        <div class="col-firma">
-          <div class="valor-firma">${d.medicoRecibe}</div>
-          <div class="pie-firma">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO A QUIEN RECIBE INTERCONSULTA</div>
-        </div>
-      </div>
-    </section>
+      <table class="icp-firmas">
+        <tr>
+          <td class="icp-firma-val">${d.medicoSolicita}</td>
+          <td class="icp-firma-val">${d.medicoRecibe}</td>
+        </tr>
+        <tr>
+          <td class="icp-firma-pie">
+            NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
+            DEL MEDICO QUE SOLICITA INTERCONSULTA
+          </td>
+          <td class="icp-firma-pie">
+            NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
+            DEL MEDICO A QUIEN RECIBE INTERCONSULTA
+          </td>
+        </tr>
+      </table>
+    </div>
   `;
 }
 
@@ -2877,14 +2904,15 @@ function generarPDFInterconsulta() {
     medicoRecibe: v("icMedicoRecibe")
   };
 
-  const copiaArriba = construirFormatoISSET(d);
-  const copiaAbajo = construirFormatoISSET(d);
+  const arriba = construirCopiaICPerrito(d);
+  const abajo = construirCopiaICPerrito(d);
+  const cierreScript = "<" + "/script>";
 
-  const htmlDocumento = `<!DOCTYPE html>
+  const htmlPDF = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>IC PERRITO RESIS</title>
+  <title>IC PERRITO_2</title>
   <style>
     @page {
       size: letter portrait;
@@ -2901,165 +2929,147 @@ function generarPDFInterconsulta() {
       padding: 0;
       background: #FFFFFF;
     }
-    .hoja-doble {
+    .icp-hoja {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5mm;
+      gap: 6mm;
       min-height: 264mm;
     }
-    .formato-card {
+    .icp-formato {
       border: 1.5px solid #000000;
-      padding: 4px 6px;
+      padding: 5px 7px;
+      background: #FFFFFF;
       page-break-inside: avoid;
     }
-    .enc-isset {
+    .icp-encabezado {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.5px solid #000000;
-      padding-bottom: 2px;
-      margin-bottom: 3px;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
     }
-    .sigla-izq {
+    .icp-marca-izq {
       font-weight: 900;
       font-size: 9pt;
       border: 1px solid #000000;
       padding: 1px 5px;
     }
-    .sigla-der {
-      font-weight: 900;
-      font-size: 9pt;
-      padding: 1px 5px;
+    .icp-oculto {
       visibility: hidden;
     }
-    .enc-centro {
+    .icp-titulos {
       text-align: center;
-      line-height: 1.15;
+      line-height: 1.18;
     }
-    .linea-1 {
+    .icp-t1 {
       font-weight: 800;
       font-size: 7.8pt;
     }
-    .linea-2 {
+    .icp-t2 {
       font-weight: 900;
-      font-size: 8.2pt;
+      font-size: 8.3pt;
     }
-    .fila-flex {
+    .icp-cuerpo-principal {
       display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .icp-col-izq {
+      width: 54%;
+    }
+    .icp-col-der {
+      width: 46%;
+      display: flex;
+    }
+    .icp-grilla {
       width: 100%;
-      border-left: 1px solid #000000;
-      border-top: 1px solid #000000;
+      height: 100%;
+      border-collapse: collapse;
     }
-    .campo-celda {
-      border-right: 1px solid #000000;
-      border-bottom: 1px solid #000000;
+    .icp-grilla td {
+      border: 1px solid #000000;
       padding: 2px 4px;
-      font-size: 6.9pt;
-      line-height: 1.2;
-      display: flex;
-      align-items: baseline;
-      gap: 3px;
-      overflow: hidden;
+      font-size: 6.8pt;
+      vertical-align: middle;
     }
-    .w-16 { width: 16%; }
-    .w-22 { width: 22%; }
-    .w-24 { width: 24%; }
-    .w-34 { width: 34%; }
-    .w-38 { width: 38%; }
-    .w-42 { width: 42%; }
-    .w-48 { width: 48%; }
-    .w-52 { width: 52%; }
-    .lbl {
+    .icp-etq {
+      font-weight: 800;
+      background: #F4F4F5;
+      white-space: nowrap;
+    }
+    .icp-val {
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .icp-tipo-celda {
+      text-align: center;
       font-weight: 800;
       white-space: nowrap;
     }
-    .dato {
-      font-weight: 700;
-      word-break: break-word;
-    }
-    .fila-tipo {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      border: 1px solid #000000;
-      border-top: none;
-      padding: 2px 6px;
-      font-size: 7pt;
-      font-weight: 800;
-    }
-    .tipo-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .marca-x {
+    .icp-x {
       font-weight: 900;
-      min-width: 10px;
-      text-align: center;
+      margin: 0 2px;
     }
-    .marca-box {
+    .icp-box {
       font-weight: 900;
-      font-size: 8pt;
+      font-size: 7.8pt;
     }
-    .bloque-nota {
-      border: 1px solid #000000;
-      border-top: none;
-    }
-    .nota-titulo {
-      font-size: 6.8pt;
-      font-weight: 800;
-      padding: 1.5px 4px;
-      border-bottom: 1px solid #000000;
-      background: #F4F4F5;
-    }
-    .nota-contenido {
-      min-height: 20px;
-      padding: 2px 4px;
-      font-size: 7pt;
-      font-weight: 700;
-      line-height: 1.18;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .fila-firmas {
-      display: flex;
+    .icp-cuadro-blanco {
       width: 100%;
-      margin-top: 3px;
-      border-left: 1px solid #000000;
-      border-top: 1px solid #000000;
-    }
-    .col-firma {
-      width: 50%;
-      border-right: 1px solid #000000;
-      border-bottom: 1px solid #000000;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 30px;
+      gap: 4px;
     }
-    .valor-firma {
+    .icp-linea-bloque {
+      font-size: 6.8pt;
+      line-height: 1.22;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .icp-subetq {
+      font-weight: 800;
+      margin-bottom: 1px;
+    }
+    .icp-texto-inline {
+      font-weight: 700;
+      min-height: 12px;
+    }
+    .icp-firmas {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+    .icp-firmas td {
+      border: 1px solid #000000;
+      width: 50%;
+      text-align: center;
+    }
+    .icp-firma-val {
+      height: 18px;
       padding: 2px 4px;
       font-size: 7pt;
       font-weight: 700;
-      text-align: center;
-      min-height: 14px;
+      vertical-align: bottom;
     }
-    .pie-firma {
-      border-top: 1px solid #000000;
-      padding: 1.5px 4px;
-      font-size: 6.2pt;
+    .icp-firma-pie {
+      padding: 2px 4px;
+      font-size: 6.3pt;
       font-weight: 800;
-      text-align: center;
-      line-height: 1.12;
+      line-height: 1.15;
       background: #FAFAFA;
     }
   </style>
 </head>
 <body>
-  <div class="hoja-doble">
-    ${copiaArriba}
-    ${copiaAbajo}
+  <div class="icp-hoja">
+    ${arriba}
+    ${abajo}
   </div>
   <script>
     window.onload = function() {
@@ -3067,7 +3077,7 @@ function generarPDFInterconsulta() {
         window.print();
       }, 200);
     };
-  <\/script>
+  ${cierreScript}
 </body>
 </html>`;
 
@@ -3077,10 +3087,10 @@ function generarPDFInterconsulta() {
     return;
   }
   win.document.open();
-  win.document.write(htmlDocumento);
+  win.document.write(htmlPDF);
   win.document.close();
 }
-    
+   
   </script>
 </body>
 </html>
