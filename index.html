@@ -2780,368 +2780,75 @@ function limpiarInterconsulta() {
   if (primera) primera.checked = true;
 }
 
-function construirBloqueInstitucionalISSET(datos) {
+function construirFormatoISSET(d) {
   return `
-    <div class="formato-isset">
-      <div class="isset-top">
-        <div class="isset-sigla">ISSET</div>
-        <div class="isset-titulos">
-          <div>CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
-          <div>INTERCONSULTA A ESPECIALIDAD</div>
+    <section class="formato-card">
+      <header class="enc-isset">
+        <div class="sigla-izq">ISSET</div>
+        <div class="enc-centro">
+          <div class="linea-1">CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
+          <div class="linea-2">INTERCONSULTA A ESPECIALIDAD</div>
         </div>
-        <div class="isset-sigla isset-sigla-der">ISSET</div>
+        <div class="sigla-der" aria-hidden="true">ISSET</div>
+      </header>
+
+      <div class="fila-flex">
+        <div class="campo-celda w-38"><span class="lbl">NOMBRE:</span><span class="dato">${d.nombre}</span></div>
+        <div class="campo-celda w-24"><span class="lbl">CUENTA</span><span class="dato">${d.cuenta}</span></div>
+        <div class="campo-celda w-16"><span class="lbl">EDAD:</span><span class="dato">${d.edad}</span></div>
+        <div class="campo-celda w-22"><span class="lbl">SEXO:</span><span class="dato">${d.sexo}</span></div>
       </div>
 
-      <table class="isset-tabla">
-        <tr>
-          <td colspan="2" class="celda-lbl">NOMBRE:</td>
-          <td colspan="3" class="celda-val">${datos.nombre}</td>
-          <td class="celda-lbl">CUENTA</td>
-          <td class="celda-val">${datos.cuenta}</td>
-        </tr>
-        <tr>
-          <td class="celda-lbl">EDAD:</td>
-          <td class="celda-val">${datos.edad}</td>
-          <td class="celda-lbl">SEXO:</td>
-          <td class="celda-val">${datos.sexo}</td>
-          <td class="celda-lbl">FECHA</td>
-          <td colspan="2" class="celda-val">${datos.fecha}</td>
-        </tr>
-        <tr>
-          <td colspan="2" class="celda-lbl">ESPECIALIDAD SOLICITANTE:</td>
-          <td colspan="2" class="celda-val">${datos.espSolicitante}</td>
-          <td class="celda-lbl">TURNO:</td>
-          <td colspan="2" class="celda-val">${datos.turno}</td>
-        </tr>
-        <tr>
-          <td colspan="3" class="celda-lbl">CAMA [NUMERO CAMA] - [AREA]</td>
-          <td colspan="4" class="celda-val">${datos.camaArea}</td>
-        </tr>
-        <tr>
-          <td colspan="2" class="celda-lbl">ESPECIALIDAD SOLICITADA:</td>
-          <td colspan="2" class="celda-val">${datos.espSolicitada}</td>
-          <td class="celda-tipo">PRIMERA VEZ</td>
-          <td class="celda-marca">${datos.marcaPrimera} &nbsp; ${datos.checkPrimera}</td>
-          <td class="celda-tipo">SUBSECUENTE &nbsp; ${datos.marcaSubsecuente} &nbsp; ${datos.checkSubsecuente}</td>
-        </tr>
-      </table>
-
-      <div class="isset-seccion">
-        <div class="isset-sec-hdr">PRESENTACION DE PACIENTE:</div>
-        <div class="isset-sec-body">${datos.presentacion}</div>
+      <div class="fila-flex">
+        <div class="campo-celda w-24"><span class="lbl">FECHA</span><span class="dato">${d.fecha}</span></div>
+        <div class="campo-celda w-42"><span class="lbl">ESPECIALIDAD SOLICITANTE:</span><span class="dato">${d.espSolicitante}</span></div>
+        <div class="campo-celda w-34"><span class="lbl">TURNO:</span><span class="dato">${d.turno}</span></div>
       </div>
 
-      <div class="isset-seccion">
-        <div class="isset-sec-hdr">MOTIVO DE INGRESO:</div>
-        <div class="isset-sec-body">${datos.motivoIngreso}</div>
+      <div class="fila-flex">
+        <div class="campo-celda w-52"><span class="lbl">CAMA [NUMERO CAMA] - [AREA]</span><span class="dato">${d.camaArea}</span></div>
+        <div class="campo-celda w-48"><span class="lbl">ESPECIALIDAD SOLICITADA:</span><span class="dato">${d.espSolicitada}</span></div>
       </div>
 
-      <div class="isset-seccion">
-        <div class="isset-sec-hdr">MOTIVO DE LA INTERCONSULTA:</div>
-        <div class="isset-sec-body">${datos.motivoInterconsulta}</div>
-      </div>
-
-      <table class="isset-firmas">
-        <tr>
-          <td class="firma-dato">${datos.medicoSolicita}</td>
-          <td class="firma-dato">${datos.medicoRecibe}</td>
-        </tr>
-        <tr>
-          <td class="firma-pie">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO QUE SOLICITA INTERCONSULTA</td>
-          <td class="firma-pie">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO A QUIEN RECIBE INTERCONSULTA</td>
-        </tr>
-      </table>
-    </div>
-  `;
-}
-
-function generarPDFInterconsulta() {
-  const v = (id) => escaparHTMLMayus((document.getElementById(id)?.value || "").trim());
-  const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
-
-  const datos = {
-    fecha: v("icFecha"),
-    turno: v("icTurno"),
-    camaArea: v("icCamaArea"),
-    nombre: v("icNombre"),
-    cuenta: v("icCuenta"),
-    edad: v("icEdad"),
-    sexo: v("icSexo"),
-    espSolicitante: v("icEspSolicitante"),
-    espSolicitada: v("icEspSolicitada"),
-    marcaPrimera: esSubsecuente ? "" : "X",
-    checkPrimera: esSubsecuente ? "☐" : "☑",
-    marcaSubsecuente: esSubsecuente ? "X" : "",
-    checkSubsecuente: esSubsecuente ? "☑" : "☐",
-    presentacion: v("icPresentacion"),
-    motivoIngreso: v("icMotivoIngreso"),
-    motivoInterconsulta: v("icMotivoInterconsulta"),
-    medicoSolicita: v("icMedicoSolicita"),
-    medicoRecibe: v("icMedicoRecibe")
-  };
-
-  const bloque1 = construirBloqueInstitucionalISSET(datos);
-  const bloque2 = construirBloqueInstitucionalISSET(datos);
-
-  const htmlPDF = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>INTERCONSULTA A ESPECIALIDAD - ISSET</title>
-  <style>
-    @page { size: letter; margin: 7mm 9mm; }
-    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; text-transform: uppercase; color: #000; }
-    body { margin: 0; padding: 0; font-size: 7.8pt; }
-    .hoja-isset {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8mm;
-      min-height: 260mm;
-    }
-    .formato-isset {
-      border: 1.5px solid #000;
-      padding: 5px 7px;
-      page-break-inside: avoid;
-    }
-    .isset-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid #000;
-      padding-bottom: 3px;
-      margin-bottom: 4px;
-    }
-    .isset-sigla {
-      font-weight: 900;
-      font-size: 9pt;
-      border: 1px solid #000;
-      padding: 2px 6px;
-    }
-    .isset-sigla-der {
-      visibility: hidden;
-    }
-    .isset-titulos {
-      text-align: center;
-      font-weight: 800;
-      font-size: 8.2pt;
-      line-height: 1.2;
-    }
-    .isset-tabla, .isset-firmas {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .isset-tabla td, .isset-firmas td {
-      border: 1px solid #000;
-      padding: 2px 5px;
-      vertical-align: middle;
-    }
-    .celda-lbl {
-      font-weight: 800;
-      font-size: 7pt;
-      background: #F1F5F9;
-      white-space: nowrap;
-    }
-    .celda-val {
-      font-weight: 700;
-      font-size: 7.5pt;
-      min-width: 55px;
-    }
-    .celda-tipo {
-      font-weight: 800;
-      font-size: 7pt;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .celda-marca {
-      font-weight: 900;
-      font-size: 7.5pt;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .isset-seccion {
-      border: 1px solid #000;
-      border-top: none;
-    }
-    .isset-sec-hdr {
-      font-weight: 800;
-      font-size: 7pt;
-      background: #F1F5F9;
-      border-bottom: 1px solid #000;
-      padding: 1.5px 5px;
-    }
-    .isset-sec-body {
-      padding: 2.5px 5px;
-      min-height: 22px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 7.4pt;
-      line-height: 1.22;
-    }
-    .isset-firmas {
-      margin-top: 3px;
-    }
-    .firma-dato {
-      width: 50%;
-      height: 22px;
-      font-weight: 700;
-      font-size: 7.4pt;
-      text-align: center;
-    }
-    .firma-pie {
-      width: 50%;
-      font-weight: 800;
-      font-size: 6.5pt;
-      text-align: center;
-      line-height: 1.15;
-      background: #F8FAFC;
-    }
-  </style>
-</head>
-<body>
-  <div class="hoja-isset">
-    ${bloque1}
-    ${bloque2}
-  </div>
-
-  <script>
-    window.onload = function() {
-      setTimeout(function() {
-        window.print();
-      }, 200);
-    };
-  <\/script>
-</body>
-</html>`;
-
-  const win = window.open("", "_blank", "width=850,height=920");
-  if (!win) {
-    alert("Permite las ventanas emergentes en tu navegador para generar el PDF.");
-    return;
-  }
-  win.document.open();
-  win.document.write(htmlPDF);
-  win.document.close();
-}
-
-function forzarMayusculasCampo(el) {
-  if (!el) return;
-  const inicio = el.selectionStart;
-  const fin = el.selectionEnd;
-  el.value = el.value.toUpperCase();
-  if (typeof inicio === "number" && typeof fin === "number") {
-    el.setSelectionRange(inicio, fin);
-  }
-}
-
-function escaparHTMLMayus(val) {
-  return String(val || "")
-    .toUpperCase()
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function limpiarInterconsulta() {
-  [
-    "icFecha", "icTurno", "icCamaArea", "icNombre", "icCuenta", "icEdad",
-    "icEspSolicitante", "icEspSolicitada", "icPresentacion", "icMotivoIngreso",
-    "icMotivoInterconsulta", "icMedicoSolicita", "icMedicoRecibe"
-  ].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-  const sexo = document.getElementById("icSexo");
-  if (sexo) sexo.value = "MASCULINO";
-  const primera = document.getElementById("icTipoPrimera");
-  if (primera) primera.checked = true;
-}
-
-function renderizarFormatoIdenticoISSET(d) {
-  return `
-    <div class="hoja-bloque">
-      <div class="hdr-institucional">
-        <div class="logo-isset">ISSET</div>
-        <div class="titulos-isset">
-          <div class="t-centro">CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
-          <div class="t-doc">INTERCONSULTA A ESPECIALIDAD</div>
+      <div class="fila-tipo">
+        <div class="tipo-item">
+          <span>PRIMERA VEZ</span>
+          <span class="marca-x">${d.xPrimera}</span>
+          <span class="marca-box">${d.boxPrimera}</span>
         </div>
-        <div class="logo-isset logo-fantasma">ISSET</div>
+        <div class="tipo-item">
+          <span>SUBSECUENTE</span>
+          <span class="marca-x">${d.xSubsecuente}</span>
+          <span class="marca-box">${d.boxSubsecuente}</span>
+        </div>
       </div>
 
-      <table class="grid-datos">
-        <tr>
-          <td class="etq">NOMBRE:</td>
-          <td colspan="3" class="val">${d.nombre}</td>
-          <td class="etq">CUENTA</td>
-          <td class="val">${d.cuenta}</td>
-        </tr>
-        <tr>
-          <td class="etq">EDAD:</td>
-          <td class="val">${d.edad}</td>
-          <td class="etq">SEXO:</td>
-          <td class="val">${d.sexo}</td>
-          <td class="etq">FECHA</td>
-          <td class="val">${d.fecha}</td>
-        </tr>
-        <tr>
-          <td colspan="2" class="etq">ESPECIALIDAD SOLICITANTE:</td>
-          <td colspan="2" class="val">${d.espSolicitante}</td>
-          <td class="etq">TURNO:</td>
-          <td class="val">${d.turno}</td>
-        </tr>
-        <tr>
-          <td colspan="2" class="etq">CAMA [NUMERO CAMA] - [AREA]</td>
-          <td colspan="4" class="val">${d.camaArea}</td>
-        </tr>
-        <tr>
-          <td colspan="2" class="etq">ESPECIALIDAD SOLICITADA:</td>
-          <td colspan="2" class="val">${d.espSolicitada}</td>
-          <td colspan="2" class="celda-check-tipo">
-            <span class="op-tipo">PRIMERA VEZ</span>
-            <span class="op-marca">${d.xPrimera}</span>
-            <span class="op-box">${d.boxPrimera}</span>
-            <span class="op-sep">|</span>
-            <span class="op-tipo">SUBSECUENTE</span>
-            <span class="op-marca">${d.xSubsecuente}</span>
-            <span class="op-box">${d.boxSubsecuente}</span>
-          </td>
-        </tr>
-      </table>
-
-      <div class="area-clinica">
-        <div class="etq-area">PRESENTACION DE PACIENTE:</div>
-        <div class="txt-area">${d.presentacion}</div>
+      <div class="bloque-nota">
+        <div class="nota-titulo">PRESENTACION DE PACIENTE:</div>
+        <div class="nota-contenido">${d.presentacion}</div>
       </div>
 
-      <div class="area-clinica">
-        <div class="etq-area">MOTIVO DE INGRESO:</div>
-        <div class="txt-area">${d.motivoIngreso}</div>
+      <div class="bloque-nota">
+        <div class="nota-titulo">MOTIVO DE INGRESO:</div>
+        <div class="nota-contenido">${d.motivoIngreso}</div>
       </div>
 
-      <div class="area-clinica">
-        <div class="etq-area">MOTIVO DE LA INTERCONSULTA:</div>
-        <div class="txt-area">${d.motivoInterconsulta}</div>
+      <div class="bloque-nota">
+        <div class="nota-titulo">MOTIVO DE LA INTERCONSULTA:</div>
+        <div class="nota-contenido">${d.motivoInterconsulta}</div>
       </div>
 
-      <table class="grid-firmas">
-        <tr>
-          <td class="firma-contenido">${d.medicoSolicita}</td>
-          <td class="firma-contenido">${d.medicoRecibe}</td>
-        </tr>
-        <tr>
-          <td class="firma-leyenda">
-            NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
-            DEL MEDICO QUE SOLICITA INTERCONSULTA
-          </td>
-          <td class="firma-leyenda">
-            NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
-            DEL MEDICO A QUIEN RECIBE INTERCONSULTA
-          </td>
-        </tr>
-      </table>
-    </div>
+      <div class="fila-firmas">
+        <div class="col-firma">
+          <div class="valor-firma">${d.medicoSolicita}</div>
+          <div class="pie-firma">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO QUE SOLICITA INTERCONSULTA</div>
+        </div>
+        <div class="col-firma">
+          <div class="valor-firma">${d.medicoRecibe}</div>
+          <div class="pie-firma">NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>DEL MEDICO A QUIEN RECIBE INTERCONSULTA</div>
+        </div>
+      </div>
+    </section>
   `;
 }
 
@@ -3170,14 +2877,14 @@ function generarPDFInterconsulta() {
     medicoRecibe: v("icMedicoRecibe")
   };
 
-  const formatoSuperior = renderizarFormatoIdenticoISSET(d);
-  const formatoInferior = renderizarFormatoIdenticoISSET(d);
+  const copiaArriba = construirFormatoISSET(d);
+  const copiaAbajo = construirFormatoISSET(d);
 
-  const docHTML = `<!DOCTYPE html>
+  const htmlDocumento = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>IC PERRITO RESIS - INTERCONSULTA A ESPECIALIDAD</title>
+  <title>IC PERRITO RESIS</title>
   <style>
     @page {
       size: letter portrait;
@@ -3192,133 +2899,167 @@ function generarPDFInterconsulta() {
     body {
       margin: 0;
       padding: 0;
-      font-size: 7.4pt;
       background: #FFFFFF;
     }
-    .pagina-doble {
+    .hoja-doble {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6mm;
-      min-height: 263mm;
+      gap: 5mm;
+      min-height: 264mm;
     }
-    .hoja-bloque {
+    .formato-card {
       border: 1.5px solid #000000;
       padding: 4px 6px;
       page-break-inside: avoid;
     }
-    .hdr-institucional {
+    .enc-isset {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.5px solid #000000;
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       margin-bottom: 3px;
     }
-    .logo-isset {
+    .sigla-izq {
       font-weight: 900;
-      font-size: 9.5pt;
-      letter-spacing: 0.5px;
-      border: 1.5px solid #000000;
-      padding: 2px 6px;
-      line-height: 1;
+      font-size: 9pt;
+      border: 1px solid #000000;
+      padding: 1px 5px;
     }
-    .logo-fantasma {
+    .sigla-der {
+      font-weight: 900;
+      font-size: 9pt;
+      padding: 1px 5px;
       visibility: hidden;
     }
-    .titulos-isset {
+    .enc-centro {
       text-align: center;
-      line-height: 1.18;
+      line-height: 1.15;
     }
-    .t-centro {
+    .linea-1 {
       font-weight: 800;
-      font-size: 8pt;
+      font-size: 7.8pt;
     }
-    .t-doc {
+    .linea-2 {
       font-weight: 900;
-      font-size: 8.4pt;
+      font-size: 8.2pt;
     }
-    .grid-datos {
+    .fila-flex {
+      display: flex;
       width: 100%;
-      border-collapse: collapse;
+      border-left: 1px solid #000000;
+      border-top: 1px solid #000000;
     }
-    .grid-datos td {
-      border: 1px solid #000000;
+    .campo-celda {
+      border-right: 1px solid #000000;
+      border-bottom: 1px solid #000000;
       padding: 2px 4px;
-      vertical-align: middle;
+      font-size: 6.9pt;
+      line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      overflow: hidden;
     }
-    .etq {
+    .w-16 { width: 16%; }
+    .w-22 { width: 22%; }
+    .w-24 { width: 24%; }
+    .w-34 { width: 34%; }
+    .w-38 { width: 38%; }
+    .w-42 { width: 42%; }
+    .w-48 { width: 48%; }
+    .w-52 { width: 52%; }
+    .lbl {
       font-weight: 800;
-      font-size: 6.8pt;
-      background: #F3F4F6;
       white-space: nowrap;
     }
-    .val {
+    .dato {
       font-weight: 700;
-      font-size: 7.2pt;
-      min-width: 48px;
       word-break: break-word;
     }
-    .celda-check-tipo {
+    .fila-tipo {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border: 1px solid #000000;
+      border-top: none;
+      padding: 2px 6px;
+      font-size: 7pt;
       font-weight: 800;
-      font-size: 6.8pt;
-      text-align: center;
-      white-space: nowrap;
     }
-    .op-tipo { font-weight: 800; }
-    .op-marca { font-weight: 900; margin: 0 2px; }
-    .op-box { font-weight: 900; font-size: 8pt; }
-    .op-sep { margin: 0 5px; font-weight: 700; }
-    .area-clinica {
+    .tipo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .marca-x {
+      font-weight: 900;
+      min-width: 10px;
+      text-align: center;
+    }
+    .marca-box {
+      font-weight: 900;
+      font-size: 8pt;
+    }
+    .bloque-nota {
       border: 1px solid #000000;
       border-top: none;
     }
-    .etq-area {
-      font-weight: 800;
+    .nota-titulo {
       font-size: 6.8pt;
-      background: #F3F4F6;
-      border-bottom: 1px solid #000000;
+      font-weight: 800;
       padding: 1.5px 4px;
+      border-bottom: 1px solid #000000;
+      background: #F4F4F5;
     }
-    .txt-area {
-      padding: 2px 4px;
+    .nota-contenido {
       min-height: 20px;
-      font-size: 7.1pt;
+      padding: 2px 4px;
+      font-size: 7pt;
       font-weight: 700;
       line-height: 1.18;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .grid-firmas {
+    .fila-firmas {
+      display: flex;
       width: 100%;
-      border-collapse: collapse;
       margin-top: 3px;
+      border-left: 1px solid #000000;
+      border-top: 1px solid #000000;
     }
-    .grid-firmas td {
-      border: 1px solid #000000;
+    .col-firma {
       width: 50%;
-      text-align: center;
+      border-right: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 30px;
     }
-    .firma-contenido {
-      height: 20px;
+    .valor-firma {
       padding: 2px 4px;
+      font-size: 7pt;
       font-weight: 700;
-      font-size: 7.1pt;
-      vertical-align: bottom;
+      text-align: center;
+      min-height: 14px;
     }
-    .firma-leyenda {
-      padding: 2px 4px;
+    .pie-firma {
+      border-top: 1px solid #000000;
+      padding: 1.5px 4px;
+      font-size: 6.2pt;
       font-weight: 800;
-      font-size: 6.3pt;
+      text-align: center;
       line-height: 1.12;
-      background: #F9FAFB;
+      background: #FAFAFA;
     }
   </style>
 </head>
 <body>
-  <div class="pagina-doble">
-    ${formatoSuperior}
-    ${formatoInferior}
+  <div class="hoja-doble">
+    ${copiaArriba}
+    ${copiaAbajo}
   </div>
   <script>
     window.onload = function() {
@@ -3336,7 +3077,7 @@ function generarPDFInterconsulta() {
     return;
   }
   win.document.open();
-  win.document.write(docHTML);
+  win.document.write(htmlDocumento);
   win.document.close();
 }
     
