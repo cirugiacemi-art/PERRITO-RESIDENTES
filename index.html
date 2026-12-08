@@ -872,6 +872,215 @@
     .guardiometro-card-animada:hover {
       box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 16%, transparent) !important;
     }
+
+.interconsulta-card-retro {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(165deg, #F8FAFC 0%, #EFF6FF 55%, #E0F2FE 100%) !important;
+  border: 2px solid #1E3A8A !important;
+  border-top: 4px solid #0284C7 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px rgba(30, 58, 138, 0.22),
+    0 0 14px rgba(14, 165, 233, 0.24) !important;
+  animation: pulsoRetroQx 3.4s ease-in-out infinite;
+}
+
+.interconsulta-card-retro::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -80%;
+  width: 55%;
+  height: 190%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(125, 211, 252, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(22deg);
+  animation: barridoBrilloQx 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes barridoBrilloQx {
+  0% { left: -80%; opacity: 0; }
+  20% { opacity: 1; }
+  55% { left: 135%; opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+
+@keyframes pulsoRetroQx {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 6px 18px rgba(30, 58, 138, 0.2),
+      0 0 12px rgba(14, 165, 233, 0.22);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 8px 24px rgba(30, 58, 138, 0.34),
+      0 0 20px rgba(56, 189, 248, 0.42);
+  }
+}
+
+.ic-retro-titulo {
+  position: relative;
+  z-index: 1;
+  gap: 8px;
+  border-bottom: 2px solid #93C5FD !important;
+}
+
+.ic-retro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1E3A8A;
+  color: #FEF08A;
+  border: 1px solid #38BDF8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  white-space: nowrap;
+}
+
+.ic-retro-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+  animation: pulsoLedQx 1.4s ease-in-out infinite;
+}
+
+@keyframes pulsoLedQx {
+  0%, 100% { transform: scale(0.9); opacity: 0.75; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.ic-lbl {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #1E3A8A;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.ic-input,
+.ic-textarea {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  margin: 0 0 6px 0 !important;
+  padding: 7px 9px !important;
+  border: 1.5px solid #93C5FD !important;
+  border-radius: 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  background: #FFFFFF !important;
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.ic-input:focus,
+.ic-textarea:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25), 0 0 12px rgba(56, 189, 248, 0.35) !important;
+}
+
+.ic-mayus {
+  text-transform: uppercase !important;
+}
+
+.ic-textarea {
+  height: 62px !important;
+  resize: vertical !important;
+}
+
+.ic-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ic-grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+  gap: 8px;
+}
+
+.ic-tipo-box {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+  border: 1.5px solid #60A5FA;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin: 6px 0;
+}
+
+.ic-radio-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.ic-radio-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #1E3A8A;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.ic-acciones {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ic-btn-pdf {
+  flex: 1;
+  padding: 9px 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #1D4ED8 0%, #0284C7 60%, #0EA5E9 100%) !important;
+  border: 1.5px solid #BFDBFE !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.38), 0 0 12px rgba(56, 189, 248, 0.4) !important;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease !important;
+}
+
+.ic-btn-pdf:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.ic-btn-limpiar {
+  padding: 9px 12px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #1E293B 0%, #334155 100%) !important;
+  border: 1.5px solid #94A3B8 !important;
+}
+    
   </style>
 </head>
 <body id="app-body">
@@ -883,7 +1092,8 @@
   </header>
 
   <main class="dashboard">
-    <!-- COLUMNA 1: Buscador y Agregar/Editar -->
+
+<!-- COLUMNA 1: Buscador y Agregar/Editar -->
     <div class="column">
       <div class="card">
         <div class="card-title"><span>🔍 Buscador de Cuentas</span></div>
@@ -937,8 +1147,99 @@
           </div>
         </div>
       </div>
-    </div>
 
+      <!-- MÓDULO: INTERCONSULTAS ISSET (ESTILO RETRO QUIRÚRGICO + PDF DUPLICADO) -->
+      <div class="card interconsulta-card-retro" id="moduloInterconsultas">
+        <div class="card-title ic-retro-titulo">
+          <span>🔪 INTERCONSULTAS · QX</span>
+          <span class="ic-retro-badge">
+            <span class="ic-retro-led"></span>
+            <span>2X HOJA</span>
+          </span>
+        </div>
+
+        <div class="ic-grid-2">
+          <div>
+            <label class="ic-lbl" for="icFecha">FECHA</label>
+            <input type="date" id="icFecha" class="ic-input">
+          </div>
+          <div>
+            <label class="ic-lbl" for="icTurno">TURNO</label>
+            <input type="text" id="icTurno" class="ic-input ic-mayus" placeholder="EJ. MATUTINO / GUARDIA" oninput="forzarMayusculasCampo(this)">
+          </div>
+        </div>
+
+        <label class="ic-lbl" for="icCamaArea">CAMA [NUMERO CAMA] - [AREA]</label>
+        <input type="text" id="icCamaArea" class="ic-input ic-mayus" placeholder="EJ. CAMA 08 - CIRUGIA GENERAL" oninput="forzarMayusculasCampo(this)">
+
+        <label class="ic-lbl" for="icNombre">NOMBRE:</label>
+        <input type="text" id="icNombre" class="ic-input ic-mayus" placeholder="NOMBRE COMPLETO DEL PACIENTE" oninput="forzarMayusculasCampo(this)">
+
+        <div class="ic-grid-3">
+          <div>
+            <label class="ic-lbl" for="icCuenta">CUENTA</label>
+            <input type="text" id="icCuenta" class="ic-input ic-mayus" placeholder="NO. CUENTA" oninput="forzarMayusculasCampo(this)">
+          </div>
+          <div>
+            <label class="ic-lbl" for="icEdad">EDAD:</label>
+            <input type="text" id="icEdad" class="ic-input ic-mayus" placeholder="EJ. 52 AÑOS" oninput="forzarMayusculasCampo(this)">
+          </div>
+          <div>
+            <label class="ic-lbl" for="icSexo">SEXO:</label>
+            <select id="icSexo" class="ic-input ic-mayus">
+              <option value="MASCULINO">MASCULINO</option>
+              <option value="FEMENINO">FEMENINO</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="ic-lbl" for="icEspSolicitante">ESPECIALIDAD SOLICITANTE:</label>
+        <input type="text" id="icEspSolicitante" class="ic-input ic-mayus" placeholder="EJ. CIRUGIA GENERAL" oninput="forzarMayusculasCampo(this)">
+
+        <label class="ic-lbl" for="icEspSolicitada">ESPECIALIDAD SOLICITADA:</label>
+        <input type="text" id="icEspSolicitada" class="ic-input ic-mayus" placeholder="EJ. MEDICINA INTERNA / CARDIOLOGIA" oninput="forzarMayusculasCampo(this)">
+
+        <div class="ic-tipo-box">
+          <span class="ic-lbl" style="margin:0;">TIPO DE INTERCONSULTA:</span>
+          <div class="ic-radio-row">
+            <label class="ic-radio-lbl">
+              <input type="radio" name="icTipoConsulta" id="icTipoPrimera" value="PRIMERA VEZ" checked>
+              <span>PRIMERA VEZ</span>
+            </label>
+            <label class="ic-radio-lbl">
+              <input type="radio" name="icTipoConsulta" id="icTipoSubsecuente" value="SUBSECUENTE">
+              <span>SUBSECUENTE</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="ic-lbl" for="icPresentacion">PRESENTACION DE PACIENTE:</label>
+        <textarea id="icPresentacion" class="ic-textarea ic-mayus" placeholder="CUADRO CLINICO, SIGNOS VITALES, LABS E IMAGEN..." oninput="forzarMayusculasCampo(this)"></textarea>
+
+        <label class="ic-lbl" for="icMotivoIngreso">MOTIVO DE INGRESO:</label>
+        <textarea id="icMotivoIngreso" class="ic-textarea ic-mayus" placeholder="DIAGNOSTICO / MOTIVO DE INGRESO..." oninput="forzarMayusculasCampo(this)"></textarea>
+
+        <label class="ic-lbl" for="icMotivoInterconsulta">MOTIVO DE LA INTERCONSULTA:</label>
+        <textarea id="icMotivoInterconsulta" class="ic-textarea ic-mayus" placeholder="VALORACION PREQX / MANEJO CONJUNTO..." oninput="forzarMayusculasCampo(this)"></textarea>
+
+        <label class="ic-lbl" for="icMedicoSolicita">NOMBRE, FIRMA Y CÉDULA PROFESIONAL DEL MEDICO QUE SOLICITA INTERCONSULTA:</label>
+        <input type="text" id="icMedicoSolicita" class="ic-input ic-mayus" placeholder="NOMBRE / CED. PROF." oninput="forzarMayusculasCampo(this)">
+
+        <label class="ic-lbl" for="icMedicoRecibe">NOMBRE, FIRMA Y CÉDULA PROFESIONAL DEL MEDICO A QUIEN RECIBE INTERCONSULTA:</label>
+        <input type="text" id="icMedicoRecibe" class="ic-input ic-mayus" placeholder="NOMBRE / CED. PROF." oninput="forzarMayusculasCampo(this)">
+
+        <div class="ic-acciones">
+          <button type="button" class="ic-btn-pdf" onclick="animarYEjecutar(this, () => generarPDFInterconsulta())">
+            ⚡ GENERAR PDF (X2)
+          </button>
+          <button type="button" class="ic-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarInterconsulta())">
+            LIMPIAR
+          </button>
+        </div>
+      </div>
+      
+    </div> <!-- <<< CIERRE DE COLUMNA 1 (va justo antes de COLUMNA 2) -->
+    
     <!-- COLUMNA 2: Guardiómetro y Calendario -->
     <div class="column">
       <div class="card guardiometro-card-animada">
@@ -2374,6 +2675,241 @@
     renderizarLista(usuarios);
     actualizarGuardias();
     sincronizarCuentasNube();
+
+function forzarMayusculasCampo(el) {
+  if (!el) return;
+  const inicio = el.selectionStart;
+  const fin = el.selectionEnd;
+  el.value = el.value.toUpperCase();
+  if (typeof inicio === "number" && typeof fin === "number") {
+    el.setSelectionRange(inicio, fin);
+  }
+}
+
+function escaparHTMLMayus(val) {
+  return String(val || "")
+    .toUpperCase()
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function limpiarInterconsulta() {
+  [
+    "icFecha", "icTurno", "icCamaArea", "icNombre", "icCuenta", "icEdad",
+    "icEspSolicitante", "icEspSolicitada", "icPresentacion", "icMotivoIngreso",
+    "icMotivoInterconsulta", "icMedicoSolicita", "icMedicoRecibe"
+  ].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  const sexo = document.getElementById("icSexo");
+  if (sexo) sexo.value = "MASCULINO";
+  const primera = document.getElementById("icTipoPrimera");
+  if (primera) primera.checked = true;
+}
+
+function construirBloqueInterconsultaHTML(datos) {
+  return `
+    <div class="formato-ic">
+      <div class="encabezado">
+        <div>ISSET</div>
+        <div>CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
+        <div>INTERCONSULTA A ESPECIALIDAD</div>
+      </div>
+
+      <div class="fila">
+        <div class="campo" style="flex:2;"><strong>NOMBRE:</strong> ${datos.nombre}</div>
+        <div class="campo" style="flex:1;"><strong>CUENTA:</strong> ${datos.cuenta}</div>
+        <div class="campo" style="flex:0.8;"><strong>EDAD:</strong> ${datos.edad}</div>
+        <div class="campo" style="flex:0.9;"><strong>SEXO:</strong> ${datos.sexo}</div>
+      </div>
+
+      <div class="fila">
+        <div class="campo"><strong>FECHA:</strong> ${datos.fecha}</div>
+        <div class="campo"><strong>TURNO:</strong> ${datos.turno}</div>
+        <div class="campo" style="flex:1.4;"><strong>CAMA [NUMERO CAMA] - [AREA]:</strong> ${datos.camaArea}</div>
+      </div>
+
+      <div class="fila">
+        <div class="campo"><strong>ESPECIALIDAD SOLICITANTE:</strong> ${datos.espSolicitante}</div>
+        <div class="campo"><strong>ESPECIALIDAD SOLICITADA:</strong> ${datos.espSolicitada}</div>
+      </div>
+
+      <div class="tipo-fila">
+        <span>PRIMERA VEZ &nbsp; ${datos.marcaPrimera} &nbsp; ${datos.checkPrimera}</span>
+        <span>SUBSECUENTE &nbsp; ${datos.marcaSubsecuente} &nbsp; ${datos.checkSubsecuente}</span>
+      </div>
+
+      <div class="bloque-texto">
+        <strong>PRESENTACION DE PACIENTE:</strong>
+        <div>${datos.presentacion}</div>
+      </div>
+
+      <div class="bloque-texto">
+        <strong>MOTIVO DE INGRESO:</strong>
+        <div>${datos.motivoIngreso}</div>
+      </div>
+
+      <div class="bloque-texto">
+        <strong>MOTIVO DE LA INTERCONSULTA:</strong>
+        <div>${datos.motivoInterconsulta}</div>
+      </div>
+
+      <div class="firmas">
+        <div class="firma-box">
+          <div>${datos.medicoSolicita}</div>
+          <div class="firma-lbl">NOMBRE, FIRMA Y CÉDULA PROFESIONAL DEL MEDICO QUE SOLICITA INTERCONSULTA</div>
+        </div>
+        <div class="firma-box">
+          <div>${datos.medicoRecibe}</div>
+          <div class="firma-lbl">NOMBRE, FIRMA Y CÉDULA PROFESIONAL DEL MEDICO A QUIEN RECIBE INTERCONSULTA</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function generarPDFInterconsulta() {
+  const v = (id) => escaparHTMLMayus((document.getElementById(id)?.value || "").trim());
+  const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
+
+  const datos = {
+    fecha: v("icFecha"),
+    turno: v("icTurno"),
+    camaArea: v("icCamaArea"),
+    nombre: v("icNombre"),
+    cuenta: v("icCuenta"),
+    edad: v("icEdad"),
+    sexo: v("icSexo"),
+    espSolicitante: v("icEspSolicitante"),
+    espSolicitada: v("icEspSolicitada"),
+    marcaPrimera: esSubsecuente ? "" : "X",
+    checkPrimera: esSubsecuente ? "☐" : "☑",
+    marcaSubsecuente: esSubsecuente ? "X" : "",
+    checkSubsecuente: esSubsecuente ? "☑" : "☐",
+    presentacion: v("icPresentacion"),
+    motivoIngreso: v("icMotivoIngreso"),
+    motivoInterconsulta: v("icMotivoInterconsulta"),
+    medicoSolicita: v("icMedicoSolicita"),
+    medicoRecibe: v("icMedicoRecibe")
+  };
+
+  const copia1 = construirBloqueInterconsultaHTML(datos);
+  const copia2 = construirBloqueInterconsultaHTML(datos);
+
+  const htmlPDF = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>INTERCONSULTA A ESPECIALIDAD (X2) - ISSET</title>
+  <style>
+    @page { size: letter; margin: 8mm; }
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; text-transform: uppercase; color: #000; }
+    body { margin: 0; padding: 0; font-size: 8.6pt; }
+    .hoja { display: flex; flex-direction: column; gap: 10px; }
+    .formato-ic {
+      border: 1.5px solid #000;
+      padding: 6px 8px;
+      page-break-inside: avoid;
+    }
+    .encabezado {
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.2;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+      font-size: 8.8pt;
+    }
+    .fila {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 3px;
+      align-items: baseline;
+    }
+    .campo {
+      flex: 1;
+      border-bottom: 1px solid #000;
+      padding-bottom: 1px;
+      min-height: 14px;
+      word-break: break-word;
+    }
+    .campo strong { font-weight: 800; }
+    .tipo-fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #000;
+      padding: 3px 7px;
+      margin: 4px 0;
+      font-weight: 700;
+      font-size: 8.2pt;
+    }
+    .bloque-texto {
+      border: 1px solid #000;
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      min-height: 28px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .bloque-texto strong {
+      display: block;
+      font-size: 7.8pt;
+      margin-bottom: 1px;
+    }
+    .firmas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .firma-box {
+      border: 1px solid #000;
+      padding: 3px 6px;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .firma-lbl {
+      font-size: 6.8pt;
+      font-weight: 800;
+      text-align: center;
+      border-top: 1px solid #000;
+      padding-top: 2px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hoja">
+    ${copia1}
+    ${copia2}
+  </div>
+
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.print();
+      }, 200);
+    };
+  <\/script>
+</body>
+</html>`;
+
+  const win = window.open("", "_blank", "width=850,height=920");
+  if (!win) {
+    alert("Permite las ventanas emergentes en tu navegador para generar el PDF.");
+    return;
+  }
+  win.document.open();
+  win.document.write(htmlPDF);
+  win.document.close();
+}
+    
   </script>
 </body>
 </html>
