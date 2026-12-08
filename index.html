@@ -48,4 +48,2334 @@
       color: #FFFFFF;
       padding: 16px 20px;
       border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(65, 1
+      box-shadow: 0 8px 20px rgba(65, 105, 225, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header h1 {
+      color: #FFFFFF;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: #E0E7FF;
+      font-size: 0.92rem;
+      font-style: italic;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Layout Estricto de 3 Columnas */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 20px;
+      max-width: 1450px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(65, 105, 225, 0.12);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #EFF6FF;
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 5px 0 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.2);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    button.btn-danger {
+      background-color: #EF4444;
+    }
+
+    button.btn-danger:hover {
+      background-color: #DC2626;
+    }
+
+    .btn-group-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Cuentas */
+    .user-list {
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 6px;
+      margin-top: 10px;
+      background: #F8FAFC;
+    }
+
+    .user-card {
+      background: #FFFFFF;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .user-info strong {
+      font-size: 0.88rem;
+      display: block;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .user-info span {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #64748B;
+      word-break: break-all;
+    }
+
+    .user-info .badge-esp {
+      margin-left: 0 !important;
+      margin-top: 2px;
+    }
+
+    .btn-copiado {
+      background-color: #10B981 !important;
+      color: #FFFFFF !important;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Guardiómetro y Calendario */
+    .guardia-badge {
+      background: #EFF6FF;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .guardia-actual {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .metric-card {
+      background: #F1F5F9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .lab-result {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 70px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .postit {
+      background: #FEF08A;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .postit textarea {
+      background: transparent;
+      border: none;
+      height: 75px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #713F12;
+      resize: none;
+    }
+
+    .postit-del {
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #A16207;
+    }
+
+    /* Filtros por especialidad */
+    .filtro-especialidades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-filtro-esp {
+      border-radius: 999px !important;
+      padding: 4px 10px !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+      border-width: 1.5px !important;
+      border-style: solid !important;
+      line-height: 1.2;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-filtro-esp:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-filtro-esp.activo {
+      outline: 2px solid #0F172A;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .badge-esp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .btn-filtro-esp[data-esp="GYO"],
+    .badge-esp.esp-GYO {
+      background-color: #FCE7F3 !important;
+      color: #9D174D !important;
+      border-color: #EC4899 !important;
+    }
+
+    .btn-filtro-esp[data-esp="MI"],
+    .badge-esp.esp-MI {
+      background-color: #E0F2FE !important;
+      color: #0369A1 !important;
+      border-color: #0EA5E9 !important;
+    }
+
+    .btn-filtro-esp[data-esp="TYO"],
+    .badge-esp.esp-TYO {
+      background-color: #FEE2E2 !important;
+      color: #B91C1C !important;
+      border-color: #EF4444 !important;
+    }
+
+    .btn-filtro-esp[data-esp="URG"],
+    .badge-esp.esp-URG {
+      background-color: #FCA5A5 !important;
+      color: #7F1D1D !important;
+      border-color: #991B1B !important;
+    }
+
+    .btn-filtro-esp[data-esp="CIRUGIA"],
+    .badge-esp.esp-CIRUGIA {
+      background-color: #1E3A8A !important;
+      color: #FFFFFF !important;
+      border-color: #172554 !important;
+    }
+
+    .btn-filtro-esp[data-esp="PEDIA"],
+    .badge-esp.esp-PEDIA {
+      background-color: #FEF08A !important;
+      color: #854D0E !important;
+      border-color: #EAB308 !important;
+    }
+
+    .btn-filtro-esp[data-esp="APOYO"],
+    .badge-esp.esp-APOYO {
+      background-color: #EDE9FE !important;
+      color: #5B21B6 !important;
+      border-color: #8B5CF6 !important;
+    }
+
+    .select-esp-corto {
+      width: 92px !important;
+      max-width: 92px !important;
+      margin: 0 !important;
+      padding: 3px 5px !important;
+      border-radius: 6px !important;
+      font-size: 0.7rem !important;
+      border: 1px solid #CBD5E1 !important;
+    }
+
+    .cal-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      max-width: 240px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translate(-50%, calc(-100% - 10px));
+      transition: opacity 0.14s ease;
+    }
+
+    .cal-tooltip.visible {
+      opacity: 1;
+    }
+
+    .cal-tooltip-title {
+      display: block;
+      font-weight: 700;
+      color: #34D399;
+      margin-bottom: 2px;
+    }
+
+    .guardiometro-hoy-brillante {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, #FEF3C7 0%, #FDE68A 48%, #F59E0B 100%) !important;
+      border: 2px solid #B45309 !important;
+      border-style: solid !important;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.8),
+        0 6px 16px rgba(245, 158, 11, 0.28),
+        0 0 12px rgba(251, 191, 36, 0.24) !important;
+      animation: pulsoBrilloGuardia 3.2s ease-in-out infinite;
+    }
+
+    .guardiometro-hoy-brillante::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -75%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.58) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(22deg);
+      animation: barridoBrilloGuardia 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .guardiometro-hoy-lbl {
+      position: relative;
+      z-index: 1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    .guardiometro-hoy-valor {
+      position: relative;
+      z-index: 1;
+      color: #9A3412 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .guardiometro-hoy-fecha {
+      position: relative;
+      z-index: 1;
+      color: #78350F !important;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    @keyframes barridoBrilloGuardia {
+      0% { left: -80%; opacity: 0; }
+      20% { opacity: 1; }
+      55% { left: 135%; opacity: 1; }
+      100% { left: 135%; opacity: 0; }
+    }
+
+    @keyframes pulsoBrilloGuardia {
+      0%, 100% {
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.8),
+          0 5px 14px rgba(245, 158, 11, 0.24),
+          0 0 10px rgba(251, 191, 36, 0.2);
+      }
+      50% {
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.95),
+          0 7px 20px rgba(245, 158, 11, 0.38),
+          0 0 18px rgba(253, 224, 71, 0.42);
+      }
+    }
+
+    /* Calendario de guardias */
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .calendar-header {
+      font-weight: 800;
+      font-size: 0.72rem;
+      color: var(--primary-dark);
+      background: #EFF6FF;
+      border-radius: 6px;
+      padding: 5px 0;
+      letter-spacing: 0.03em;
+    }
+
+    .calendar-day {
+      position: relative;
+      cursor: pointer;
+      padding: 6px 2px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+    }
+
+    .calendar-day small {
+      font-size: 0.64rem !important;
+      font-weight: 800 !important;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #334155;
+      line-height: 1.2;
+    }
+
+    .calendar-day:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+      z-index: 2;
+    }
+
+    .calendar-day.today {
+      background: linear-gradient(160deg, var(--primary), var(--primary-dark)) !important;
+      color: #FFFFFF !important;
+      border-color: var(--primary-dark) !important;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+    }
+
+    .calendar-day.today small {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .calendar-day.festivo {
+      background: linear-gradient(160deg, #10B981, #059669) !important;
+      color: #FFFFFF !important;
+      border-color: #047857 !important;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    .calendar-day.festivo small {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* Conversor MAYUSCULAS/minusculas */
+    .conversor-texto-card {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--primary, #2563EB);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+    }
+
+    .conversor-texto-card:hover {
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 18%, transparent);
+    }
+
+    .conversor-texto-titulo {
+      gap: 8px;
+    }
+
+    .conversor-contador {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary-dark, #1E3A8A);
+      background: color-mix(in srgb, var(--primary, #2563EB) 10%, #FFFFFF);
+      border: 1px solid color-mix(in srgb, var(--primary, #2563EB) 28%, transparent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.25s ease;
+    }
+
+    .conversor-contador.pulso-contador {
+      transform: scale(1.1);
+      background: color-mix(in srgb, var(--primary, #2563EB) 18%, #FFFFFF);
+    }
+
+    .conversor-textarea {
+      width: 100% !important;
+      height: 84px !important;
+      padding: 10px 12px !important;
+      border-radius: 10px !important;
+      border: 1px solid #CBD5E1 !important;
+      background: #F8FAFC !important;
+      resize: vertical !important;
+      font-family: inherit !important;
+      font-size: 0.8rem !important;
+      line-height: 1.4 !important;
+      margin-bottom: 10px !important;
+      box-sizing: border-box !important;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .conversor-textarea:focus {
+      background: #FFFFFF !important;
+      border-color: var(--primary, #2563EB) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 20%, transparent);
+    }
+
+    .conversor-botones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .conversor-btn {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0 !important;
+      font-size: 0.64rem !important;
+      font-weight: 700 !important;
+      padding: 7px 5px !important;
+      border-radius: 8px !important;
+      white-space: nowrap;
+      cursor: pointer;
+      color: #FFFFFF !important;
+      background-color: var(--primary, #2563EB) !important;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #2563EB) 26%, transparent);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease;
+    }
+
+    .conversor-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.08);
+      box-shadow: 0 5px 12px color-mix(in srgb, var(--primary, #2563EB) 36%, transparent);
+    }
+
+    .conversor-btn:active,
+    .conversor-btn.btn-seleccionado {
+      animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 32%, transparent), 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .conversor-btn-justif {
+      background-color: color-mix(in srgb, var(--primary, #0284C7) 78%, var(--primary-dark, #1E3A8A)) !important;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #0284C7) 28%, transparent);
+    }
+
+    .conversor-btn-copiar {
+      flex: 0 0 auto !important;
+      padding: 7px 8px !important;
+      background-color: var(--primary-dark, #1D4ED8) !important;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1D4ED8) 30%, transparent);
+    }
+
+    .conversor-btn-copiar.btn-copiado {
+      background-color: #10B981 !important;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    .conversor-btn-limpiar {
+      flex: 0 0 auto !important;
+      padding: 7px 8px !important;
+      background-color: color-mix(in srgb, var(--primary-dark, #1E3A8A) 65%, #334155) !important;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1E3A8A) 26%, transparent);
+    }
+
+    @keyframes reboteSeleccionBoton {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.09) translateY(-1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Procesador de Laboratorios */
+    .lab-analizador-card {
+      position: relative !important;
+      overflow: hidden !important;
+      border-top: 3px solid var(--primary, #06B6D4) !important;
+      transition: border-color 0.25s ease !important;
+    }
+
+    .lab-analizador-titulo {
+      gap: 8px !important;
+    }
+
+    .lab-estado-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ECFEFF;
+      color: var(--primary-dark, #0E7490);
+      border: 1px solid #A5F3FC;
+      white-space: nowrap;
+    }
+
+    .lab-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary, #10B981);
+      box-shadow: 0 0 8px var(--primary, #10B981);
+      animation: pulsoLedLab 1.8s ease-in-out infinite;
+    }
+
+    .lab-estado-badge.procesando .lab-led {
+      background: #06B6D4;
+      box-shadow: 0 0 10px #06B6D4;
+      animation: pulsoLedLab 0.55s ease-in-out infinite;
+    }
+
+    @keyframes pulsoLedLab {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    .lab-input-muestra {
+      border: 1.5px solid #BAE6FD !important;
+      background: #F0F9FF !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      font-size: 0.78rem !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    .lab-input-muestra:focus {
+      background: #FFFFFF !important;
+      border-color: var(--primary, #0284C7) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #06B6D4) 24%, transparent) !important;
+    }
+
+    .lab-etiqueta-salida {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark, #0F766E);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .lab-output-cientifico {
+      position: relative !important;
+      overflow: hidden !important;
+      background-color: #F8FAFC !important;
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px) !important;
+      background-size: 14px 14px !important;
+      border: 1.5px solid #99F6E4 !important;
+      border-left: 4px solid var(--primary, #0D9488) !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      font-size: 0.78rem !important;
+      line-height: 1.45 !important;
+    }
+
+    .lab-output-cientifico.escaneo-activo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(6, 182, 212, 0.22) 50%,
+        transparent 100%
+      );
+      animation: barridoEscanerLab 0.75s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes barridoEscanerLab {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .lab-acciones-fila {
+      display: flex !important;
+      gap: 8px !important;
+      margin-top: 10px !important;
+    }
+
+    .lab-btn-accion {
+      position: relative !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      border-radius: 8px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      color: #FFFFFF !important;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease !important;
+    }
+
+    .lab-btn-copiar {
+      flex: 1 !important;
+      background-color: var(--primary, #10B981) !important;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #10B981) 35%, transparent) !important;
+    }
+
+    .lab-btn-limpiar {
+      padding: 8px 12px !important;
+      background-color: var(--primary-dark, #475569) !important;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary-dark, #475569) 32%, transparent) !important;
+    }
+
+    .lab-btn-accion:hover {
+      transform: translateY(-2px) scale(1.03) !important;
+      filter: brightness(1.08) !important;
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--primary, #0284C7) 42%, transparent) !important;
+    }
+
+    .lab-btn-accion:active,
+    .lab-btn-accion.btn-seleccionado {
+      animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #10B981) 35%, transparent), 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+    }
+
+    .guardiometro-card-animada {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--primary, #2563EB) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease !important;
+    }
+
+    .guardiometro-card-animada:hover {
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 16%, transparent) !important;
+    }
+  </style>
+</head>
+<body id="app-body">
+
+  <header>
+    <div style="background: transparent !important; width: 100%; display: flex; justify-content: center; align-items: center; margin-bottom: 8px;">
+      <img src="PERRITO2.png" alt="PERRITO 2" style="max-height: 90px; width: auto; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));">
+    </div>
+    <h1>PERRITO RESIDENTES</h1>
+    <p>Panel clínico, cuentas, guardias y utilidades</p>
+  </header>
+
+  <main class="dashboard">
+    <!-- COLUMNA 1: Buscador y Agregar/Editar -->
+    <div class="column">
+      <div class="card">
+        <div class="card-title"><span>🔍 Buscador de Cuentas</span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.72rem;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Usr</span>
+            <span style="color: #334155;">Copiar usuario</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="background-color: #0284C7; color: white; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 0.65rem;">Pass</span>
+            <span style="color: #334155;">Copiar contraseña</span>
+          </div>
+        </div>
+        <div id="filtrosEspecialidad" class="filtro-especialidades"></div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <input type="text" id="searchInput" oninput="filtrarUsuarios()" placeholder="Buscar usuario, servicio o clave..." style="flex: 1; margin: 0;">
+          <button type="button" onclick="limpiarBusquedaCuentas()" title="Limpiar búsqueda" style="margin: 0; padding: 7px 10px; font-size: 0.78rem; font-weight: 700; border-radius: 8px; white-space: nowrap;">✕</button>
+        </div>
+        <div class="user-list" id="userList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" onclick="toggleAgregarCuenta()" style="cursor: pointer; user-select: none;">
+          <span>➕ Agregar / Editar Cuenta <small id="flechaAgregarCuenta" style="font-size: 0.85rem; margin-left: 6px;">▸</small></span>
+        </div>
+        <div id="contenidoAgregarCuenta" style="display: none; margin-top: 8px;">
+          <p style="font-size: 0.72rem; color: #64748B; background: #F8FAFC; border-left: 3px solid #0284C7; padding: 5px 8px; border-radius: 6px; margin: 0 0 8px 0; line-height: 1.3;">
+            💡 Para editar contraseña, pon el mismo usuario con la nueva clave y da clic en <strong>Guardar Cuenta</strong>.
+          </p>
+          <label style="font-size:0.8rem;">Usuario / Servicio</label>
+          <input type="text" id="usernameInput" placeholder="Ej. ZAMIR.SANT">
+          <label style="font-size:0.8rem;">Contraseña / Clave</label>
+          <input type="text" id="passwordInput" placeholder="Ej. ZSANT2026">
+          <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
+            <label for="selectEspecialidadCuenta" style="font-size: 0.8rem; font-weight: 700;">Especialidad:</label>
+            <select id="selectEspecialidadCuenta" onchange="actualizarMuestraColorEspecialidad()" style="padding: 6px 8px; border-radius: 8px; border: 1px solid #CBD5E1; font-weight: 600;">
+              <option value="">Sin especialidad</option>
+              <option value="GYO">🤰 GYO (Rosado)</option>
+              <option value="MI">🩺 MI (Azul celeste)</option>
+              <option value="TYO">🦴 TYO (Rojo)</option>
+              <option value="URG">🚨 URG (Rojo sangre)</option>
+              <option value="CIRUGIA">🔪 CIRUGIA (Azul marino)</option>
+              <option value="PEDIA">🧸 PEDIA (Amarillo)</option>
+              <option value="APOYO">🤝 APOYO (Médicos de Apoyo)</option>
+            </select>
+            <span id="muestraColorEsp" style="display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #334155; background: #E2E8F0;"></span>
+          </div>
+          <div class="btn-group-row">
+            <button onclick="guardarUsuario()" style="width: 100%;">Guardar Cuenta</button>
+            <button class="btn-danger" onclick="eliminarUsuario()">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA 2: Guardiómetro y Calendario -->
+    <div class="column">
+      <div class="card guardiometro-card-animada">
+        <div class="card-title">
+          <span>📊 Guardiómetro</span>
+        </div>
+
+        <div class="guardia-badge guardiometro-hoy-brillante">
+          <span class="guardiometro-hoy-lbl">Guardia Hoy:</span>
+          <div class="guardia-actual guardiometro-hoy-valor" id="guardiaHoy">Guardia A</div>
+          <small id="fechaHoyText" class="guardiometro-hoy-fecha"></small>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📅 Calendario</span>
+          <div>
+            <button onclick="cambiarMes(-1)">◀</button>
+            <span id="calMonthYear" style="font-size:0.85rem; color:var(--text); font-weight:700; margin:0 4px;">Septiembre 2026</span>
+            <button onclick="cambiarMes(1)">▶</button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.72rem;">
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <span style="width: 12px; height: 12px; background-color: #10B981; border-radius: 3px; display: inline-block;"></span>
+            <strong style="color: #065F46;">Día Festivo ISSET</strong>
+          </div>
+          <span style="color: #64748B; font-style: italic;">*Inhábil oficial</span>
+        </div>
+
+        <div class="calendar" id="calendarGrid"></div>
+      </div>
+    </div>
+
+    <!-- COLUMNA 3: Laboratorios y Conversor -->
+    <div class="column">
+      <div class="card lab-analizador-card">
+        <div class="card-title lab-analizador-titulo">
+          <span>🧪 Procesador de Laboratorios</span>
+          <span id="labEstadoBadge" class="lab-estado-badge">
+            <span class="lab-led"></span>
+            <span id="labEstadoTexto">READY</span>
+          </span>
+        </div>
+
+        <textarea
+          id="labInput"
+          class="lab-input-muestra"
+          placeholder="Ejemplo: Hemoglobina 10.8 Leucocitos..."
+          onfocus="this.value='';"
+          oninput="procesarLaboratorios(); actualizarEstadoLab();"
+        ></textarea>
+
+        <label class="lab-etiqueta-salida">Resultado:</label>
+        <div class="lab-result lab-output-cientifico" id="labOutput">Esperando datos...</div>
+
+        <div class="lab-acciones-fila">
+          <button type="button" id="btnCopiarLab" class="lab-btn-accion lab-btn-copiar" onclick="animarYEjecutar(this, () => copiarResultadoConCheck(this))">
+            Copiar Formato
+          </button>
+          <button type="button" class="lab-btn-accion lab-btn-limpiar" onclick="animarYEjecutar(this, () => { limpiarResultadoLaboratorios(); actualizarEstadoLab(); })">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <!-- MÓDULO: CONVERSOR DE MAYÚSCULAS Y MINÚSCULAS -->
+      <div class="card conversor-texto-card">
+        <div class="card-title conversor-texto-titulo">
+          <span>🔤 MAYUSCULAS/minusculas</span>
+          <span id="conversorContador" class="conversor-contador">0 car.</span>
+        </div>
+
+        <textarea
+          id="textoConversor"
+          class="conversor-textarea"
+          oninput="actualizarContadorConversor()"
+          placeholder="Escribe o pega aquí el texto..."
+        ></textarea>
+
+        <div class="conversor-botones-fila">
+          <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('mayusculas'))" title="Convertir a MAYÚSCULAS">
+            MAYUS
+          </button>
+          <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('minusculas'))" title="Convertir a minúsculas">
+            minus
+          </button>
+          <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('capitalizar'))" title="Capitalizar Palabras">
+            Capital
+          </button>
+          <button type="button" class="conversor-btn conversor-btn-justif" onclick="animarYEjecutar(this, () => justificarTextoConversor())" title="Alternar justificado">
+            Justif
+          </button>
+          <button type="button" class="conversor-btn conversor-btn-copiar" onclick="animarYEjecutar(this, () => copiarTextoConversorConPalomita(this))" title="Copiar texto">
+            📋
+          </button>
+          <button type="button" class="conversor-btn conversor-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarTextoConversor())" title="Limpiar texto">
+            Limpiar
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Enlace directo a tu API de Google Sheets
+    const API_URL = "https://script.google.com/macros/s/AKfycbzxCZMtBDIP2L6CyQzvb5VOUSESSmPp6Fm33cdvImBAauikTlxpS-xGm30AsZWDX52Rjw/exec";
+
+    const cuentasIniciales = [];
+
+    const ESPECIALIDADES_CUENTAS = {
+      GYO:     { label: "GYO",     emoji: "🤰", color: "#EC4899" },
+      MI:      { label: "MI",      emoji: "🩺", color: "#0EA5E9" },
+      TYO:     { label: "TYO",     emoji: "🦴", color: "#EF4444" },
+      URG:     { label: "URG",     emoji: "🚨", color: "#991B1B" },
+      CIRUGIA: { label: "CIRUGIA", emoji: "🔪", color: "#1E3A8A" },
+      PEDIA:   { label: "PEDIA",   emoji: "🧸", color: "#EAB308" },
+      APOYO:   { label: "APOYO",   emoji: "🤝", color: "#8B5CF6" }
+    };
+
+    let especialidadActiva = "TODAS";
+    let especialidadesGuardadas = JSON.parse(localStorage.getItem("perrito_esp_cuentas") || "{}");
+
+    let usuariosGuardados = JSON.parse(localStorage.getItem('perrito_cuentas')) || cuentasIniciales;
+    let usuarios = usuariosGuardados.filter((u, i, arr) => arr.findIndex(item => obtenerLimpio(item.usuario).toLowerCase() === obtenerLimpio(u.usuario).toLowerCase()) === i);
+    const guardias = ['A', 'B', 'C', 'D'];
+
+    function animarYEjecutar(btn, fn) {
+      if (btn) {
+        btn.classList.remove("btn-seleccionado");
+        void btn.offsetWidth;
+        btn.classList.add("btn-seleccionado");
+        setTimeout(() => btn.classList.remove("btn-seleccionado"), 360);
+      }
+      if (typeof fn === "function") fn();
+    }
+
+    function limpiarBusquedaCuentas() {
+      const inp = document.getElementById("searchInput");
+      if (inp) inp.value = "";
+      especialidadActiva = "TODAS";
+      renderizarBotonesEspecialidad();
+      filtrarUsuarios();
+    }
+
+    function obtenerLimpio(texto) {
+      return (texto || "").replace(/\s*\(.*?\)\s*/g, '').trim();
+    }
+
+    function obtenerEspecialidadCuenta(cuenta) {
+      const claveBase = obtenerLimpio(cuenta && cuenta.usuario).toLowerCase();
+      if (claveBase && especialidadesGuardadas[claveBase]) {
+        return especialidadesGuardadas[claveBase];
+      }
+      if (cuenta && cuenta.especialidad && ESPECIALIDADES_CUENTAS[String(cuenta.especialidad).toUpperCase()]) {
+        return String(cuenta.especialidad).toUpperCase();
+      }
+      const raw = ((cuenta && cuenta.usuario) || "").toUpperCase();
+      if (raw.includes("GYO") || raw.includes("GINEC")) return "GYO";
+      if (raw.includes("M.I") || raw.includes("MI ") || raw.includes("INTERNA")) return "MI";
+      if (raw.includes("TYO") || raw.includes("TRAUMA") || raw.includes("ORTO")) return "TYO";
+      if (raw.includes("URG")) return "URG";
+      if (raw.includes("CIRU")) return "CIRUGIA";
+      if (raw.includes("PEDIA")) return "PEDIA";
+      if (raw.includes("APOYO") || raw.includes("CUBRE")) return "APOYO";
+      return "";
+    }
+
+    async function asignarEspecialidadCuenta(usuarioNombre, nuevaEsp) {
+      const claveBase = obtenerLimpio(usuarioNombre).toLowerCase();
+      if (!claveBase) return;
+
+      const espNormalizada = (nuevaEsp && ESPECIALIDADES_CUENTAS[nuevaEsp]) ? nuevaEsp : "";
+
+      if (espNormalizada) {
+        especialidadesGuardadas[claveBase] = espNormalizada;
+      } else {
+        delete especialidadesGuardadas[claveBase];
+      }
+      localStorage.setItem("perrito_esp_cuentas", JSON.stringify(especialidadesGuardadas));
+
+      let cuentaAfectada = null;
+      usuarios = usuarios.map(u => {
+        if (obtenerLimpio(u.usuario).toLowerCase() === claveBase) {
+          cuentaAfectada = { ...u, especialidad: espNormalizada };
+          return cuentaAfectada;
+        }
+        return u;
+      });
+      localStorage.setItem('perrito_cuentas', JSON.stringify(usuarios));
+      filtrarUsuarios();
+
+      if (cuentaAfectada && API_URL) {
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "update_specialty",
+              usuario: cuentaAfectada.usuario,
+              clave: cuentaAfectada.clave || "",
+              especialidad: espNormalizada
+            })
+          });
+        } catch (e) {
+          console.error("Error al sincronizar especialidad en la nube:", e);
+        }
+      }
+    }
+
+    function actualizarMuestraColorEspecialidad() {
+      const sel = document.getElementById("selectEspecialidadCuenta");
+      const dot = document.getElementById("muestraColorEsp");
+      if (!sel || !dot) return;
+      const cfg = ESPECIALIDADES_CUENTAS[sel.value];
+      dot.style.background = cfg ? cfg.color : "#E2E8F0";
+    }
+
+    function renderizarBotonesEspecialidad() {
+      const cont = document.getElementById("filtrosEspecialidad");
+      if (!cont) return;
+      cont.innerHTML = "";
+
+      const btnTodas = document.createElement("button");
+      btnTodas.type = "button";
+      btnTodas.className = "btn-filtro-esp" + (especialidadActiva === "TODAS" ? " activo" : "");
+      btnTodas.textContent = "📋 Todas";
+      btnTodas.onclick = () => {
+        especialidadActiva = "TODAS";
+        renderizarBotonesEspecialidad();
+        filtrarUsuarios();
+      };
+      cont.appendChild(btnTodas);
+
+      Object.entries(ESPECIALIDADES_CUENTAS).forEach(([codigo, cfg]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-filtro-esp" + (especialidadActiva === codigo ? " activo" : "");
+        btn.setAttribute("data-esp", codigo);
+        btn.innerHTML = `${cfg.emoji} ${cfg.label}`;
+        btn.onclick = () => {
+          especialidadActiva = (especialidadActiva === codigo) ? "TODAS" : codigo;
+          renderizarBotonesEspecialidad();
+          filtrarUsuarios();
+        };
+        cont.appendChild(btn);
+      });
+    }
+
+    async function sincronizarCuentasNube() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data && Array.isArray(data) && data.length > 0) {
+          const cuentasLimpias = [];
+          const pendientesSubir = [];
+
+          data.forEach(u => {
+            const baseUsr = obtenerLimpio(u.usuario).toLowerCase();
+            if (!baseUsr) return;
+            if (!cuentasLimpias.some(item => obtenerLimpio(item.usuario).toLowerCase() === baseUsr)) {
+              const prevLocal = usuarios.find(item => obtenerLimpio(item.usuario).toLowerCase() === baseUsr);
+              const espNube = (u.especialidad || u.esp || "").toString().trim().toUpperCase();
+              const espLocal = especialidadesGuardadas[baseUsr] || (prevLocal && prevLocal.especialidad) || "";
+
+              let espInferida = "";
+              if (!espNube && !espLocal) {
+                const raw = String(u.usuario || "").toUpperCase();
+                if (raw.includes("GYO") || raw.includes("GINEC")) espInferida = "GYO";
+                else if (raw.includes("M.I") || raw.includes("MI ") || raw.includes("INTERNA")) espInferida = "MI";
+                else if (raw.includes("TYO") || raw.includes("TRAUMA") || raw.includes("ORTO")) espInferida = "TYO";
+                else if (raw.includes("URG")) espInferida = "URG";
+                else if (raw.includes("CIRU")) espInferida = "CIRUGIA";
+                else if (raw.includes("PEDIA")) espInferida = "PEDIA";
+                else if (raw.includes("APOYO") || raw.includes("CUBRE")) espInferida = "APOYO";
+              }
+
+              const espFinal = ESPECIALIDADES_CUENTAS[espNube]
+                ? espNube
+                : (ESPECIALIDADES_CUENTAS[espLocal] ? espLocal : espInferida);
+
+              if (espFinal) {
+                especialidadesGuardadas[baseUsr] = espFinal;
+              }
+
+              if (!ESPECIALIDADES_CUENTAS[espNube] && espFinal && API_URL) {
+                pendientesSubir.push({
+                  usuario: u.usuario,
+                  clave: u.clave || "",
+                  especialidad: espFinal
+                });
+              }
+
+              cuentasLimpias.push({
+                ...u,
+                especialidad: espFinal
+              });
+            }
+          });
+
+          localStorage.setItem("perrito_esp_cuentas", JSON.stringify(especialidadesGuardadas));
+          usuarios = cuentasLimpias;
+          localStorage.setItem('perrito_cuentas', JSON.stringify(usuarios));
+          filtrarUsuarios();
+
+          for (const item of pendientesSubir) {
+            try {
+              await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                  action: "update_specialty",
+                  usuario: item.usuario,
+                  clave: item.clave,
+                  especialidad: item.especialidad
+                })
+              });
+            } catch (e) {}
+          }
+        }
+      } catch (err) {
+        console.log("Cargando base local...");
+      }
+    }
+
+    function renderizarLista(lista) {
+      const contenedor = document.getElementById('userList');
+      if (!contenedor) return;
+      contenedor.innerHTML = '';
+
+      lista.forEach(u => {
+        const usrLimpio = obtenerLimpio(u.usuario);
+        const pwdLimpia = obtenerLimpio(u.clave);
+        const espActual = obtenerEspecialidadCuenta(u);
+        const cfg = ESPECIALIDADES_CUENTAS[espActual];
+
+        const badgeHtml = cfg
+          ? `<span class="badge-esp esp-${espActual}">${cfg.emoji} ${cfg.label}</span>`
+          : `<span class="badge-esp esp-SIN">Sin esp.</span>`;
+
+        const opcionesEsp = [`<option value="">Sin esp.</option>`].concat(
+          Object.entries(ESPECIALIDADES_CUENTAS).map(([cod, c]) =>
+            `<option value="${cod}" ${espActual === cod ? "selected" : ""}>${c.emoji} ${c.label}</option>`
+          )
+        ).join("");
+
+        const usrEsc = String(u.usuario || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const usrLimpioEsc = usrLimpio.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const pwdLimpiaEsc = pwdLimpia.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+        const card = document.createElement('div');
+        card.className = 'user-card';
+        card.innerHTML = `
+          <div class="user-info">
+            <strong>${u.usuario}</strong>
+            <span>${u.clave}</span>
+            ${badgeHtml}
+          </div>
+          <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+            <select class="select-esp-corto" title="Asignar especialidad" onchange="asignarEspecialidadCuenta('${usrEsc}', this.value)">
+              ${opcionesEsp}
+            </select>
+            <button onclick="copiarTexto('${usrLimpioEsc}', this)">Usr</button>
+            <button onclick="copiarTexto('${pwdLimpiaEsc}', this)" style="background:#64748B;">Pass</button>
+          </div>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function copiarTexto(t, btn) {
+      navigator.clipboard.writeText(t).then(() => {
+        if (btn) {
+          const textoOriginal = btn.textContent;
+          btn.classList.add('btn-copiado');
+          btn.textContent = '✓';
+
+          setTimeout(() => {
+            btn.classList.remove('btn-copiado');
+            btn.textContent = textoOriginal;
+          }, 1200);
+        }
+      });
+    }
+
+    function filtrarUsuarios() {
+      const query = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase();
+      const filtrados = usuarios.filter(u => {
+        const esp = obtenerEspecialidadCuenta(u);
+        const coincideEsp = (especialidadActiva === "TODAS") || (esp === especialidadActiva);
+        const coincideTexto = !query ||
+          (u.usuario && u.usuario.toLowerCase().includes(query)) ||
+          (u.clave && u.clave.toLowerCase().includes(query)) ||
+          (esp && esp.toLowerCase().includes(query));
+        return coincideEsp && coincideTexto;
+      });
+      renderizarLista(filtrados);
+    }
+
+    async function guardarUsuario() {
+      const usr = document.getElementById('usernameInput').value.trim();
+      const pwd = document.getElementById('passwordInput').value.trim();
+      const selEsp = document.getElementById('selectEspecialidadCuenta');
+      const espElegida = selEsp ? selEsp.value : '';
+      if (!usr || !pwd) return;
+
+      const baseUsrNuevo = obtenerLimpio(usr).toLowerCase();
+
+      if (espElegida && ESPECIALIDADES_CUENTAS[espElegida]) {
+        especialidadesGuardadas[baseUsrNuevo] = espElegida;
+      } else {
+        delete especialidadesGuardadas[baseUsrNuevo];
+      }
+      localStorage.setItem("perrito_esp_cuentas", JSON.stringify(especialidadesGuardadas));
+
+      usuarios = usuarios.filter(u => obtenerLimpio(u.usuario).toLowerCase() !== baseUsrNuevo);
+      usuarios.unshift({ usuario: usr, clave: pwd, especialidad: espElegida || "" });
+
+      localStorage.setItem('perrito_cuentas', JSON.stringify(usuarios));
+      filtrarUsuarios();
+
+      document.getElementById('usernameInput').value = '';
+      document.getElementById('passwordInput').value = '';
+      if (selEsp) {
+        selEsp.value = '';
+        actualizarMuestraColorEspecialidad();
+      }
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "add", usuario: usr, clave: pwd, especialidad: espElegida || "" })
+        });
+      } catch (e) {
+        console.error("Error al guardar en la nube:", e);
+      }
+    }
+
+    async function eliminarUsuario() {
+      const usr = document.getElementById('usernameInput').value.trim();
+      if (!usr) return;
+
+      const baseUsrElim = obtenerLimpio(usr).toLowerCase();
+      delete especialidadesGuardadas[baseUsrElim];
+      localStorage.setItem("perrito_esp_cuentas", JSON.stringify(especialidadesGuardadas));
+
+      usuarios = usuarios.filter(u => u.usuario.toLowerCase() !== usr.toLowerCase() && obtenerLimpio(u.usuario).toLowerCase() !== baseUsrElim);
+      localStorage.setItem('perrito_cuentas', JSON.stringify(usuarios));
+      filtrarUsuarios();
+      document.getElementById('usernameInput').value = '';
+      document.getElementById('passwordInput').value = '';
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "delete", usuario: usr })
+        });
+      } catch (e) {}
+    }
+
+    renderizarBotonesEspecialidad();
+    actualizarMuestraColorEspecialidad();
+
+    // ==========================================
+    // GUARDIÓMETRO Y CALENDARIO (CON FESTIVOS ISSET)
+    // ==========================================
+    const API_ROTACIONES_URL = "https://script.google.com/macros/s/AKfycbzxCZMtBDIP2L6CyQzvb5VOUSESSmPp6Fm33cdvImBAauikTlxpS-xGm30AsZWDX52Rjw/exec";
+    const STORAGE_ROTACIONES_KEY = "perrito2_rotaciones_guardia_v1";
+    const ORDEN_CICLO_GUARDIAS = ["Guardia A", "Guardia B", "Guardia C", "Guardia D"];
+    const DIAS_SEMANA_NOMBRES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+    const ROTACIONES_GUARDIA_DEFAULT = [
+      {
+        id: "mip2-2026",
+        nombre: "MIP 2 (1 Ene 2026 - 31 Dic 2026)",
+        fechaInicio: "2026-01-01",
+        fechaFin: "2026-12-31",
+        letraInicio: "B",
+        diaSemana: 4
+      },
+      {
+        id: "mip1-2026-2027",
+        nombre: "MIP 1 (1 Jul 2026 - 30 Jun 2027)",
+        fechaInicio: "2026-07-01",
+        fechaFin: "2027-06-30",
+        letraInicio: "A",
+        diaSemana: 3
+      }
+    ];
+
+    let rotacionesGuardia = cargarRotacionesLocal();
+    let calViewDate = new Date();
+
+    function parseFechaISO(isoStr) {
+      if (!isoStr || typeof isoStr !== "string") return null;
+      const partes = isoStr.split("-");
+      if (partes.length !== 3) return null;
+      const y = Number(partes[0]);
+      const m = Number(partes[1]) - 1;
+      const d = Number(partes[2]);
+      if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+      return new Date(y, m, d);
+    }
+
+    function cargarRotacionesLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ROTACIONES_KEY);
+        if (!raw) return [...ROTACIONES_GUARDIA_DEFAULT];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...ROTACIONES_GUARDIA_DEFAULT];
+      } catch (e) {
+        return [...ROTACIONES_GUARDIA_DEFAULT];
+      }
+    }
+
+    function guardarRotacionesLocal(lista) {
+      try {
+        localStorage.setItem(STORAGE_ROTACIONES_KEY, JSON.stringify(lista));
+      } catch (e) {}
+    }
+
+    function obtenerRotacionActiva() {
+      const select = document.getElementById("tipoMip");
+      const valor = select ? select.value : (rotacionesGuardia[0] && rotacionesGuardia[0].id);
+
+      if (valor === "mip2") {
+        return rotacionesGuardia.find(r => r.id === "mip2-2026") || ROTACIONES_GUARDIA_DEFAULT[0];
+      }
+      if (valor === "mip1") {
+        return rotacionesGuardia.find(r => r.id === "mip1-2026-2027") || ROTACIONES_GUARDIA_DEFAULT[1];
+      }
+
+      return rotacionesGuardia.find(r => r.id === valor) || rotacionesGuardia[0] || ROTACIONES_GUARDIA_DEFAULT[0];
+    }
+
+    function obtenerGuardiaPorFecha(fechaTarget) {
+      const rot = obtenerRotacionActiva();
+      const baseDate = parseFechaISO(rot.fechaInicio) || new Date(2026, 0, 1);
+      const inicioIdx = Math.max(0, ORDEN_CICLO_GUARDIAS.indexOf(`Guardia ${(rot.letraInicio || "A").toUpperCase()}`));
+
+      const inicioDiaTarget = new Date(fechaTarget.getFullYear(), fechaTarget.getMonth(), fechaTarget.getDate());
+      const inicioDiaBase = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const diffDays = Math.floor((inicioDiaTarget - inicioDiaBase) / (1000 * 60 * 60 * 24));
+      const idx = (((inicioIdx + diffDays) % 4) + 4) % 4;
+      return ORDEN_CICLO_GUARDIAS[idx];
+    }
+
+    function obtenerMotivoFestivoISSET(fecha) {
+      const d = fecha.getDate();
+      const m = fecha.getMonth();
+      const dayOfWeek = fecha.getDay();
+
+      if (m === 0 && d === 1) return "Año Nuevo";
+      if (m === 1 && d === 27) return "Invasión Francesa en Tabasco";
+      if (m === 4 && d === 1) return "Día del Trabajo";
+      if (m === 8 && d === 16) return "Aniversario de la Independencia de México";
+      if (m === 11 && d === 25) return "Navidad";
+
+      if (m === 1 && dayOfWeek === 1 && d <= 7) return "Aniversario de la Constitución Mexicana (1er lunes de febrero)";
+      if (m === 2 && dayOfWeek === 1 && d >= 15 && d <= 21) return "Natalicio de Benito Juárez (3er lunes de marzo)";
+      if (m === 10 && dayOfWeek === 1 && d >= 15 && d <= 21) return "Aniversario de la Revolución Mexicana (3er lunes de noviembre)";
+
+      return "";
+    }
+
+    function esFestivoISSET(fecha) {
+      return Boolean(obtenerMotivoFestivoISSET(fecha));
+    }
+
+    let calFestivoTooltip = null;
+
+    function asegurarTooltipFestivo() {
+      if (calFestivoTooltip) return calFestivoTooltip;
+      calFestivoTooltip = document.createElement("div");
+      calFestivoTooltip.className = "cal-tooltip";
+      document.body.appendChild(calFestivoTooltip);
+      return calFestivoTooltip;
+    }
+
+    function posicionarTooltipFestivo(e) {
+      if (!calFestivoTooltip) return;
+      const point = e.touches && e.touches[0] ? e.touches[0] : e;
+      if (typeof point.clientX !== "number" || typeof point.clientY !== "number") return;
+
+      const x = Math.min(window.innerWidth - 135, Math.max(135, point.clientX));
+      const y = Math.max(54, point.clientY);
+      calFestivoTooltip.style.left = `${x}px`;
+      calFestivoTooltip.style.top = `${y}px`;
+    }
+
+    function mostrarTooltipFestivo(e, fechaTexto, motivo) {
+      const tip = asegurarTooltipFestivo();
+      tip.innerHTML = `<span class="cal-tooltip-title">${fechaTexto} · Festivo ISSET</span>${motivo}`;
+      tip.classList.add("visible");
+      posicionarTooltipFestivo(e);
+    }
+
+    function ocultarTooltipFestivo() {
+      if (calFestivoTooltip) {
+        calFestivoTooltip.classList.remove("visible");
+      }
+    }
+
+    function actualizarGuardias() {
+      const hoy = new Date();
+      const fechaHoyEl = document.getElementById("fechaHoyText");
+      const guardiaHoyEl = document.getElementById("guardiaHoy");
+
+      if (fechaHoyEl) {
+        fechaHoyEl.innerText = hoy.toLocaleDateString("es-ES", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+
+      if (guardiaHoyEl) {
+        guardiaHoyEl.innerText = obtenerGuardiaPorFecha(hoy);
+      }
+
+      generarCalendario();
+    }
+
+    function cambiarMes(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      generarCalendario();
+    }
+
+    function generarCalendario() {
+      ocultarTooltipFestivo();
+      const calendarGrid = document.getElementById("calendarGrid");
+      if (!calendarGrid) return;
+      calendarGrid.innerHTML = "";
+
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+
+      const bodyEl = document.getElementById("app-body");
+      if (bodyEl) {
+        bodyEl.className = `theme-${month}`;
+      }
+
+      const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const calTitleEl = document.getElementById("calMonthYear");
+      if (calTitleEl) {
+        calTitleEl.innerText = `${monthNames[month]} ${year}`;
+      }
+
+      const headers = ["D", "L", "M", "M", "J", "V", "S"];
+      headers.forEach(h => {
+        const div = document.createElement("div");
+        div.className = "calendar-header";
+        div.innerText = h;
+        calendarGrid.appendChild(div);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement("div");
+        calendarGrid.appendChild(emptyCell);
+      }
+
+      const hoyReal = new Date();
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(year, month, day);
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
+
+        const gLetter = obtenerGuardiaPorFecha(cellDate).replace("Guardia ", "");
+        cell.innerHTML = `${day}<br><small style="font-size:0.65rem; opacity:0.8; font-weight:bold;">${gLetter}</small>`;
+
+        const esHoy = cellDate.toDateString() === hoyReal.toDateString();
+        const motivoFestivo = obtenerMotivoFestivoISSET(cellDate);
+        const esFestivo = Boolean(motivoFestivo);
+
+        if (esHoy) {
+          cell.classList.add("today");
+        } else if (esFestivo) {
+          cell.classList.add("festivo");
+        }
+
+        if (esFestivo) {
+          const fechaCorta = `${day} ${monthNames[month].slice(0, 3)} ${year}`;
+          cell.addEventListener("mouseenter", (e) => mostrarTooltipFestivo(e, fechaCorta, motivoFestivo));
+          cell.addEventListener("mousemove", posicionarTooltipFestivo);
+          cell.addEventListener("mouseleave", ocultarTooltipFestivo);
+          cell.addEventListener("click", (e) => mostrarTooltipFestivo(e, fechaCorta, motivoFestivo));
+        }
+
+        calendarGrid.appendChild(cell);
+      }
+    }
+
+    // ==========================================
+    // LABORATORIOS ROTULADOS
+    // ==========================================
+    const CONTEXTO_EGO_RX = /\b(?:EGO|EXAMEN\s+GENERAL\s+DE\s+ORINA|EXAMEN\s+QU[IÍ]MICO|EXAMEN\s+MICROSC[OÓ]PICO|DENSIDAD|NITRITOS|CILINDROS|CRISTALES|SEDIMENTO|UROBILIN[OÓ]GENO|FILAMENTOS\s+MUCOSOS|ESTERASA\s+LEUCOCITARIA)\b/i;
+
+    function extraerPrimerGrupo(match) {
+      if (!match) return null;
+      for (let i = 1; i < match.length; i++) {
+        if (match[i] !== undefined && match[i] !== null && String(match[i]).trim() !== '') {
+          return String(match[i]).trim();
+        }
+      }
+      return null;
+    }
+
+    function limpiarTextoBH(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*\(F[oó]rmula\s+(?:Roja|Blanca)\)\s*$/gim, '')
+        .replace(/^\s*An[aá]lisis\s+Diferencial\s*\(Valores\s+(?:Relativos|Absolutos)\)\s*$/gim, '')
+        .replace(/^\s*Recuento\s+de\s+Plaquetas\s*$/gim, '')
+        .replace(/^\s*M\.?P\.?V\.?.*$/gim, '')
+        .replace(/^\s*P\.?D\.?W\.?.*$/gim, '')
+        .replace(/^\s*PLAQUETOCRITO.*$/gim, '')
+        .replace(/^\s*Ancho\s+de\s+distribuci[oó]n\s+eritrocitario.*$/gim, '')
+        .replace(/Eritrocitos\.?\s*(?:x10\^6\/uL\s*-\s*[\d.]+\s*)?\n+\s*(\d+(?:\.\d+)?)\b[^\n]*/gi, 'Eritrocitos. $1')
+        .replace(/Plaquetas\.?\s*(?:x10\^3\/uL\s*-\s*[\d.]+\s*)?\n+\s*(\d+(?:\.\d+)?)\b[^\n]*/gi, 'Plaquetas. $1')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function formatearBHOrdenada(textoRaw) {
+      const txt = limpiarTextoBH(textoRaw);
+
+      const extraer = (regexList) => {
+        for (const rx of regexList) {
+          const m = txt.match(rx);
+          const val = extraerPrimerGrupo(m);
+          if (val) return val;
+        }
+        return null;
+      };
+
+      const campos = [
+        ['ERI', extraer([/\bEritrocitos\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:eritrocitos|gl[óo]bulos\s*rojos|rbc)\b\D*(\d+\.\d+)/i])],
+        ['HB', extraer([/\bHemoglobina\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:hemoglobina|hb)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['HTO', extraer([/\bHemat[oó]crito\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:hematocrito|hto)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['VCM', extraer([/\bV\.?G\.?M\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:v\.?c\.?m\.?|volumen\s*corpuscular\s*medio)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['HCM', extraer([/\bH\.?C\.?M\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:h\.?c\.?m\.?|hemoglobina\s*corpuscular\s*media)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['CHCM', extraer([/\bM\.?C\.?H\.?C\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:c\.?h\.?c\.?m\.?)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['RDW', extraer([/\bRDW-CV\s+(\d+(?:\.\d+)?)/i, /\b(?:rdw|ade)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['LEU', extraer([/\bLeucocitos\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:leucocitos|leucos|wbc)\b\D*(\d+\.\d+|\d{4,5})/i])],
+        ['NEU', extraer([/\bNeutr[oó]filos\s+Segmentados\.\s+(\d+(?:\.\d+)?)\s*%/i, /\bNeutr[oó]filos\s+Segmentados\.\.\s+(\d+(?:\.\d+)?)/i, /\b(?:neutrofilos|neutr[óo]filos|neuts|neu)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['LINF', extraer([/\bLinfocitos\.\s+(\d+(?:\.\d+)?)\s*%/i, /\bLinfocitos\.\.\s+(\d+(?:\.\d+)?)/i, /\b(?:linfocitos|linfs|linf)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['MONO', extraer([/\bMonocitos\.\s+(\d+(?:\.\d+)?)\s*%/i, /\bMonocitos\.\.\s+(\d+(?:\.\d+)?)/i, /\b(?:monocitos|monos|mono)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['EOS', extraer([/\bEosin[oó]filos\.\s+(\d+(?:\.\d+)?)\s*%/i, /\bEosin[oó]filos\.\.\s+(\d+(?:\.\d+)?)/i, /\b(?:eosinofilos|eosin[óo]filos|eos)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['BASO', extraer([/\bBas[oó]filos\.\s+(\d+(?:\.\d+)?)\s*%/i, /\bBas[oó]filos\.\.\s+(\d+(?:\.\d+)?)/i, /\b(?:basofilos|bas[oó]filos|baso)\b\D*(\d+(?:\.\d+)?)/i])],
+        ['PLAQ', extraer([/\bPlaquetas\.?\s+(\d+(?:\.\d+)?)/i, /\b(?:plaquetas|plq|plt|plaq)\b\D*(\d+(?:\.\d+)?)/i])]
+      ];
+
+      return campos
+        .filter(([, val]) => val !== null && val !== '')
+        .map(([clave, val]) => `${clave} ${val}`)
+        .join(' | ');
+    }
+
+    function normalizarTextoElectrolitos(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*M[eé]todo\s*:.*$/gim, '')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function normalizarTextoCopro(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*Examen\s+(?:Parasitoscopico|Fisico|F[ií]sico|Microscopico|Microsc[oó]pico)\s*$/gim, '')
+        .replace(/^\s*M[eé]todo\s*:.*$/gim, '')
+        .replace(/\b(POSITIVO|NEGATIVO|AUSENTE|PRESENTE)\s+\1\b/gi, '$1')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function normalizarTextoEspeciales(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*M[eé]todo\s*:.*$/gim, '')
+        .replace(/^\s*Nota\s*:.*$/gim, '')
+        .replace(/^\s*(?:Normal|Lim[ií]trofe|Anormal|No\s+reactivo|Indeterminado|Reactivo)\s*:.*$/gim, '')
+        .replace(/EL\s+EXAMEN\s+DE\s+HIV[\s\S]*?(?=\bNO\s+REACTIVO\b)/i, '')
+        .replace(/\bNO\s+REACTIVO\s+NO\s+REACTIVO\b/gi, 'NO REACTIVO')
+        .replace(/(CALPROTECTINA\s+CUANTITATIVA)[\s\S]*?\n\s*(\d+(?:\.\d+)?)\s+0\.00\b/i, '$1 $2')
+        .replace(/(AC\.\s*ANTI-CITOMEGALOVIRUS\s+IgG)[\s\S]*?\n\s*(\d+(?:\.\d+)?)\s+0\.000\b/i, '$1 $2')
+        .replace(/(AC\.\s*ANTI-RUBEOLA\s+IgG)[\s\S]*?\n\s*(\d+(?:\.\d+)?)\s+0\.000\b/i, '$1 $2')
+        .replace(/(AC\.\s*ANTI\s+TOXOPLASMA\s+IgG)\s+([<>]?\d+(?:\.\d+)?)[\s\S]*?\n\s*(\d+(?:\.\d+)?)\s+0\.000\b/i, '$1 $3')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function normalizarTextoEGO(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*Examen\s+(?:FISICO|F[IÍ]SICO|Qu[ií]mico|Microsc[oó]pico|Microscopico)\s*$/gim, '')
+        .replace(/^\s*M[eé]todo\s*:.*$/gim, '')
+        .replace(/^\s*Tinci[oó]n\s*:.*$/gim, '')
+        .replace(/\bCOLOR\s*\n+\s*(?:Examen\s+FISICO\s*\n+\s*)?(CAFE|AMARILLO|ROJO|AMBAR|[A-ZÁÉÍÓÚÑ]+)\b[^\n]*/i, 'COLOR $1')
+        .replace(/\bASPECTO\s+(TURBIO|LIGERAMENTE\s+TURBIO|TRANSPARENTE|LIMPIO)\b[^\n]*/i, 'ASPECTO $1')
+        .replace(/\bDENSIDAD\s+(\d+(?:\.\d+)?)\b[\s\S]*?(?=\bREACCION\b)/i, 'DENSIDAD $1\n')
+        .replace(/\bCELULAS\s+EPITELIALES\b[\s\S]*?(MODERADAS|ESCASAS|ABUNDANTES|AUSENTES|NO\s+SE\s+OBSERVAN)\b[^\n]*/i, 'CELULAS EPITELIALES $1')
+        .replace(/\bFILAMENTOS\s+MUCOSOS\.?\b[\s\S]*?(ABUNDANTES|MODERADOS|MODERADAS|ESCASOS|ESCASAS|NEGATIVO|NO\s+SE\s+OBSERVAN)\b[^\n]*/i, 'FILAMENTOS MUCOSOS. $1')
+        .replace(/\b(POSITIVO|NEGATIVO|AUSENTE|PRESENTE)\s+\1\b/gi, '$1')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function normalizarTextoGaso(textoRaw) {
+      return String(textoRaw || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/^\s*Medido\s*\([^)]*\)\s*$/gim, '')
+        .replace(/^\s*Calculado\s*$/gim, '')
+        .replace(/^\s*Temp\.\s*[\d.]+\s*°?C?\s*$/gim, '')
+        .replace(/\bpH\s*-\s*([0-9]+(?:\.[0-9]+)?)\b[\s\S]*?(?=\bpCO2\b)/i, 'pH_GAS $1\n')
+        .replace(/\bTCO2\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L[^\n]*(?:\n+\s*([0-9]+(?:\.[0-9]+)?))?/i, 'TCO2 $1')
+        .replace(/\bmg\s*\/\s*dL\b/gi, 'mg/dL')
+        .replace(/\n{2,}/g, '\n');
+    }
+
+    function depurarSalidaLabs(textoSalida, textoCrudo = '') {
+      if (typeof textoSalida !== 'string' || !textoSalida.trim()) return textoSalida;
+
+      const raw = String(textoCrudo || '');
+      const esEGO = CONTEXTO_EGO_RX.test(raw + ' ' + textoSalida);
+      const esBH = /\b(?:ERI|HB|HTO|VCM|HCM|CHCM|RDW|LEU|NEU|LINF|MONO|EOS|BASO|PLAQ)\b/i.test(textoSalida);
+      const esQS = /\b(?:GLUC|CREAT|UREA|BUN|AC_URICO|COL|TRIG|AST|ALT|FA|DHL)\b/i.test(textoSalida);
+
+      let limpia = textoSalida;
+
+      if (esBH && !esEGO) {
+        limpia = limpia
+          .replace(/(?:^|\s*\|\s*|\s*\n\s*)(?:LEU_M|ERIT_M)\b[^|\n]*/gi, '')
+          .replace(/\b(?:LEU_M|ERIT_M)\b[^|\n]*(?:\s*\|\s*|\s*\n\s*)/gi, '');
+      }
+
+      if (esQS && !esEGO) {
+        limpia = limpia
+          .replace(/(?:^|\s*\|\s*|\s*\n\s*)(?:GLU_EQ|GLUC_O)\b[^|\n]*/gi, '')
+          .replace(/\b(?:GLU_EQ|GLUC_O)\b[^|\n]*(?:\s*\|\s*|\s*\n\s*)/gi, '');
+      }
+
+      return limpia
+        .replace(/\s*\|\s*\|\s*/g, ' | ')
+        .replace(/\n{2,}/g, '\n')
+        .replace(/^\s*\|\s*|\s*\|\s*$/g, '')
+        .trim();
+    }
+
+    function extraerLeucocitosEGO(textoFuente) {
+      const txt = String(textoFuente || '');
+      const m = txt.match(/\bLEUCOCITOS\.?\s*[:=-]?\s*(?:-\s*)?([0-9]+(?:\s*-\s*[0-9]+)?|INCONTABLES|NO\s+SE\s+OBSERVAN?|ESC(?:ASOS|\.)?|MOD(?:ERADOS|\.)?|ABUND(?:ANTES|\.)?)(?=\s*(?:\/|\n|$|\bERITROCITOS\b|\bBACTERIAS\b|\bCILINDROS\b|\bCRISTALES\b|\bFILAMENTOS\b))/i);
+      if (!m || !m[1]) return null;
+
+      const val = m[1].replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim();
+      if (!val || val === '-') return null;
+      return val;
+    }
+
+    function formatearEGOOrdenado(textoCrudo, textoProcesado) {
+      const fuente = `${textoCrudo || ''} ${textoProcesado || ''}`;
+
+      const extraer = (regexList) => {
+        for (const rx of regexList) {
+          const m = fuente.match(rx);
+          const val = extraerPrimerGrupo(m);
+          if (val && String(val).trim() !== '-') {
+            return String(val).replace(/\s+/g, ' ').trim();
+          }
+        }
+        return null;
+      };
+
+      const camposEGO = [
+        ['COLOR', extraer([
+          /\bCOLOR\s*\n+\s*(?:Examen\s+FISICO\s*\n+\s*)?([A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)/i,
+          /\bCOLOR\.?\s+([A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)/i
+        ])],
+        ['ASPECTO', extraer([
+          /\bASPECTO\s+(LIGERAMENTE\s+TURBIO|[A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)/i
+        ])],
+        ['DENSIDAD', extraer([
+          /\bDENSIDAD\s*[:=]?\s*([<>]?\s*\d+(?:\.\d+)?)/i
+        ])],
+        ['PH', extraer([
+          /\bREACCION\s*\(\s*pH\s*\)\s*[:=]?\s*(\d+(?:\.\d+)?)/i,
+          /\bpH\s*[:=]?\s*(\d+(?:\.\d+)?)/i
+        ])],
+        ['LEUCOS EQ', extraer([
+          /\bLEUCOCITOS-\s*([0-9]+|NEGATIVO|POSITIVO)/i,
+          /\besterasa\s*leucocitaria\s*[:=]?\s*(positivo|negativo|\d+)/i
+        ])],
+        ['NITRITOS', extraer([
+          /\bNITRITOS\s*[:=]?\s*(NEGATIVO|POSITIVO)/i
+        ])],
+        ['GLUCOSA EQ', extraer([
+          /\bGLUCOSA,?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i,
+          /\bglucosa\s*[:=]?\s*(\d+\s*mg\/dl|negativa|negativo|\+)/i
+        ])],
+        ['PROTEINAS', extraer([
+          /\bPROTEINAS\s*[:=]?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i,
+          /\bprote[ií]nas\s*[:=]?\s*(\d+\s*mg\/dl|negativo|trazas|\+)/i
+        ])],
+        ['CETONAS', extraer([
+          /\bCETONAS\s*[:=]?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i,
+          /\bcuerpos\s*cetonicos\s*[:=]?\s*(\d+\s*mg\/dl|negativo|\+|\d+)/i
+        ])],
+        ['BILIRRUBINA', extraer([
+          /\bBILIRRUBINA\s*[:=]?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i
+        ])],
+        ['UROBILINOGENO', extraer([
+          /\bUROBILINOGENO\s*[:=]?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO|NORMAL)/i,
+          /\burobilin[oó]geno\s*[:=]?\s*(normal|\d+(?:\.\d+)?\s*(?:mg\/dl)?)/i
+        ])],
+        ['HB EQ', extraer([
+          /\bHEMOGLOBINA-\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i
+        ])],
+        ['CEL EPITELIALES', extraer([
+          /\bCELULAS\s+EPITELIALES\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)/i,
+          /\bc[eé]lulas\s+epiteliales\s*[:=]?\s*(escasas|moderadas|abundantes|negativo)/i
+        ])],
+        ['LEUCOS MICROSCOPICOS', extraerLeucocitosEGO(fuente)],
+        ['ERITROCITOS MICROSCOPICOS', extraer([
+          /\bERITROCITOS\.\s+([0-9]+(?:\s*-\s*[0-9]+)?|INCONTABLES|ESC[AO]S|ABUNDANTES)/i,
+          /\beritrocitos\s*[:=]?\s*([0-9O\sA-a\-]+?)(?=\s*\/campo|\s*0\s*-\s*1|\s*bacterias|\s*negativo|$)/i
+        ])],
+        ['BACTERIAS MICROSCOPICOS', extraer([
+          /\bBACTERIAS\.\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)/i,
+          /\bbacterias\s*[:=]?\s*(escasas|moderadas|abundantes|negativo|no\s*se\s*observa)/i
+        ])],
+        ['PARASITOS MICROSCOPICOS', extraer([
+          /\bPARASITOS-\s*(NEGATIVO|POSITIVO)/i
+        ])],
+        ['LEVADURAS MICROSCOPICOS', extraer([
+          /\bLEVADURAS-\s*(NEGATIVO|POSITIVO)/i,
+          /\blevaduras\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escasas|presente|positivo|negativo)/i
+        ])],
+        ['CILINDROS MICROSCOPICOS', extraer([
+          /\bCILINDROS\.\s+([A-ZÁÉÍÓÚÑ]+\s*\([+-]+\)|NEGATIVO|NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)/i,
+          /\bcilindros\s*(?:granulosos)?\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escasos|presentes|negativo)/i
+        ])],
+        ['CRISTALES MICROSCOPICOS', extraer([
+          /\bCRISTALES\.\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)/i
+        ])],
+        ['FILAMENTOS MUCOSOS', extraer([
+          /\bFILAMENTOS\s+MUCOSOS\.?\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)|filamento\s*mucoso\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escaso|presente|negativo)/i
+        ])]
+      ];
+
+      return camposEGO
+        .filter(([, val]) => val !== null && val !== '')
+        .map(([etiqueta, val]) => `${etiqueta} ${val}`)
+        .join(' | ');
+    }
+
+    function procesarLaboratorios() {
+      const inputElement = document.getElementById('labInput');
+      const outputElement = document.getElementById('labOutput');
+      if (!inputElement || !inputElement.value.trim()) {
+        if (outputElement) outputElement.innerText = "Por favor, ingresa datos para procesar.";
+        return;
+      }
+
+      const textoOriginal = inputElement.value;
+      let texto = textoOriginal;
+
+      texto = texto.replace(/INSTITUTO DE SEGURIDAD SOCIAL DEL ESTADO DE TABASCO/gi, '');
+      texto = texto.replace(/CENTRO DE ESPECIALIDADES MEDICAS DR\. JULIAN A\. MANZUR/gi, '');
+      texto = texto.replace(/Laboratorio de Análisis Clínicos/gi, '');
+      texto = texto.replace(/AV\. CERRADA LA CEIBA S\/N, COL\. ATASTA DE SERRA, C\.P\. 86090, VILLAHERMOSA, TAB\./gi, '');
+      texto = texto.replace(/Cédula Profesional:.*$/gm, '');
+      texto = texto.replace(/Responsable Laboratorio:.*$/gm, '');
+      texto = texto.replace(/Nombre:.*$/gm, '');
+      texto = texto.replace(/No\. Cuenta:.*$/gm, '');
+      texto = texto.replace(/Médico solicitante:.*$/gm, '');
+      texto = texto.replace(/Unidad de.*$/gm, '');
+      texto = texto.replace(/Diagnóstico:.*$/gm, '');
+      texto = texto.replace(/Edad:.*$/gm, '');
+      texto = texto.replace(/Fecha nac\.:.*$/gm, '');
+      texto = texto.replace(/Folio:.*$/gm, '');
+      texto = texto.replace(/Admisión:.*$/gm, '');
+      texto = texto.replace(/Sexo:.*$/gm, '');
+      texto = texto.replace(/Impresión:.*$/gm, '');
+      texto = texto.replace(/EXÁMEN\s+RESULTADO\s+UNIDAD\s+VALOR DE REFERENCIA/gi, '');
+      texto = texto.replace(/\d+\s+de\s+\d+/g, '');
+
+      texto = texto.replace(/1\.01\s*-\s*1\.03/gi, '');
+      texto = texto.replace(/5\s*-\s*6\.5/gi, '');
+      texto = texto.replace(/0\s*-\s*5/gi, '');
+      texto = texto.replace(/0\s*-\s*1/gi, '');
+      texto = texto.replace(/0\.2\s*-\s*1/gi, '');
+      texto = texto.replace(/LEU\/ul/gi, '');
+      texto = texto.replace(/\/(?:campo|c)\b/gi, '');
+      texto = texto.replace(/\bN\/A\b/gi, '');
+
+      texto = limpiarTextoBH(texto);
+      texto = normalizarTextoElectrolitos(texto);
+      texto = normalizarTextoCopro(texto);
+      texto = normalizarTextoEspeciales(texto);
+      texto = normalizarTextoEGO(texto);
+      texto = normalizarTextoGaso(texto);
+
+      texto = texto.replace(/\.{2,}/g, ' ');
+      texto = texto.replace(/\s+/g, ' ');
+
+      texto = texto.replace(/\*{0,2}\s*VALORES\s+RECOMENDADOS\s+POR\s+LA\s+AMERICAN\s+DIABETES\s+ASSOCIATION\s*\(\s*ADA\s*\)\s*\*{0,2}\s*\d+(?:\.\d+)?/gi, ' ');
+      texto = texto.replace(/\b(?:NORMAL|PREDIABETES|DIABETES)\s*:\s*(?:MENOR\s+A|IGUAL\s+O\s+MAYOR\s+A)?\s*\d+(?:\.\d+)?\s*%?(?:\s*A\s*\d+(?:\.\d+)?\s*%?)?/gi, ' ');
+      texto = texto.replace(/\bNGSP\b/gi, ' ');
+
+      texto = texto.replace(/M[eé]todo\s*:\s*(?:Potenciometr[ií]a|Espectrofotometr[ií]a\s+Automatizada\s+de\s+Qu[ií]mica\s+Seca)\.?/gi, ' ');
+      texto = texto.replace(/\b\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?\b/g, ' ');
+
+      texto = texto.replace(/Medido\s*\(\s*[\d.]+\s*°\s*\)/gi, ' ');
+      texto = texto.replace(/\bCalculado\b/gi, ' ');
+      texto = texto.replace(/\bTemp\.?\s*[\d.]+\s*°?\s*C?\b/gi, ' ');
+      texto = texto.replace(/[+-]?\d+(?:\.\d+)?\s*(?:-|a)\s*[+-]?\d+(?:\.\d+)?/gi, ' ');
+      texto = texto.replace(/\s-\s*\d+(?:\.\d+)?\b/g, ' ');
+
+      const esEGO = CONTEXTO_EGO_RX.test(textoOriginal);
+      const esBH = /\b(?:Eritrocitos\.?|Hemoglobina\.?|Hemat[oó]crito\.?|Leucocitos\.?|Plaquetas\.?|V\.?G\.?M\.?|H\.?C\.?M\.?|M\.?C\.?H\.?C\.?|RDW-CV|Neutr[oó]filos\s+Segmentados)\b/i.test(texto);
+
+      if (esEGO) {
+        const salidaEGO = formatearEGOOrdenado(textoOriginal, texto);
+        if (outputElement) {
+          outputElement.innerText = salidaEGO || "No se detectaron parámetros reconocidos.";
+        }
+        return;
+      }
+
+      if (esBH && !esEGO) {
+        const bhOrdenada = formatearBHOrdenada(textoOriginal);
+        if (bhOrdenada) {
+          const salidaBH = depurarSalidaLabs(bhOrdenada, textoOriginal);
+          if (outputElement) {
+            outputElement.innerText = salidaBH || "No se detectaron parámetros reconocidos.";
+          }
+          return;
+        }
+      }
+
+      const diccParams = [
+        { clave: 'ERI',  regex: /\bEritrocitos\.?\s+(\d+(?:\.\d+)?)|\b(?:eritrocitos|gl[óo]bulos\s*rojos|rbc)\b\D*(\d+\.\d+)/i },
+        { clave: 'HB',   regex: /\bHemoglobina\.?\s+(\d+(?:\.\d+)?)|\b(?:hemoglobina|hb)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'HTO',  regex: /\bHemat[oó]crito\.?\s+(\d+(?:\.\d+)?)|\b(?:hematocrito|hto)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'VCM',  regex: /\bV\.?G\.?M\.?\s+(\d+(?:\.\d+)?)|\b(?:v\.?c\.?m\.?|volumen\s*corpuscular\s*medio)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'HCM',  regex: /\bH\.?C\.?M\.?\s+(\d+(?:\.\d+)?)|\b(?:h\.?c\.?m\.?|hemoglobina\s*corpuscular\s*media)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'CHCM', regex: /\bM\.?C\.?H\.?C\.?\s+(\d+(?:\.\d+)?)|\b(?:c\.?h\.?c\.?m\.?)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'RDW',  regex: /\bRDW-CV\s+(\d+(?:\.\d+)?)|\b(?:rdw|ade)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'LEU',  regex: /\bLeucocitos\.?\s+(\d+(?:\.\d+)?)|\b(?:leucocitos|leucos|wbc)\b\D*(\d+\.\d+|\d{4,5})/i },
+        { clave: 'NEU',  regex: /\bNeutr[oó]filos\s+Segmentados\.\s+(\d+(?:\.\d+)?)\s*%|\bNeutr[oó]filos\s+Segmentados\.\.\s+(\d+(?:\.\d+)?)|\b(?:neutrofilos|neutr[óo]filos|neuts|neu)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'LINF', regex: /\bLinfocitos\.\s+(\d+(?:\.\d+)?)\s*%|\bLinfocitos\.\.\s+(\d+(?:\.\d+)?)|\b(?:linfocitos|linfs|linf)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'MONO', regex: /\bMonocitos\.\s+(\d+(?:\.\d+)?)\s*%|\bMonocitos\.\.\s+(\d+(?:\.\d+)?)|\b(?:monocitos|monos|mono)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'EOS',  regex: /\bEosin[oó]filos\.\s+(\d+(?:\.\d+)?)\s*%|\bEosin[oó]filos\.\.\s+(\d+(?:\.\d+)?)|\b(?:eosinofilos|eosin[óo]filos|eos)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'BASO', regex: /\bBas[oó]filos\.\s+(\d+(?:\.\d+)?)\s*%|\bBas[oó]filos\.\.\s+(\d+(?:\.\d+)?)|\b(?:basofilos|bas[oó]filos|baso)\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'PLAQ', regex: /\bPlaquetas\.?\s+(\d+(?:\.\d+)?)|\b(?:plaquetas|plq|plt|plaq)\b\D*(\d+(?:\.\d+)?)/i },
+
+        { clave: 'pH_GAS',  regex: /\bpH_GAS\s+([0-9]+(?:\.[0-9]+)?)/i },
+        { clave: 'pH',      regex: /\bpH\s*([\d\.]+)/i },
+        { clave: 'pCO2',    regex: /\bpCO2\s+([0-9]+(?:\.[0-9]+)?)\s*mmHg|\bpCO2\s*([\d\.]+)/i },
+        { clave: 'pO2',     regex: /\bPO2\s+([0-9]+(?:\.[0-9]+)?)\s*mmHg|\bpO2\s*([\d\.]+)/i },
+        { clave: 'Na_GAS',  regex: /\bNa\+\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bNa\+\s+([0-9]+(?:\.[0-9]+)?)/i },
+        { clave: 'K_GAS',   regex: /\bK\+\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bK\+\s+([0-9]+(?:\.[0-9]+)?)/i },
+        { clave: 'Ca_GAS',  regex: /\bCa\+\+\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bCa\+\+\s+([0-9]+(?:\.[0-9]+)?)/i },
+        { clave: 'Glu_GAS', regex: /\bGlu\s+([0-9]+(?:\.[0-9]+)?)\s*mg\/dL|\bGlu\s+([0-9]+(?:\.[0-9]+)?)\b/i },
+        { clave: 'LAC',     regex: /\bLac\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bLac\s*([\d\.]+)/i },
+        { clave: 'EB',      regex: /\bBEEecf\s+([+-]?[0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bBEecf\s*([\+\-]?[\d\.]+)/i },
+        { clave: 'sO2',     regex: /\bsO2\(c\)\s+([0-9]+(?:\.[0-9]+)?)\s*%|\bSO2c\s*([\d\.]+)/i },
+        { clave: 'HCO3',    regex: /\bHCO3-\(c\)\s+([0-9]+(?:\.[0-9]+)?)\s*mmol\/L|\bHCO3\s*([\d\.]+)/i },
+
+        { clave: 'NA', regex: /SODIO\s*\(\s*Na\+?\s*\)\s*([+-]?\d+(?:\.\d+)?)\s*mmol\/L/i },
+        { clave: 'K',  regex: /POTASIO\s*\(\s*K\+?\s*\)\s*([+-]?\d+(?:\.\d+)?)\s*mmol\/L/i },
+        { clave: 'CL', regex: /CLORO\s*\(\s*Cl-?\s*\)\s*([+-]?\d+(?:\.\d+)?)\s*mmol\/L/i },
+
+        { clave: 'CONS',     regex: /\bCONSISTENCIA\s+([A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)/i },
+        { clave: 'COLOR',    regex: /\bCOLOR\.?\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'OLOR',     regex: /\bOLOR\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'PH_HECES', regex: /\bPH\s+EN\s+HECES\s+(\d+(?:\.\d+)?)/i },
+        { clave: 'SANG_OC',  regex: /\bSANGRE\s*\(Hb\s+HUMANA\)\s*OCULTA\s+EN\s+HECES\s+FECALES\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'AG_HP',    regex: /\bAg\.?\s+DE\s+HELICOBACTER\s+PYLORI\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'ERIT_H',   regex: /\bERITROCITOS\s+EN\s+HECES\s+([0-9]+(?:\s*-\s*[0-9]+)?)/i },
+        { clave: 'PIOC',     regex: /\bPIOCITOS\s+([0-9]+(?:\s*-\s*[0-9]+)?)/i },
+        { clave: 'BACT_H',   regex: /\bBACTERIAS\s+EN\s+HECES\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'MOCO',     regex: /\bMOCO\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'LEV',      regex: /\bLEVADURAS\.?\s+([A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'AZ_RED',   regex: /\bAZUCARES\s+REDUCTORES\s+EN\s+HECES\s+([A-ZÁÉÍÓÚÑ]+)/i },
+
+        { clave: 'PCR',      regex: /\bPROTEINA\s+C\s+REACTIVA\s+([<>]?\d+(?:\.\d+)?)|\b(?:pcr\s*-?\s*hs|pcr\s*ultrasensible|pcr)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'CALP',     regex: /\bCALPROTECTINA\s+CUANTITATIVA\s+([<>]?\d+(?:\.\d+)?)/i },
+        { clave: 'VIH',      regex: /\bAc\.\s*VIRUS\s+DE\s+INMUNODEFICIENCIA\s+HUMANA[\s\S]*?(NO\s+REACTIVO|REACTIVO)\b/i },
+        { clave: 'VIH_COI',  regex: /VIH\s*-\s*1\s*\/\s*2\s*\(\s*COI\s*=\s*([\d\.]+)\)\s*([^\r\n]+?)(?=\s*INTERPRETACION|$)/i },
+        { clave: 'VDRL',     regex: /\bVDRL\s+(NO\s+REACTIVO|REACTIVO)\b|\b(?:vdrl|rpr|s[ií]filis)\b[^a-záéíóúñÑ]*(negativo|no\s*reactivo|positivo|reactivo)/i },
+        { clave: 'CMV_IGG',  regex: /\bAC\.\s*ANTI-CITOMEGALOVIRUS\s+IgG\s+([<>]?\d+(?:\.\d+)?)/i },
+        { clave: 'RUBE_IGG', regex: /\bAC\.\s*ANTI-RUBEOLA\s+IgG\s+([<>]?\d+(?:\.\d+)?)/i },
+        { clave: 'TOXO_IGG', regex: /\bAC\.\s*ANTI\s+TOXOPLASMA\s+IgG\s+([<>]?\d+(?:\.\d+)?)/i },
+        { clave: 'FA',       regex: /\bFOSFATASA\s+ALCALINA\s+([<>]?\d+(?:\.\d+)?)|\b(?:fosfatasa\s*alcalina|fa)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'AMIL',     regex: /\bAMILASA\s+SERICA\s+([<>]?\d+(?:\.\d+)?)|\b(?:amilasa)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'TSH',      regex: /\bHORMONA\s+ESTIMULANTE\s+DE\s+LA\s+TIROIDES\s*\(\s*TSH\s*\)\s+([<>]?\d+(?:\.\d+)?)|hormona\s*estimulante\s*de\s*tiroides\s*\(\s*tsh\s*\)\s*([\d\.]+)/i },
+
+        { clave: 'COLOR_O', soloEGO: true, regex: /\bCOLOR\s+([A-ZÁÉÍÓÚÑ]+)|color\s+([a-záéíóúñÑ\s]+?)(?=\s*amarillo|\s*aspecto|\s*densidad)/i },
+        { clave: 'ASP_O',   soloEGO: true, regex: /\bASPECTO\s+(LIGERAMENTE\s+TURBIO|[A-ZÁÉÍÓÚÑ]+)|aspecto\s+([a-záéíóúñÑ\s]+?)(?=\s*transparente|\s*densidad|\s*ph)/i },
+        { clave: 'DENS_O',  soloEGO: true, regex: /\bDENSIDAD\s+(\d+(?:\.\d+)?)|densidad\s*[:=]?\s*([<>]?\s*\d+(?:\.\d+)?)/i },
+        { clave: 'PH_O',    soloEGO: true, regex: /\bREACCION\s*\(\s*pH\s*\)\s+(\d+(?:\.\d+)?)|ph\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'LEU_EQ',  soloEGO: true, regex: /\bLEUCOCITOS-\s*([0-9]+|NEGATIVO|POSITIVO)/i },
+        { clave: 'NIT_O',   soloEGO: true, regex: /\bNITRITOS\s+(NEGATIVO|POSITIVO)|nitritos\s*[:=]?\s*(positivo|negativo)/i },
+        { clave: 'GLU_EQ',  soloEGO: true, regex: /\bGLUCOSA,?\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i },
+        { clave: 'PROT_O',  soloEGO: true, regex: /\bPROTEINAS\s+([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)|prote[ií]nas\s*[:=]?\s*(\d+\s*mg\/dl|negativo|trazas|\+)/i },
+        { clave: 'CET_O',   soloEGO: true, regex: /\bCETONAS\s+([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)|cuerpos\s*cetonicos\s*[:=]?\s*(\d+\s*mg\/dl|negativo|\+|\d+)/i },
+        { clave: 'BIL_O',   soloEGO: true, regex: /\bBILIRRUBINA\s+([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)|bilirrubina\s*[:=]?\s*(negativo|positivo|\d+)/i },
+        { clave: 'UROB_O',  soloEGO: true, regex: /\bUROBILINOGENO\s+([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)|urobilin[oó]geno\s*[:=]?\s*(normal|\d+(?:\.\d+)?\s*(?:mg\/dl)?)/i },
+        { clave: 'HB_EQ',   soloEGO: true, regex: /\bHEMOGLOBINA-\s*([0-9]+(?:\.\d+)?|NEGATIVO|POSITIVO)/i },
+        { clave: 'CEL_EP',  soloEGO: true, regex: /\bCELULAS\s+EPITELIALES\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)|c[eé]lulas\s+epiteliales\s*[:=]?\s*(escasas|moderadas|abundantes|negativo)/i },
+        { clave: 'LEU_M',   soloEGO: true, regex: /\bLEUCOCITOS\.\s+([0-9]+(?:\s*-\s*[0-9]+)?|INCONTABLES|ESC[AO]S|ABUNDANTES)|leucocitos\s*[:=]?\s*([0-9\sA-a\-]+?)(?=\s*\/campo|\s*0\s*-\s*5|\s*eritrocitos|\s*negativo|$)/i },
+        { clave: 'ERIT_M',  soloEGO: true, regex: /\bERITROCITOS\.\s+([0-9]+(?:\s*-\s*[0-9]+)?|INCONTABLES|ESC[AO]S|ABUNDANTES)|eritrocitos\s*[:=]?\s*([0-9O\sA-a\-]+?)(?=\s*\/campo|\s*0\s*-\s*1|\s*bacterias|\s*negativo|$)/i },
+        { clave: 'BACT_M',  soloEGO: true, regex: /\bBACTERIAS\.\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)|bacterias\s*[:=]?\s*(escasas|moderadas|abundantes|negativo|no\s*se\s*observa)/i },
+        { clave: 'PAR_O',   soloEGO: true, regex: /\bPARASITOS-\s*(NEGATIVO|POSITIVO)/i },
+        { clave: 'LEV_O',   soloEGO: true, regex: /\bLEVADURAS-\s*(NEGATIVO|POSITIVO)|levaduras\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escasas|presente|positivo|negativo)/i },
+        { clave: 'CIL_O',   soloEGO: true, regex: /\bCILINDROS\.\s+([A-ZÁÉÍÓÚÑ]+\s*\([+-]+\)|NEGATIVO|NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)|cilindros\s*(?:granulosos)?\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escasos|presentes|negativo)/i },
+        { clave: 'CRIS_O',  soloEGO: true, regex: /\bCRISTALES\.\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)/i },
+        { clave: 'FIL_M',   soloEGO: true, regex: /\bFILAMENTOS\s+MUCOSOS\.?\s+(NO\s+SE\s+OBSERVAN|[A-ZÁÉÍÓÚÑ]+)|filamento\s*mucoso\s*[:=]?\s*(no\s*se\s*observa|no\s*se\s*observan|escaso|presente|negativo)/i },
+        { clave: 'UROCULTIVO', soloEGO: true, regex: /urocultivo\b[:\s]*([a-záéíóúñÑ\s]+?)(?=\s*n\/a|\s*$)/i },
+
+        { clave: 'GLUC',     regex: /\b(?:glucosa|glu)\b\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'CREAT',    regex: /(?:creatinina|creat)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'UREA',     regex: /(?:urea)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'BUN',      regex: /(?:nitr[oó]geno\s*ureico|bun)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'AC_URICO', regex: /(?:[áa]cido\s*[úu]rico)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'NA',       regex: /(?:sodio(?:\s*\(\s*na\+?\s*\))?|\bna\+?\b)\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'K',        regex: /(?:potasio(?:\s*\(\s*k\+?\s*\))?|\bk\+?\b)\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'CL',       regex: /(?:cloro(?:\s*\(\s*cl-?\s*\))?|\bcl-?\b)\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'CA',       regex: /(?:calcio(?:\s*\(\s*ca\+\+\s*\))?|\bca\+\+|\bca\b)\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+        { clave: 'MG',       regex: /(?:magnesio(?:\s*\(\s*mg\+\+\s*\))?|\bmg\b)\s*[:=]?\s*(\d+(?:\.\d+)?)/i },
+
+        { clave: 'TP',           regex: /(?:tp|tiempo\s*de\s*protrombina)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'TPT',          regex: /(?:tpt|ttpa|ttp|parcial)\D*?(\d+(?:\.\d+)?)/i },
+        { clave: 'INR',          regex: /\binr\b\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'ACTIVIDAD_TP', regex: /(?:%\s*de\s*actividad|actividad)\D*?(\d+(?:\.\d+)?)/i },
+        { clave: 'DIMERO_D',     regex: /(?:dimero\s*d|d-dimero|dimero-d)\D*?(\d+(?:\.\d+)?)/i },
+        { clave: 'BT',           regex: /(?:bilirrubina\s*total|bil\s*tot)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'BD',           regex: /(?:bilirrubina\s*directa|bil\s*dir)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'BI',           regex: /(?:bilirrubina\s*indirecta|bil\s*ind)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'DHL',          regex: /(?:deshidrogenasa\s*l[áa]ctica|dhl|ldh)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'PROT_TOT',     regex: /(?:prote[íi]nas\s*totales|prot\s*tot)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'AST',          regex: /\b(?:ast|tgo|sgot)\b\D*?(\d+(?:\.\d+)?)/i },
+        { clave: 'ALT',          regex: /(?:alanina\s*amino\s*transferasa|alt|tgp)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'GGT',          regex: /(?:gamma\s*glutamil\s*transferasa|ggt)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'ALB',          regex: /(?:alb[úu]mina|\balb\b)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'LIPASA',       regex: /(?:lipasa)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'COL',          regex: /(?:colesterol\s*total|colesterol)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'TRIG',         regex: /(?:triglic[eé]ridos|trigli)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'VSG',          regex: /(?:vsg|velocidad\s*de\s*sedimentaci[oó]n)\D*(\d+(?:\.\d+)?)/i },
+        { clave: 'ACE',          regex: /(?:ant[íi]geno\s*carcinoembrionario)\D*([\d\.]+)/i },
+        { clave: 'AFP',          regex: /(?:alfa\s*-?\s*1\s*-?\s*feto\s*proteina|alfa\s*fetoproteina)\D*([\d\.]+)/i },
+        { clave: 'PIE',          regex: /(?:prueba\s*(?:inmunol[óo]gica)\s*de\s*embarazo|\bpie\b)\b[^a-záéíóúñÑ]*(negativo|positivo|reactivo|no\s*reactivo)/i },
+        { clave: 'CA 19-9',      regex: /\bca\s*19\s*-\s*9\b\D*([\d\.]+)/i },
+        { clave: 'VHB_AgHBs',    regex: /(?:antigeno\s*de\s*superficie\s*hepatitis\s*b|aghbs|vfb|vhb\s*aghbs)\D*(reactivo|no\s*reactivo|positivo|negativo)/i },
+        { clave: 'VHC_Ac',       regex: /(?:anticuerpos\s*hepatitis\s*c|anti\s*-?\s*vhc|vhc)\D*(reactivo|no\s*reactivo|positivo|negativo)/i },
+        { clave: 'VHA_IgM',      regex: /(?:hepatitis\s*a\s*igm|anti\s*-?\s*vha\s*igm|vha\s*igm)\D*(reactivo|no\s*reactivo|positivo|negativo)/i },
+        { clave: 'DENGUE_NS1',   regex: /(?:dengue\s*ns1|ns1\s*dengue|antigeno\s*ns1)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'DENGUE_IGM',   regex: /(?:dengue\s*igm|anti\s*-?\s*dengue\s*igm)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'DENGUE_IGG',   regex: /(?:dengue\s*igg|anti\s*-?\s*dengue\s*igg)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'VSR',          regex: /(?:virus\s*sincitial\s*respiratorio|vsr)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'INFLUENZA_A',  regex: /(?:influenza\s*a|inf\s*a)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'INFLUENZA_B',  regex: /(?:influenza\s*b|inf\s*b)\D*(positivo|negativo|reactivo|no\s*reactivo)/i },
+        { clave: 'COVID19',      regex: /(?:sars\s*-?\s*cov\s*-?\s*2|covid\s*-?\s*19|ag\s*covid)\D*(positivo|negativo|reactivo|no\s*reactivo)/i }
+      ];
+
+      const hallazgos = [];
+      const clavesVistas = new Set();
+      const textoLimpio = texto.replace(/\r?\n/g, ' ');
+
+      diccParams.forEach((item) => {
+        if (item.soloEGO && !esEGO) return;
+        if (clavesVistas.has(item.clave)) return;
+
+        const claveUpper = item.clave.toUpperCase();
+        if (['GLUC', 'NA', 'K', 'CA'].includes(claveUpper)) {
+          const yaExisteGaso = hallazgos.some((h) => {
+            if (claveUpper === 'GLUC' && /^Glu_GAS\b/i.test(h)) return true;
+            if (claveUpper === 'NA' && /^Na_GAS\b/i.test(h)) return true;
+            if (claveUpper === 'K' && /^K_GAS\b/i.test(h)) return true;
+            if (claveUpper === 'CA' && /^Ca_GAS\b/i.test(h)) return true;
+            return false;
+          });
+          if (yaExisteGaso) return;
+        }
+
+        const match = textoLimpio.match(item.regex);
+        const valor = extraerPrimerGrupo(match);
+        if (valor) {
+          clavesVistas.add(item.clave);
+          hallazgos.push(`${item.clave} ${valor}`);
+        }
+      });
+
+      const salida = depurarSalidaLabs(hallazgos.join(' | '), textoOriginal);
+      if (outputElement) {
+        outputElement.innerText = salida || "No se detectaron parámetros reconocidos.";
+      }
+    }
+
+    function actualizarEstadoLab() {
+      const inp = document.getElementById("labInput");
+      const badge = document.getElementById("labEstadoBadge");
+      const txt = document.getElementById("labEstadoTexto");
+      const out = document.getElementById("labOutput");
+      if (!badge || !txt) return;
+
+      if (inp && inp.value.trim()) {
+        txt.textContent = "PARSED";
+        badge.classList.add("procesando");
+        if (out) {
+          out.classList.remove("escaneo-activo");
+          void out.offsetWidth;
+          out.classList.add("escaneo-activo");
+        }
+        setTimeout(() => badge.classList.remove("procesando"), 600);
+      } else {
+        txt.textContent = "READY";
+        badge.classList.remove("procesando");
+      }
+    }
+
+    function copiarResultadoConCheck(btn) {
+      const outputElement = document.getElementById('labOutput');
+      if (!outputElement || !outputElement.innerText.trim()) return;
+      navigator.clipboard.writeText(outputElement.innerText).then(() => {
+        if (btn) {
+          const textoOriginal = btn.textContent;
+          btn.textContent = '✓ Copiado';
+          btn.style.backgroundColor = '#059669';
+          setTimeout(() => {
+            btn.textContent = textoOriginal;
+            btn.style.backgroundColor = '';
+          }, 1200);
+        }
+      });
+    }
+
+    function limpiarResultadoLaboratorios() {
+      const inp = document.getElementById('labInput');
+      const out = document.getElementById('labOutput');
+      if (inp) inp.value = '';
+      if (out) out.innerText = 'Esperando datos...';
+    }
+
+    function copiarResultado() {
+      const outputElement = document.getElementById('labOutput');
+      const btn = typeof event !== 'undefined' && event && event.target ? event.target : null;
+      if (!outputElement || !outputElement.innerText.trim()) return;
+
+      navigator.clipboard.writeText(outputElement.innerText).then(() => {
+        if (btn) {
+          const textoOriginal = btn.textContent;
+          btn.textContent = '✓ Copiado';
+          btn.style.backgroundColor = '#059669';
+          setTimeout(() => {
+            btn.textContent = textoOriginal;
+            btn.style.backgroundColor = '#10B981';
+          }, 1200);
+        }
+      });
+    }
+
+    // Conversor de texto
+    function actualizarContadorConversor() {
+      const ta = document.getElementById("textoConversor");
+      const cnt = document.getElementById("conversorContador");
+      if (!ta || !cnt) return;
+      cnt.textContent = `${ta.value.length} car.`;
+      cnt.classList.remove("pulso-contador");
+      void cnt.offsetWidth;
+      cnt.classList.add("pulso-contador");
+    }
+
+    function convertirTexto(modo) {
+      const ta = document.getElementById("textoConversor");
+      if (!ta) return;
+      const val = ta.value;
+      if (modo === "mayusculas") ta.value = val.toUpperCase();
+      else if (modo === "minusculas") ta.value = val.toLowerCase();
+      else if (modo === "capitalizar") {
+        ta.value = val.toLowerCase().replace(/\b\w+/g, p => p.charAt(0).toUpperCase() + p.slice(1));
+      }
+      actualizarContadorConversor();
+    }
+
+    function justificarTextoConversor() {
+      const ta = document.getElementById("textoConversor");
+      if (!ta) return;
+      ta.style.textAlign = ta.style.textAlign === "justify" ? "left" : "justify";
+    }
+
+    function copiarTextoConversorConPalomita(btn) {
+      const ta = document.getElementById("textoConversor");
+      if (!ta || !ta.value) return;
+      navigator.clipboard.writeText(ta.value).then(() => {
+        if (btn) {
+          const orig = btn.textContent;
+          btn.classList.add("btn-copiado");
+          btn.textContent = "✓";
+          setTimeout(() => {
+            btn.classList.remove("btn-copiado");
+            btn.textContent = orig;
+          }, 1200);
+        }
+      });
+    }
+
+    function limpiarTextoConversor() {
+      const ta = document.getElementById("textoConversor");
+      if (!ta) return;
+      ta.value = "";
+      ta.style.textAlign = "left";
+      actualizarContadorConversor();
+    }
+
+    function copiarTextoConversor() {
+      const txt = document.getElementById('textoConversor');
+      if (!txt || !txt.value) return;
+      const btn = typeof event !== 'undefined' && event && event.target ? event.target : null;
+      const textoOriginal = btn ? btn.textContent : '';
+      txt.select();
+      navigator.clipboard.writeText(txt.value).then(() => {
+        if (btn) {
+          btn.classList.add('btn-copiado');
+          btn.textContent = '✓ ¡Copiado!';
+          setTimeout(() => {
+            btn.classList.remove('btn-copiado');
+            btn.textContent = textoOriginal;
+          }, 1200);
+        }
+      });
+    }
+
+    function toggleAgregarCuenta() {
+      const contenido = document.getElementById('contenidoAgregarCuenta');
+      const flecha = document.getElementById('flechaAgregarCuenta');
+      if (!contenido) return;
+
+      const estaOculto = contenido.style.display === 'none';
+      contenido.style.display = estaOculto ? 'block' : 'none';
+      if (flecha) {
+        flecha.textContent = estaOculto ? '▾' : '▸';
+      }
+    }
+
+    // ==========================================
+    // PALETAS DIARIAS COORDINADAS
+    // ==========================================
+    (function aplicarPaletaDiariaCoordinada() {
+      const paletas = [
+        { bg: "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#dc2626", titleColor: "#ffffff", primary: "#b91c1c" },
+        { bg: "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#15803d" },
+        { bg: "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#991b1b", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#064e3b", titleColor: "#ffffff", primary: "#059669" },
+        { bg: "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#b91c1c", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#052e16", titleColor: "#ffffff", primary: "#16a34a" },
+        { bg: "linear-gradient(-45deg, #14532d, #4ade80, #ffffff, #166534, #16a34a)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#881337", titleColor: "#ffffff", primary: "#be123c" },
+        { bg: "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#22c55e" },
+        { bg: "linear-gradient(-45deg, #022c22, #15803d, #ffffff, #065f46, #16a34a)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#dc2626", titleColor: "#ffffff", primary: "#b91c1c" },
+        { bg: "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#064e3b", titleColor: "#ffffff", primary: "#10b981" },
+        { bg: "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #059669, #10b981)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#7f1d1d", titleColor: "#ffffff", primary: "#b91c1c" },
+        { bg: "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#052e16", titleColor: "#ffffff", primary: "#15803d" },
+        { bg: "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#991b1b", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#16a34a" },
+        { bg: "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#b91c1c", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#047857", titleColor: "#ffffff", primary: "#10b981" },
+        { bg: "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#dc2626", titleColor: "#ffffff", primary: "#b91c1c" },
+        { bg: "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#16a34a" },
+        { bg: "linear-gradient(-45deg, #14532d, #4ade80, #ffffff, #166534, #16a34a)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#7f1d1d", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#052e16", titleColor: "#ffffff", primary: "#22c55e" },
+        { bg: "linear-gradient(-45deg, #022c22, #15803d, #ffffff, #065f46, #16a34a)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#991b1b", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#064e3b", titleColor: "#ffffff", primary: "#10b981" },
+        { bg: "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #059669, #10b981)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#881337", titleColor: "#ffffff", primary: "#be123c" },
+        { bg: "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#22c55e" },
+        { bg: "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#dc2626", titleColor: "#ffffff", primary: "#b91c1c" },
+        { bg: "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#052e16", titleColor: "#ffffff", primary: "#15803d" },
+        { bg: "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#7f1d1d", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#064e3b", titleColor: "#ffffff", primary: "#10b981" },
+        { bg: "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#991b1b", titleColor: "#ffffff", primary: "#dc2626" },
+        { bg: "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)", cardBg: "#ffffff", border: "#ffffff", headerBg: "#14532d", titleColor: "#ffffff", primary: "#16a34a" }
+      ];
+
+      const ahora = new Date();
+      const inicioAno = new Date(ahora.getFullYear(), 0, 0);
+      const dif = ahora - inicioAno;
+      const unDia = 1000 * 60 * 60 * 24;
+      const diaDelAno = Math.floor(dif / unDia);
+
+      const p = paletas[diaDelAno % paletas.length];
+      document.documentElement.style.setProperty('--primary', p.primary);
+
+      const style = document.createElement('style');
+      style.innerHTML = `
+        body {
+          background: ${p.bg} !important;
+          background-size: 400% 400% !important;
+          animation: gradientBG 12s ease infinite !important;
+        }
+        header {
+          background-color: ${p.headerBg} !important;
+          border: 2px solid ${p.border} !important;
+          box-shadow: 0 8px 25px rgba(0,0,0,0.25) !important;
+        }
+        header h1 {
+          color: ${p.titleColor} !important;
+          text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+        }
+        .card, .user-card, .metric-card {
+          background-color: ${p.cardBg} !important;
+          border: 2px solid ${p.border} !important;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.08) !important;
+        }
+        .card-title {
+          color: ${p.primary} !important;
+          text-align: center !important;
+          justify-content: center !important;
+          display: flex !important;
+          width: 100% !important;
+          font-size: 1.15rem !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.5px !important;
+        }
+        button:not(.btn-danger):not(.postit-btn) {
+          background-color: ${p.primary} !important;
+          color: #FFFFFF !important;
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+
+    // Inicialización
+    renderizarLista(usuarios);
+    actualizarGuardias();
+    sincronizarCuentasNube();
+  </script>
+</body>
+</html>
