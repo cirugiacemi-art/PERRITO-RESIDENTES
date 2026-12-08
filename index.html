@@ -2747,40 +2747,6 @@
 
   // INTERCONSULTAS
  // INTERCONSULTAS
-function forzarMayusculasCampo(el) {
-  if (!el) return;
-  const inicio = el.selectionStart;
-  const fin = el.selectionEnd;
-  el.value = el.value.toUpperCase();
-  if (typeof inicio === "number" && typeof fin === "number") {
-    el.setSelectionRange(inicio, fin);
-  }
-}
-
-function escaparHTMLMayus(val) {
-  return String(val || "")
-    .toUpperCase()
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function limpiarInterconsulta() {
-  [
-    "icFecha", "icTurno", "icCamaArea", "icNombre", "icCuenta", "icEdad",
-    "icEspSolicitante", "icEspSolicitada", "icPresentacion", "icMotivoIngreso",
-    "icMotivoInterconsulta", "icMedicoSolicita", "icMedicoRecibe"
-  ].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-  const sexo = document.getElementById("icSexo");
-  if (sexo) sexo.value = "MASCULINO";
-  const primera = document.getElementById("icTipoPrimera");
-  if (primera) primera.checked = true;
-}
-
 function construirCopiaICPerrito(d) {
   return `
     <div class="icp-formato">
@@ -2795,10 +2761,10 @@ function construirCopiaICPerrito(d) {
 
       <table class="icp-tabla-datos">
         <tr>
-          <td class="icp-etq w-12">NOMBRE:</td>
-          <td colspan="3" class="icp-val w-53">${d.nombre}</td>
-          <td class="icp-etq w-12">CUENTA</td>
-          <td class="icp-val w-23">${d.cuenta}</td>
+          <td class="icp-etq">NOMBRE:</td>
+          <td colspan="3" class="icp-val">${d.nombre}</td>
+          <td class="icp-etq">CUENTA</td>
+          <td class="icp-val">${d.cuenta}</td>
         </tr>
         <tr>
           <td class="icp-etq">EDAD:</td>
@@ -2822,11 +2788,13 @@ function construirCopiaICPerrito(d) {
         </tr>
         <tr>
           <td colspan="3" class="icp-celda-tipo">
-            <span>${d.boxPrimera} PRIMERA VEZ</span>
+            <span class="icp-box">${d.boxPrimera}</span>
+            <span>PRIMERA VEZ</span>
             <span class="icp-casilla-x">${d.xPrimera}</span>
           </td>
           <td colspan="3" class="icp-celda-tipo">
-            <span>${d.boxSubsecuente} SUBSECUENTE</span>
+            <span class="icp-box">${d.boxSubsecuente}</span>
+            <span>SUBSECUENTE</span>
             <span class="icp-casilla-x">${d.xSubsecuente}</span>
           </td>
         </tr>
@@ -2834,16 +2802,16 @@ function construirCopiaICPerrito(d) {
 
       <div class="icp-cuadro-blanco">
         <div class="icp-bloque-clinico">
-          <span class="icp-lbl-clinico">PRESENTACION DE PACIENTE:</span>
-          <span class="icp-txt-clinico">${d.presentacion}</span>
+          <div class="icp-lbl-clinico">PRESENTACION DE PACIENTE:</div>
+          <div class="icp-txt-clinico">${d.presentacion}</div>
         </div>
         <div class="icp-bloque-clinico">
-          <span class="icp-lbl-clinico">MOTIVO DE INGRESO:</span>
-          <span class="icp-txt-clinico">${d.motivoIngreso}</span>
+          <div class="icp-lbl-clinico">MOTIVO DE INGRESO:</div>
+          <div class="icp-txt-clinico">${d.motivoIngreso}</div>
         </div>
         <div class="icp-bloque-clinico">
-          <span class="icp-lbl-clinico">MOTIVO DE LA INTERCONSULTA:</span>
-          <span class="icp-txt-clinico">${d.motivoInterconsulta}</span>
+          <div class="icp-lbl-clinico">MOTIVO DE LA INTERCONSULTA:</div>
+          <div class="icp-txt-clinico">${d.motivoInterconsulta}</div>
         </div>
       </div>
 
@@ -2900,7 +2868,7 @@ function generarPDFInterconsulta() {
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>IC PERRITO</title>
+  <title>INTERCONSULTA A ESPECIALIDAD - ISSET</title>
   <style>
     @page {
       size: letter portrait;
@@ -2969,9 +2937,6 @@ function generarPDFInterconsulta() {
       font-size: 6.8pt;
       vertical-align: middle;
     }
-    .w-12 { width: 12%; }
-    .w-23 { width: 23%; }
-    .w-53 { width: 53%; }
     .icp-etq {
       font-weight: 800;
       background: #F4F4F5;
@@ -2986,6 +2951,11 @@ function generarPDFInterconsulta() {
       font-weight: 800;
       font-size: 6.9pt;
       padding: 1.5px 6px;
+    }
+    .icp-box {
+      font-weight: 900;
+      font-size: 7.8pt;
+      margin-right: 3px;
     }
     .icp-casilla-x {
       display: inline-block;
@@ -3002,7 +2972,7 @@ function generarPDFInterconsulta() {
       border: 1px solid #000000;
       border-top: none;
       padding: 5px 6px;
-      min-height: 98px;
+      min-height: 102px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -3019,6 +2989,7 @@ function generarPDFInterconsulta() {
     }
     .icp-txt-clinico {
       font-weight: 700;
+      min-height: 12px;
     }
     .icp-tabla-firmas {
       width: 100%;
