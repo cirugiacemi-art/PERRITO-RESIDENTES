@@ -2785,91 +2785,79 @@ function construirCopiaICPerrito(d) {
   return `
     <div class="icp-formato">
       <div class="icp-encabezado">
-        <div class="icp-marca-izq">ISSET</div>
+        <div class="icp-logo-box">ISSET</div>
         <div class="icp-titulos">
           <div class="icp-t1">CENTRO DE ESPECIALIDADES MEDICAS ISSET</div>
           <div class="icp-t2">INTERCONSULTA A ESPECIALIDAD</div>
         </div>
-        <div class="icp-marca-izq icp-oculto" aria-hidden="true">ISSET</div>
+        <div class="icp-logo-box icp-fantasma" aria-hidden="true">ISSET</div>
       </div>
 
-      <div class="icp-cuerpo-principal">
-        <div class="icp-col-izq">
-          <table class="icp-grilla">
-            <tr>
-              <td class="icp-etq">NOMBRE:</td>
-              <td colspan="3" class="icp-val">${d.nombre}</td>
-            </tr>
-            <tr>
-              <td class="icp-etq">CUENTA</td>
-              <td class="icp-val">${d.cuenta}</td>
-              <td class="icp-etq">EDAD:</td>
-              <td class="icp-val">${d.edad}</td>
-            </tr>
-            <tr>
-              <td class="icp-etq">SEXO:</td>
-              <td class="icp-val">${d.sexo}</td>
-              <td class="icp-etq">FECHA</td>
-              <td class="icp-val">${d.fecha}</td>
-            </tr>
-            <tr>
-              <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITANTE:</td>
-              <td colspan="2" class="icp-val">${d.espSolicitante}</td>
-            </tr>
-            <tr>
-              <td class="icp-etq">TURNO:</td>
-              <td class="icp-val">${d.turno}</td>
-              <td class="icp-etq">CAMA</td>
-              <td class="icp-val">${d.camaArea}</td>
-            </tr>
-            <tr>
-              <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITADA:</td>
-              <td colspan="2" class="icp-val">${d.espSolicitada}</td>
-            </tr>
-            <tr>
-              <td colspan="2" class="icp-tipo-celda">
-                <span>PRIMERA VEZ</span>
-                <span class="icp-x">${d.xPrimera}</span>
-                <span class="icp-box">${d.boxPrimera}</span>
-              </td>
-              <td colspan="2" class="icp-tipo-celda">
-                <span>SUBSECUENTE</span>
-                <span class="icp-x">${d.xSubsecuente}</span>
-                <span class="icp-box">${d.boxSubsecuente}</span>
-              </td>
-            </tr>
-          </table>
-        </div>
-
-        <div class="icp-col-der">
-          <div class="icp-cuadro-blanco">
-            <div class="icp-linea-bloque">
-              <div class="icp-subetq">PRESENTACION DE PACIENTE:</div>
-              <div class="icp-texto-inline">${d.presentacion}</div>
-            </div>
-            <div class="icp-linea-bloque">
-              <div class="icp-subetq">MOTIVO DE INGRESO:</div>
-              <div class="icp-texto-inline">${d.motivoIngreso}</div>
-            </div>
-            <div class="icp-linea-bloque">
-              <div class="icp-subetq">MOTIVO DE LA INTERCONSULTA:</div>
-              <div class="icp-texto-inline">${d.motivoInterconsulta}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <table class="icp-firmas">
+      <table class="icp-tabla-datos">
         <tr>
-          <td class="icp-firma-val">${d.medicoSolicita}</td>
-          <td class="icp-firma-val">${d.medicoRecibe}</td>
+          <td class="icp-etq w-12">NOMBRE:</td>
+          <td colspan="3" class="icp-val w-53">${d.nombre}</td>
+          <td class="icp-etq w-12">CUENTA</td>
+          <td class="icp-val w-23">${d.cuenta}</td>
         </tr>
         <tr>
-          <td class="icp-firma-pie">
+          <td class="icp-etq">EDAD:</td>
+          <td class="icp-val">${d.edad}</td>
+          <td class="icp-etq">SEXO:</td>
+          <td class="icp-val">${d.sexo}</td>
+          <td class="icp-etq">FECHA</td>
+          <td class="icp-val">${d.fecha}</td>
+        </tr>
+        <tr>
+          <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITANTE:</td>
+          <td colspan="2" class="icp-val">${d.espSolicitante}</td>
+          <td class="icp-etq">TURNO:</td>
+          <td class="icp-val">${d.turno}</td>
+        </tr>
+        <tr>
+          <td class="icp-etq">CAMA</td>
+          <td class="icp-val">${d.camaArea}</td>
+          <td colspan="2" class="icp-etq">ESPECIALIDAD SOLICITADA:</td>
+          <td colspan="2" class="icp-val">${d.espSolicitada}</td>
+        </tr>
+        <tr>
+          <td colspan="3" class="icp-celda-tipo">
+            <span>${d.boxPrimera} PRIMERA VEZ</span>
+            <span class="icp-casilla-x">${d.xPrimera}</span>
+          </td>
+          <td colspan="3" class="icp-celda-tipo">
+            <span>${d.boxSubsecuente} SUBSECUENTE</span>
+            <span class="icp-casilla-x">${d.xSubsecuente}</span>
+          </td>
+        </tr>
+      </table>
+
+      <div class="icp-cuadro-blanco">
+        <div class="icp-bloque-clinico">
+          <span class="icp-lbl-clinico">PRESENTACION DE PACIENTE:</span>
+          <span class="icp-txt-clinico">${d.presentacion}</span>
+        </div>
+        <div class="icp-bloque-clinico">
+          <span class="icp-lbl-clinico">MOTIVO DE INGRESO:</span>
+          <span class="icp-txt-clinico">${d.motivoIngreso}</span>
+        </div>
+        <div class="icp-bloque-clinico">
+          <span class="icp-lbl-clinico">MOTIVO DE LA INTERCONSULTA:</span>
+          <span class="icp-txt-clinico">${d.motivoInterconsulta}</span>
+        </div>
+      </div>
+
+      <table class="icp-tabla-firmas">
+        <tr>
+          <td class="icp-firma-espacio">${d.medicoSolicita}</td>
+          <td class="icp-firma-espacio">${d.medicoRecibe}</td>
+        </tr>
+        <tr>
+          <td class="icp-firma-leyenda">
             NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
             DEL MEDICO QUE SOLICITA INTERCONSULTA
           </td>
-          <td class="icp-firma-pie">
+          <td class="icp-firma-leyenda">
             NOMBRE, FIRMA Y CÉDULA PROFESIONAL<br>
             DEL MEDICO A QUIEN RECIBE INTERCONSULTA
           </td>
@@ -2912,11 +2900,11 @@ function generarPDFInterconsulta() {
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>IC PERRITO_2</title>
+  <title>IC PERRITO</title>
   <style>
     @page {
       size: letter portrait;
-      margin: 6mm 8mm;
+      margin: 5mm 7mm;
     }
     * {
       box-sizing: border-box;
@@ -2933,12 +2921,12 @@ function generarPDFInterconsulta() {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6mm;
-      min-height: 264mm;
+      gap: 4.5mm;
+      min-height: 267mm;
     }
     .icp-formato {
       border: 1.5px solid #000000;
-      padding: 5px 7px;
+      padding: 4px 6px;
       background: #FFFFFF;
       page-break-inside: avoid;
     }
@@ -2946,54 +2934,44 @@ function generarPDFInterconsulta() {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 3px;
-      margin-bottom: 4px;
+      border-bottom: 1.25px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
     }
-    .icp-marca-izq {
+    .icp-logo-box {
       font-weight: 900;
-      font-size: 9pt;
+      font-size: 8.8pt;
       border: 1px solid #000000;
-      padding: 1px 5px;
+      padding: 1px 6px;
     }
-    .icp-oculto {
+    .icp-fantasma {
       visibility: hidden;
     }
     .icp-titulos {
       text-align: center;
-      line-height: 1.18;
+      line-height: 1.15;
     }
     .icp-t1 {
       font-weight: 800;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
     }
     .icp-t2 {
       font-weight: 900;
-      font-size: 8.3pt;
+      font-size: 8.1pt;
     }
-    .icp-cuerpo-principal {
-      display: flex;
-      gap: 6px;
-      align-items: stretch;
-    }
-    .icp-col-izq {
-      width: 54%;
-    }
-    .icp-col-der {
-      width: 46%;
-      display: flex;
-    }
-    .icp-grilla {
+    .icp-tabla-datos {
       width: 100%;
-      height: 100%;
       border-collapse: collapse;
     }
-    .icp-grilla td {
+    .icp-tabla-datos td {
       border: 1px solid #000000;
-      padding: 2px 4px;
+      padding: 1.5px 4px;
       font-size: 6.8pt;
       vertical-align: middle;
     }
+    .w-12 { width: 12%; }
+    .w-23 { width: 23%; }
+    .w-53 { width: 53%; }
     .icp-etq {
       font-weight: 800;
       background: #F4F4F5;
@@ -3003,65 +2981,67 @@ function generarPDFInterconsulta() {
       font-weight: 700;
       word-break: break-word;
     }
-    .icp-tipo-celda {
+    .icp-celda-tipo {
       text-align: center;
       font-weight: 800;
-      white-space: nowrap;
+      font-size: 6.9pt;
+      padding: 1.5px 6px;
     }
-    .icp-x {
+    .icp-casilla-x {
+      display: inline-block;
+      min-width: 15px;
+      margin-left: 6px;
+      border: 1px solid #000000;
       font-weight: 900;
-      margin: 0 2px;
-    }
-    .icp-box {
-      font-weight: 900;
-      font-size: 7.8pt;
+      text-align: center;
+      line-height: 1.1;
     }
     .icp-cuadro-blanco {
       width: 100%;
       background: #FFFFFF;
       border: 1px solid #000000;
-      padding: 4px 6px;
+      border-top: none;
+      padding: 5px 6px;
+      min-height: 98px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 4px;
     }
-    .icp-linea-bloque {
+    .icp-bloque-clinico {
       font-size: 6.8pt;
       line-height: 1.22;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .icp-subetq {
+    .icp-lbl-clinico {
       font-weight: 800;
-      margin-bottom: 1px;
     }
-    .icp-texto-inline {
+    .icp-txt-clinico {
       font-weight: 700;
-      min-height: 12px;
     }
-    .icp-firmas {
+    .icp-tabla-firmas {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 4px;
+      margin-top: 3px;
     }
-    .icp-firmas td {
+    .icp-tabla-firmas td {
       border: 1px solid #000000;
       width: 50%;
       text-align: center;
     }
-    .icp-firma-val {
+    .icp-firma-espacio {
       height: 18px;
       padding: 2px 4px;
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 700;
       vertical-align: bottom;
     }
-    .icp-firma-pie {
-      padding: 2px 4px;
-      font-size: 6.3pt;
+    .icp-firma-leyenda {
+      padding: 1.5px 4px;
+      font-size: 6.1pt;
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.12;
       background: #FAFAFA;
     }
   </style>
