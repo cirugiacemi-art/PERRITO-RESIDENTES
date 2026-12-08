@@ -6,8 +6,8 @@
   <title>PERRITO RESIDENTES</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       --primary: #4169E1; /* Azul Rey */
@@ -18,14 +18,12 @@
       --bg-gradient: linear-gradient(-45deg, #a8c0ff, #3f2b96, #89f7fe, #66a6ff, #f77062, #fe5196);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-    }
-
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    
     body {
+      <div style="background: transparent !important; width: 100%; display: flex; justify-content: center; align-items: center; margin-bottom: 12px; padding: 10px;">
+    <img src="PERRITO2.png" alt="PERRITO 2" style="max-height: 90px; width: auto; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));">
+</div>
       background: var(--bg-gradient);
       background-size: 400% 400%;
       animation: gradientBG 12s ease infinite;
@@ -53,7 +51,7 @@
       align-items: center;
       justify-content: center;
     }
-
+    
     header h1 {
       color: #FFFFFF;
       font-size: 2.2rem;
@@ -70,7 +68,7 @@
       margin-bottom: 12px;
       font-weight: 600;
     }
-
+    
     /* Layout Estricto de 3 Columnas */
     .dashboard {
       display: grid;
@@ -167,14 +165,6 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
 
-    .user-info {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      min-width: 0;
-    }
-
     .user-info strong {
       font-size: 0.88rem;
       display: block;
@@ -187,138 +177,12 @@
       color: #64748B;
     }
 
-    .user-info .badge-esp {
-      margin-left: 0 !important;
-      margin-top: 2px;
-    }
-
     .btn-copiado {
-      background-color: #10B981 !important;
-      color: white !important;
-      transition: background-color 0.2s ease;
-    }
-
-    /* Botones de filtro por especialidad (CIRUGIA primero) */
-    .filtro-especialidades {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .btn-filtro-esp {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px !important;
-      border-radius: 999px !important;
-      border: 1.5px solid #CBD5E1 !important;
-      background-color: #F8FAFC !important;
-      color: #1E293B !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      line-height: 1.2;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
-    }
-
-    .btn-filtro-esp:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.04);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
-    }
-
-    .btn-filtro-esp.activo {
-      outline: 2.5px solid var(--primary-dark, #1D4ED8);
-      outline-offset: 1px;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
-    }
-
-    .btn-filtro-esp[data-esp="CIRUGIA"] {
-      order: 1;
-    }
-
-    /* Insignias de color por especialidad en tarjetas de cuenta */
-    .badge-esp {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      margin-left: 6px;
-      vertical-align: middle;
-      border: 1px solid transparent;
-    }
-
-    /* CIRUGIA - Azul marino */
-    .btn-filtro-esp[data-esp="CIRUGIA"],
-    .badge-esp.esp-CIRUGIA {
-      background-color: #1E3A8A !important;
-      color: #FFFFFF !important;
-      border-color: #172554 !important;
-    }
-
-    /* GYO - Rosado */
-    .btn-filtro-esp[data-esp="GYO"],
-    .badge-esp.esp-GYO {
-      background-color: #FCE7F3 !important;
-      color: #9D174D !important;
-      border-color: #EC4899 !important;
-    }
-
-    /* MI - Azul celeste */
-    .btn-filtro-esp[data-esp="MI"],
-    .badge-esp.esp-MI {
-      background-color: #E0F2FE !important;
-      color: #0369A1 !important;
-      border-color: #0EA5E9 !important;
-    }
-
-    /* TYO - Rojo */
-    .btn-filtro-esp[data-esp="TYO"],
-    .badge-esp.esp-TYO {
-      background-color: #FEE2E2 !important;
-      color: #B91C1C !important;
-      border-color: #EF4444 !important;
-    }
-
-    /* URG - Rojo sangre */
-    .btn-filtro-esp[data-esp="URG"],
-    .badge-esp.esp-URG {
-      background-color: #FCA5A5 !important;
-      color: #7F1D1D !important;
-      border-color: #991B1B !important;
-    }
-
-    /* PEDIA - Amarillo */
-    .btn-filtro-esp[data-esp="PEDIA"],
-    .badge-esp.esp-PEDIA {
-      background-color: #FEF08A !important;
-      color: #854D0E !important;
-      border-color: #EAB308 !important;
-    }
-
-    /* APOYO - Médicos de Apoyo */
-    .btn-filtro-esp[data-esp="APOYO"],
-    .badge-esp.esp-APOYO {
-      background-color: #EDE9FE !important;
-      color: #5B21B6 !important;
-      border-color: #8B5CF6 !important;
-    }
-
-    /* Barra/selector de especialidad compacta en horizontal */
-    .select-esp-corto {
-      width: 92px !important;
-      max-width: 92px !important;
-      margin: 0 !important;
-      padding: 3px 5px !important;
-      border-radius: 6px !important;
-      font-size: 0.7rem !important;
-      border: 1px solid #CBD5E1 !important;
-    }
-
+  background-color: #10B981 !important; /* Verde al copiar */
+  color: white !important;
+  transition: background-color 0.2s ease;
+}
+    
     /* Guardiómetro y Calendario */
     .guardia-badge {
       background: #EFF6FF;
@@ -359,90 +223,36 @@
     .calendar {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 4px;
       text-align: center;
       font-size: 0.8rem;
       margin-top: 8px;
     }
 
     .calendar-header {
-      font-weight: 800;
-      font-size: 0.72rem;
-      color: var(--primary-dark);
-      background: #EFF6FF;
-      border-radius: 6px;
-      padding: 5px 0;
-      letter-spacing: 0.03em;
+      font-weight: bold;
+      color: var(--primary);
+      padding: 4px 0;
     }
 
     .calendar-day {
-      position: relative;
-      cursor: pointer;
       padding: 6px 2px;
-      background: #FFFFFF;
-      border-radius: 8px;
+      background: #F8FAFC;
+      border-radius: 6px;
       border: 1px solid #E2E8F0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-height: 44px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
-    }
-
-    .calendar-day small {
-      font-size: 0.64rem !important;
-      font-weight: 800 !important;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: #F1F5F9;
-      color: #334155;
-      line-height: 1.2;
-    }
-
-    .calendar-day:hover {
-      transform: translateY(-2px) scale(1.04);
-      border-color: var(--primary);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
-      z-index: 2;
     }
 
     .calendar-day.today {
-      background: linear-gradient(160deg, var(--primary), var(--primary-dark)) !important;
-      color: #FFFFFF !important;
-      border-color: var(--primary-dark) !important;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
-    }
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
 
-    .calendar-day.today small {
-      background: rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-    }
-
-    .calendar-day.festivo {
-      background: linear-gradient(160deg, #10B981, #059669) !important;
-      color: #FFFFFF !important;
-      border-color: #047857 !important;
-      font-weight: 800;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
-    }
-
-    .calendar-day.festivo small {
-      background: rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-    }
-
-    .calendar-day.today:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 5px 12px rgba(65, 105, 225, 0.35);
-    }
-
-    .calendar-day.festivo:hover {
-      filter: brightness(1.05);
-      box-shadow: 0 5px 12px rgba(16, 185, 129, 0.35);
-    }
+.calendar-day.festivo {
+    background-color: #10B981 !important;
+    color: white !important;
+    font-weight: bold;
+}
 
     textarea { height: 110px; resize: vertical; }
 
@@ -458,640 +268,903 @@
       min-height: 70px;
     }
 
-    .cal-tooltip {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      line-height: 1.35;
-      max-width: 240px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      opacity: 0;
-      transform: translate(-50%, calc(-100% - 10px));
-      transition: opacity 0.14s ease;
-    }
-
-    .cal-tooltip.visible {
-      opacity: 1;
-    }
-
-    .cal-tooltip-title {
-      display: block;
-      font-weight: 700;
-      color: #34d399;
-      margin-bottom: 2px;
-    }
-
-    /* Brillo y animación en "Guardia Hoy" y en conteo de Guardias A, B, C y D */
-    .guardiometro-hoy-brillante {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(165deg, #FEF3C7 0%, #FDE68A 48%, #F59E0B 100%) !important;
-      border: 2px solid #B45309 !important;
-      border-style: solid !important;
-      box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.8),
-        0 6px 16px rgba(245, 158, 11, 0.28),
-        0 0 12px rgba(251, 191, 36, 0.24) !important;
-      animation: pulsoBrilloGuardia 3.2s ease-in-out infinite;
-    }
-
-    .guardiometro-hoy-brillante::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -75%;
-      width: 55%;
-      height: 180%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.58) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: rotate(22deg);
-      animation: barridoBrilloGuardia 3.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .guardiometro-hoy-lbl {
-      position: relative;
-      z-index: 1;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #78350F;
-    }
-
-    .guardiometro-hoy-valor {
-      position: relative;
-      z-index: 1;
-      color: #9A3412 !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    .guardiometro-hoy-fecha {
-      position: relative;
-      z-index: 1;
-      color: #78350F !important;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .guardia-metric-brillante {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(165deg, #FEF9C3 0%, #FDE047 65%, #FACC15 100%) !important;
-      border: 1.5px solid #D97706 !important;
-      color: #78350F !important;
-      font-weight: 700;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 4px 12px rgba(245, 158, 11, 0.22) !important;
-      animation: pulsoBrilloGuardia 3.4s ease-in-out infinite;
-    }
-
-    .guardia-metric-brillante::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -80%;
-      width: 55%;
-      height: 180%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.55) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: rotate(22deg);
-      animation: barridoBrilloGuardia 4.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .guardia-metric-brillante strong {
-      position: relative;
-      z-index: 1;
-      color: #9A3412 !important;
-      font-weight: 900;
-    }
-
-    @keyframes barridoBrilloGuardia {
-      0% {
-        left: -80%;
-        opacity: 0;
-      }
-      20% {
-        opacity: 1;
-      }
-      55% {
-        left: 135%;
-        opacity: 1;
-      }
-      100% {
-        left: 135%;
-        opacity: 0;
-      }
-    }
-
-    @keyframes pulsoBrilloGuardia {
-      0%, 100% {
-        box-shadow:
-          inset 0 2px 0 rgba(255, 255, 255, 0.8),
-          0 5px 14px rgba(245, 158, 11, 0.24),
-          0 0 10px rgba(251, 191, 36, 0.2);
-      }
-      50% {
-        box-shadow:
-          inset 0 2px 0 rgba(255, 255, 255, 0.95),
-          0 7px 20px rgba(245, 158, 11, 0.38),
-          0 0 18px rgba(253, 224, 71, 0.42);
-      }
-    }
-
-    /* Apartado MAYUSCULAS/minusculas adaptado a la paleta diaria + animación */
-    .conversor-texto-card {
-      position: relative;
-      overflow: hidden;
-      border-top: 3px solid var(--primary, #2563EB);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
-    }
-
-    .conversor-texto-card:hover {
-      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 18%, transparent);
-    }
-
-    .conversor-texto-titulo {
-      gap: 8px;
-    }
-
-    .conversor-contador {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--primary-dark, #1E3A8A);
-      background: color-mix(in srgb, var(--primary, #2563EB) 10%, #FFFFFF);
-      border: 1px solid color-mix(in srgb, var(--primary, #2563EB) 28%, transparent);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.25s ease;
-    }
-
-    .conversor-contador.pulso-contador {
-      transform: scale(1.1);
-      background: color-mix(in srgb, var(--primary, #2563EB) 18%, #FFFFFF);
-    }
-
-    .conversor-textarea {
-      width: 100% !important;
-      height: 84px !important;
-      padding: 10px 12px !important;
-      border-radius: 10px !important;
-      border: 1px solid #CBD5E1 !important;
-      background: #F8FAFC !important;
-      resize: vertical !important;
-      font-family: inherit !important;
-      font-size: 0.8rem !important;
-      line-height: 1.4 !important;
-      margin-bottom: 10px !important;
-      box-sizing: border-box !important;
-      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .conversor-textarea:focus {
-      background: #FFFFFF !important;
-      border-color: var(--primary, #2563EB) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 20%, transparent);
-    }
-
-    .conversor-botones-fila {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .conversor-btn {
-      position: relative;
-      overflow: hidden;
-      flex: 1 1 auto;
-      min-width: 0;
-      margin: 0 !important;
-      font-size: 0.64rem !important;
-      font-weight: 700 !important;
-      padding: 7px 5px !important;
-      border-radius: 8px !important;
-      white-space: nowrap;
-      cursor: pointer;
-      color: #FFFFFF !important;
-      background-color: var(--primary, #2563EB) !important;
-      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #2563EB) 26%, transparent);
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease;
-    }
-
-    .conversor-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      filter: brightness(1.08);
-      box-shadow: 0 5px 12px color-mix(in srgb, var(--primary, #2563EB) 36%, transparent);
-    }
-
-    .conversor-btn:active,
-    .conversor-btn.btn-seleccionado {
-      animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 32%, transparent), 0 4px 10px rgba(15, 23, 42, 0.2);
-    }
-
-    .conversor-btn-justif {
-      background-color: color-mix(in srgb, var(--primary, #0284C7) 78%, var(--primary-dark, #1E3A8A)) !important;
-      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #0284C7) 28%, transparent);
-    }
-
-    .conversor-btn-copiar {
-      flex: 0 0 auto !important;
-      padding: 7px 8px !important;
-      background-color: var(--primary-dark, #1D4ED8) !important;
-      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1D4ED8) 30%, transparent);
-    }
-
-    .conversor-btn-copiar.btn-copiado {
-      background-color: #10B981 !important;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
-    }
-
-    .conversor-btn-limpiar {
-      flex: 0 0 auto !important;
-      padding: 7px 8px !important;
-      background-color: color-mix(in srgb, var(--primary-dark, #1E3A8A) 65%, #334155) !important;
-      box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1E3A8A) 26%, transparent);
-    }
-
-    @keyframes reboteSeleccionBoton {
-      0% {
-        transform: scale(0.92);
-      }
-      50% {
-        transform: scale(1.09) translateY(-1px);
-      }
-      100% {
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    /* Estilo científico de laboratorio + paleta del día + misma animación de botones */
-    .lab-analizador-card {
-      position: relative !important;
-      overflow: hidden !important;
-      border-top: 3px solid var(--primary, #06B6D4) !important;
-      transition: border-color 0.25s ease !important;
-    }
-
-    .lab-analizador-titulo {
-      gap: 8px !important;
-    }
-
-    .lab-estado-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #ECFEFF;
-      color: var(--primary-dark, #0E7490);
-      border: 1px solid #A5F3FC;
-      white-space: nowrap;
-    }
-
-    .lab-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--primary, #10B981);
-      box-shadow: 0 0 8px var(--primary, #10B981);
-      animation: pulsoLedLab 1.8s ease-in-out infinite;
-    }
-
-    .lab-estado-badge.procesando .lab-led {
-      background: #06B6D4;
-      box-shadow: 0 0 10px #06B6D4;
-      animation: pulsoLedLab 0.55s ease-in-out infinite;
-    }
-
-    @keyframes pulsoLedLab {
-      0%, 100% {
-        transform: scale(0.92);
-        opacity: 0.75;
-      }
-      50% {
-        transform: scale(1.22);
-        opacity: 1;
-      }
-    }
-
-    .lab-input-muestra {
-      border: 1.5px solid #BAE6FD !important;
-      background: #F0F9FF !important;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-      font-size: 0.78rem !important;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
-    }
-
-    .lab-input-muestra:focus {
-      background: #FFFFFF !important;
-      border-color: var(--primary, #0284C7) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #06B6D4) 24%, transparent) !important;
-    }
-
-    .lab-etiqueta-salida {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--primary-dark, #0F766E);
-      margin-top: 8px;
-      margin-bottom: 4px;
-    }
-
-    .lab-output-cientifico {
-      position: relative !important;
-      overflow: hidden !important;
-      background-color: #F8FAFC !important;
-      background-image:
-        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px) !important;
-      background-size: 14px 14px !important;
-      border: 1.5px solid #99F6E4 !important;
-      border-left: 4px solid var(--primary, #0D9488) !important;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-      font-size: 0.78rem !important;
-      line-height: 1.45 !important;
-    }
-
-    .lab-output-cientifico.escaneo-activo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(6, 182, 212, 0.22) 50%,
-        transparent 100%
-      );
-      animation: barridoEscanerLab 0.75s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes barridoEscanerLab {
-      0% {
-        transform: translateX(-100%);
-      }
-      100% {
-        transform: translateX(100%);
-      }
-    }
-
-    .lab-acciones-fila {
-      display: flex !important;
-      gap: 8px !important;
-      margin-top: 10px !important;
-    }
-
-    .lab-btn-accion {
-      position: relative !important;
-      overflow: hidden !important;
-      margin: 0 !important;
-      border-radius: 8px !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      color: #FFFFFF !important;
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease !important;
-    }
-
-    .lab-btn-copiar {
-      flex: 1 !important;
-      background-color: var(--primary, #10B981) !important;
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #10B981) 35%, transparent) !important;
-    }
-
-    .lab-btn-limpiar {
-      padding: 8px 12px !important;
-      background-color: var(--primary-dark, #475569) !important;
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary-dark, #475569) 32%, transparent) !important;
-    }
-
-    .lab-btn-accion:hover {
-      transform: translateY(-2px) scale(1.03) !important;
-      filter: brightness(1.08) !important;
-      box-shadow: 0 6px 14px color-mix(in srgb, var(--primary, #0284C7) 42%, transparent) !important;
-    }
-
-    .lab-btn-accion:active,
-    .lab-btn-accion.btn-seleccionado {
-      animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #10B981) 35%, transparent), 0 4px 12px rgba(15, 23, 42, 0.22) !important;
-    }
-
-    /* Guardiómetro animado y alineado con la paleta diaria */
-    .guardiometro-card-animada {
-      position: relative;
-      overflow: hidden;
-      border-top: 3px solid var(--primary, #2563EB) !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease !important;
-    }
-
-    .guardiometro-card-animada:hover {
-      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 16%, transparent) !important;
-    }
-
-    .guardio-btn-mini,
-    .guardio-btn-sync {
-      margin: 0 !important;
-      padding: 4px 8px !important;
-      border-radius: 8px !important;
-      font-size: 0.7rem !important;
-      font-weight: 700 !important;
-      color: #FFFFFF !important;
-      background-color: var(--primary, #2563EB) !important;
-      cursor: pointer;
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease !important;
-    }
-
-    .guardio-btn-mini:hover,
-    .guardio-btn-sync:hover {
-      transform: translateY(-1px) scale(1.04);
-      filter: brightness(1.08);
-    }
-
-    .guardio-select,
-    .guardio-input {
-      width: 100% !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-      padding: 6px 8px !important;
-      border-radius: 8px !important;
-      border: 1.5px solid #CBD5E1 !important;
-      background: #F8FAFC !important;
-      font-size: 0.76rem !important;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
-    }
-
-    .guardio-select:focus,
-    .guardio-input:focus {
-      outline: none;
-      background: #FFFFFF !important;
-      border-color: var(--primary, #2563EB) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 20%, transparent) !important;
-    }
-
-    .guardio-rotaciones-panel {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--primary, #2563EB) 6%, #F8FAFC);
-      border: 1.5px solid color-mix(in srgb, var(--primary, #2563EB) 28%, #CBD5E1);
-      animation: aparecerPanelGuardio 0.22s ease-out;
-    }
-
-    @keyframes aparecerPanelGuardio {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .guardio-rotaciones-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-      color: var(--primary-dark, #1E3A8A);
-    }
-
-    .guardio-lbl {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #334155;
-      margin-top: 6px;
-      margin-bottom: 2px;
-    }
-
-    .guardio-grid-2 {
+    .notes-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
     }
 
-    .guardio-ayuda-dia {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.66rem;
-      color: #475569;
-      line-height: 1.3;
-    }
-
-    .guardio-form-acciones {
-      display: flex;
-      gap: 6px;
-      margin-top: 9px;
-    }
-
-    .guardio-btn-primario,
-    .guardio-btn-secundario {
-      position: relative;
-      overflow: hidden;
-      margin: 0 !important;
-      padding: 7px 10px !important;
-      border-radius: 8px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      color: #FFFFFF !important;
-      cursor: pointer;
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease !important;
-    }
-
-    .guardio-btn-primario {
-      flex: 1;
-      background-color: var(--primary, #2563EB) !important;
-      box-shadow: 0 2px 8px color-mix(in srgb, var(--primary, #2563EB) 30%, transparent);
-    }
-
-    .guardio-btn-secundario {
-      background-color: var(--primary-dark, #1E3A8A) !important;
-      box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-dark, #1E3A8A) 28%, transparent);
-    }
-
-    .guardio-btn-primario:hover,
-    .guardio-btn-secundario:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.08);
-    }
-
-    .guardio-btn-primario:active,
-    .guardio-btn-primario.btn-seleccionado,
-    .guardio-btn-secundario:active,
-    .guardio-btn-secundario.btn-seleccionado {
-      animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-    }
-
-    .guardio-lista-rotaciones {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 170px;
-      overflow-y: auto;
-    }
-
-    .guardio-item-rot {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-left: 3px solid var(--primary, #2563EB);
+    .postit {
+      background: #FEF08A;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.7rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      padding: 8px;
+      box-shadow: 2px 4px 6px rgba(0,0,0,0.1);
+      position: relative;
     }
 
-    .guardio-item-rot:hover {
-      transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    .postit textarea {
+      background: transparent;
+      border: none;
+      height: 75px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #713F12;
+      resize: none;
     }
 
-    .guardio-item-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .guardio-item-btn {
-      margin: 0 !important;
-      padding: 3px 6px !important;
-      font-size: 0.66rem !important;
-      border-radius: 6px !important;
+    .postit-del {
+      position: absolute;
+      top: 2px;
+      right: 6px;
       cursor: pointer;
+      font-weight: bold;
+      color: #A16207;
     }
+    
+/* Filtros por especialidad (debajo de Usr / Pass) */
+.filtro-especialidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
 
-    .guardio-metric-pulso {
-      animation: reboteSeleccionBoton 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+.btn-filtro-esp {
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  line-height: 1.2;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
 
-  </style>  
+.btn-filtro-esp:hover {
+  transform: translateY(-1px);
+}
+
+.btn-filtro-esp.activo {
+  outline: 2px solid #0F172A;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+/* Insignias de color por especialidad en tarjetas de cuenta */
+.badge-esp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* GYO - Rosado */
+.btn-filtro-esp[data-esp="GYO"],
+.badge-esp.esp-GYO {
+  background-color: #FCE7F3 !important;
+  color: #9D174D !important;
+  border-color: #EC4899 !important;
+}
+
+/* MI - Azul celeste */
+.btn-filtro-esp[data-esp="MI"],
+.badge-esp.esp-MI {
+  background-color: #E0F2FE !important;
+  color: #0369A1 !important;
+  border-color: #0EA5E9 !important;
+}
+
+/* TYO - Rojo */
+.btn-filtro-esp[data-esp="TYO"],
+.badge-esp.esp-TYO {
+  background-color: #FEE2E2 !important;
+  color: #B91C1C !important;
+  border-color: #EF4444 !important;
+}
+
+/* URG - Rojo sangre */
+.btn-filtro-esp[data-esp="URG"],
+.badge-esp.esp-URG {
+  background-color: #FCA5A5 !important;
+  color: #7F1D1D !important;
+  border-color: #991B1B !important;
+}
+
+/* CIRUGIA - Azul marino */
+.btn-filtro-esp[data-esp="CIRUGIA"],
+.badge-esp.esp-CIRUGIA {
+  background-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+  border-color: #172554 !important;
+}
+
+/* PEDIA - Amarillo */
+.btn-filtro-esp[data-esp="PEDIA"],
+.badge-esp.esp-PEDIA {
+  background-color: #FEF08A !important;
+  color: #854D0E !important;
+  border-color: #EAB308 !important;
+}
+
+/* APOYO - Médicos de Apoyo */
+.btn-filtro-esp[data-esp="APOYO"],
+.badge-esp.esp-APOYO {
+  background-color: #EDE9FE !important;
+  color: #5B21B6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+/* Distribución vertical: Cuenta -> Contraseña -> Especialidad */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.user-info .badge-esp {
+  margin-left: 0 !important;
+  margin-top: 2px;
+}
+
+/* Barra/selector de especialidad compacta en horizontal */
+.select-esp-corto {
+  width: 92px !important;
+  max-width: 92px !important;
+  margin: 0 !important;
+  padding: 3px 5px !important;
+  border-radius: 6px !important;
+  font-size: 0.7rem !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+.cal-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  max-width: 240px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity 0.14s ease;
+}
+
+.cal-tooltip.visible {
+  opacity: 1;
+}
+
+.cal-tooltip-title {
+  display: block;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 2px;
+}
+
+/* Resaltado dinámico al pasar por cada día del calendario */
+.calendar-day {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+.calendar-day:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+  z-index: 2;
+}
+
+.calendar-day.today:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 5px 12px rgba(65, 105, 225, 0.35);
+}
+
+.calendar-day.festivo:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.35);
+}    
+
+/* Brillo y animación en "Guardia Hoy" y en conteo de Guardias A, B, C y D */
+.guardiometro-hoy-brillante {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #FEF3C7 0%, #FDE68A 48%, #F59E0B 100%) !important;
+  border: 2px solid #B45309 !important;
+  border-style: solid !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    0 6px 16px rgba(245, 158, 11, 0.28),
+    0 0 12px rgba(251, 191, 36, 0.24) !important;
+  animation: pulsoBrilloGuardia 3.2s ease-in-out infinite;
+}
+
+.guardiometro-hoy-brillante::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -75%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(22deg);
+  animation: barridoBrilloGuardia 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.guardiometro-hoy-lbl {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #78350F;
+}
+
+.guardiometro-hoy-valor {
+  position: relative;
+  z-index: 1;
+  color: #9A3412 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.guardiometro-hoy-fecha {
+  position: relative;
+  z-index: 1;
+  color: #78350F !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.guardia-metric-brillante {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #FEF9C3 0%, #FDE047 65%, #FACC15 100%) !important;
+  border: 1.5px solid #D97706 !important;
+  color: #78350F !important;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(245, 158, 11, 0.22) !important;
+  animation: pulsoBrilloGuardia 3.4s ease-in-out infinite;
+}
+
+.guardia-metric-brillante::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -80%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(22deg);
+  animation: barridoBrilloGuardia 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.guardia-metric-brillante strong {
+  position: relative;
+  z-index: 1;
+  color: #9A3412 !important;
+  font-weight: 900;
+}
+
+@keyframes barridoBrilloGuardia {
+  0% {
+    left: -80%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    left: 135%;
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+@keyframes pulsoBrilloGuardia {
+  0%, 100% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.8),
+      0 5px 14px rgba(245, 158, 11, 0.24),
+      0 0 10px rgba(251, 191, 36, 0.2);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.95),
+      0 7px 20px rgba(245, 158, 11, 0.38),
+      0 0 18px rgba(253, 224, 71, 0.42);
+  }
+}
+
+/* Calendario de guardias con mejor jerarquía y lectura rápida */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.calendar-header {
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--primary-dark);
+  background: #EFF6FF;
+  border-radius: 6px;
+  padding: 5px 0;
+  letter-spacing: 0.03em;
+}
+
+.calendar-day {
+  position: relative;
+  cursor: pointer;
+  padding: 6px 2px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+.calendar-day small {
+  font-size: 0.64rem !important;
+  font-weight: 800 !important;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  line-height: 1.2;
+}
+
+.calendar-day:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+  z-index: 2;
+}
+
+.calendar-day.today {
+  background: linear-gradient(160deg, var(--primary), var(--primary-dark)) !important;
+  color: #FFFFFF !important;
+  border-color: var(--primary-dark) !important;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+}
+
+.calendar-day.today small {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.calendar-day.festivo {
+  background: linear-gradient(160deg, #10B981, #059669) !important;
+  color: #FFFFFF !important;
+  border-color: #047857 !important;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+}
+
+.calendar-day.festivo small {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+/* Apartado MAYUSCULAS/minusculas adaptado a la paleta diaria + animación */
+.conversor-texto-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--primary, #2563EB);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+}
+
+.conversor-texto-card:hover {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 18%, transparent);
+}
+
+.conversor-texto-titulo {
+  gap: 8px;
+}
+
+.conversor-contador {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary-dark, #1E3A8A);
+  background: color-mix(in srgb, var(--primary, #2563EB) 10%, #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--primary, #2563EB) 28%, transparent);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.25s ease;
+}
+
+.conversor-contador.pulso-contador {
+  transform: scale(1.1);
+  background: color-mix(in srgb, var(--primary, #2563EB) 18%, #FFFFFF);
+}
+
+.conversor-textarea {
+  width: 100% !important;
+  height: 84px !important;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #F8FAFC !important;
+  resize: vertical !important;
+  font-family: inherit !important;
+  font-size: 0.8rem !important;
+  line-height: 1.4 !important;
+  margin-bottom: 10px !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.conversor-textarea:focus {
+  background: #FFFFFF !important;
+  border-color: var(--primary, #2563EB) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 20%, transparent);
+}
+
+.conversor-botones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.conversor-btn {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+  padding: 7px 5px !important;
+  border-radius: 8px !important;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #FFFFFF !important;
+  background-color: var(--primary, #2563EB) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #2563EB) 26%, transparent);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease;
+}
+
+.conversor-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--primary, #2563EB) 36%, transparent);
+}
+
+.conversor-btn:active,
+.conversor-btn.btn-seleccionado {
+  animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 32%, transparent), 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+/* Variaciones armónicas basadas en la paleta diaria */
+.conversor-btn-justif {
+  background-color: color-mix(in srgb, var(--primary, #0284C7) 78%, var(--primary-dark, #1E3A8A)) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary, #0284C7) 28%, transparent);
+}
+
+.conversor-btn-copiar {
+  flex: 0 0 auto !important;
+  padding: 7px 8px !important;
+  background-color: var(--primary-dark, #1D4ED8) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1D4ED8) 30%, transparent);
+}
+
+.conversor-btn-copiar.btn-copiado {
+  background-color: #10B981 !important;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+}
+
+.conversor-btn-limpiar {
+  flex: 0 0 auto !important;
+  padding: 7px 8px !important;
+  background-color: color-mix(in srgb, var(--primary-dark, #1E3A8A) 65%, #334155) !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-dark, #1E3A8A) 26%, transparent);
+}
+
+@keyframes reboteSeleccionBoton {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.09) translateY(-1px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}  
+
+/* Estilo científico de laboratorio + paleta del día + misma animación de botones */
+.lab-analizador-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-top: 3px solid var(--primary, #06B6D4) !important;
+  transition: border-color 0.25s ease !important;
+}
+
+.lab-analizador-titulo {
+  gap: 8px !important;
+}
+
+.lab-estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ECFEFF;
+  color: var(--primary-dark, #0E7490);
+  border: 1px solid #A5F3FC;
+  white-space: nowrap;
+}
+
+.lab-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary, #10B981);
+  box-shadow: 0 0 8px var(--primary, #10B981);
+  animation: pulsoLedLab 1.8s ease-in-out infinite;
+}
+
+.lab-estado-badge.procesando .lab-led {
+  background: #06B6D4;
+  box-shadow: 0 0 10px #06B6D4;
+  animation: pulsoLedLab 0.55s ease-in-out infinite;
+}
+
+@keyframes pulsoLedLab {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.lab-input-muestra {
+  border: 1.5px solid #BAE6FD !important;
+  background: #F0F9FF !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.78rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.lab-input-muestra:focus {
+  background: #FFFFFF !important;
+  border-color: var(--primary, #0284C7) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #06B6D4) 24%, transparent) !important;
+}
+
+.lab-etiqueta-salida {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary-dark, #0F766E);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.lab-output-cientifico {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: #F8FAFC !important;
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px) !important;
+  background-size: 14px 14px !important;
+  border: 1.5px solid #99F6E4 !important;
+  border-left: 4px solid var(--primary, #0D9488) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.78rem !important;
+  line-height: 1.45 !important;
+}
+
+.lab-output-cientifico.escaneo-activo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.22) 50%,
+    transparent 100%
+  );
+  animation: barridoEscanerLab 0.75s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes barridoEscanerLab {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.lab-acciones-fila {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+
+.lab-btn-accion {
+  position: relative !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  color: #FFFFFF !important;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease, background-color 0.25s ease !important;
+}
+
+.lab-btn-copiar {
+  flex: 1 !important;
+  background-color: var(--primary, #10B981) !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--primary, #10B981) 35%, transparent) !important;
+}
+
+.lab-btn-limpiar {
+  padding: 8px 12px !important;
+  background-color: var(--primary-dark, #475569) !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--primary-dark, #475569) 32%, transparent) !important;
+}
+
+.lab-btn-accion:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--primary, #0284C7) 42%, transparent) !important;
+}
+
+.lab-btn-accion:active,
+.lab-btn-accion.btn-seleccionado {
+  animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #10B981) 35%, transparent), 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Guardiómetro animado y alineado con la paleta diaria */
+.guardiometro-card-animada {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--primary, #2563EB) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease !important;
+}
+
+.guardiometro-card-animada:hover {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--primary, #2563EB) 16%, transparent) !important;
+}
+
+.guardio-btn-mini,
+.guardio-btn-sync {
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  background-color: var(--primary, #2563EB) !important;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease !important;
+}
+
+.guardio-btn-mini:hover,
+.guardio-btn-sync:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: brightness(1.08);
+}
+
+.guardio-select,
+.guardio-input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #F8FAFC !important;
+  font-size: 0.76rem !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+.guardio-select:focus,
+.guardio-input:focus {
+  outline: none;
+  background: #FFFFFF !important;
+  border-color: var(--primary, #2563EB) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #2563EB) 20%, transparent) !important;
+}
+
+.guardio-rotaciones-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary, #2563EB) 6%, #F8FAFC);
+  border: 1.5px solid color-mix(in srgb, var(--primary, #2563EB) 28%, #CBD5E1);
+  animation: aparecerPanelGuardio 0.22s ease-out;
+}
+
+@keyframes aparecerPanelGuardio {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.guardio-rotaciones-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: var(--primary-dark, #1E3A8A);
+}
+
+.guardio-lbl {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.guardio-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.guardio-ayuda-dia {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.66rem;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.guardio-form-acciones {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.guardio-btn-primario,
+.guardio-btn-secundario {
+  position: relative;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease !important;
+}
+
+.guardio-btn-primario {
+  flex: 1;
+  background-color: var(--primary, #2563EB) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary, #2563EB) 30%, transparent);
+}
+
+.guardio-btn-secundario {
+  background-color: var(--primary-dark, #1E3A8A) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-dark, #1E3A8A) 28%, transparent);
+}
+
+.guardio-btn-primario:hover,
+.guardio-btn-secundario:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.guardio-btn-primario:active,
+.guardio-btn-primario.btn-seleccionado,
+.guardio-btn-secundario:active,
+.guardio-btn-secundario.btn-seleccionado {
+  animation: reboteSeleccionBoton 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.guardio-lista-rotaciones {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.guardio-item-rot {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid var(--primary, #2563EB);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guardio-item-rot:hover {
+  transform: translateX(2px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.guardio-item-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.guardio-item-btn {
+  margin: 0 !important;
+  padding: 3px 6px !important;
+  font-size: 0.66rem !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+}
+
+.guardio-metric-pulso {
+  animation: reboteSeleccionBoton 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+  
+  </style>
+  
 </head>
 <body id="app-body">
 
@@ -1101,9 +1174,6 @@
     <img src="PERRITO2.png" alt="PERRITO 2" style="max-height: 90px; width: auto; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));">
 </div>
 
-</header>
-
-<div class="dashboard">
 
 <!-- COLUMNA 1: Buscador y Agregar/Editar -->
         <div class="column">
@@ -1161,9 +1231,9 @@
               </div>
             </div>
           </div>
-          
-  </div> <!-- Cierra la Columna 1 -->
-  
+
+      </div> <!-- Cierra la Columna 1 -->
+
   <!-- COLUMNA 2: Guardiómetro y Calendario -->
   <div class="column">
 
@@ -1201,88 +1271,85 @@
         <div class="calendar" id="calendarGrid"></div>
       </div>
 
+       </div> 
+
+<!-- COLUMNA 3: Laboratorios y Post-its -->
+  <div class="column">
     
-   </div> 
+    <div class="card lab-analizador-card">
+      <div class="card-title lab-analizador-titulo">
+        <span>🧪 Procesador de Laboratorios</span>
+        <span id="labEstadoBadge" class="lab-estado-badge">
+          <span class="lab-led"></span>
+          <span id="labEstadoTexto">READY</span>
+        </span>
+      </div>
 
-<!-- COLUMNA 3: Laboratorios y Conversor de Texto -->
-<div class="column">
+      <textarea
+        id="labInput"
+        class="lab-input-muestra"
+        placeholder="Ejemplo: Hemoglobina 10.8 Leucocitos..."
+        onfocus="this.value='';"
+        oninput="procesarLaboratorios(); actualizarEstadoLab();"
+      ></textarea>
 
-  <div class="card lab-analizador-card">
-    <div class="card-title lab-analizador-titulo">
-      <span>🧪 Procesador de Laboratorios</span>
-      <span id="labEstadoBadge" class="lab-estado-badge">
-        <span class="lab-led"></span>
-        <span id="labEstadoTexto">READY</span>
-      </span>
+      <label class="lab-etiqueta-salida">Resultado:</label>
+      <div class="lab-result lab-output-cientifico" id="labOutput">Esperando datos...</div>
+
+      <div class="lab-acciones-fila">
+        <button type="button" id="btnCopiarLab" class="lab-btn-accion lab-btn-copiar" onclick="animarYEjecutar(this, () => copiarResultadoConCheck(this))">
+          Copiar Formato
+        </button>
+        <button type="button" class="lab-btn-accion lab-btn-limpiar" onclick="animarYEjecutar(this, () => { limpiarResultadoLaboratorios(); actualizarEstadoLab(); })">
+          Limpiar
+        </button>
+      </div>
     </div>
 
-    <textarea
-      id="labInput"
-      class="lab-input-muestra"
-      placeholder="Ejemplo: Hemoglobina 10.8 Leucocitos..."
-      onfocus="this.value='';"
-      oninput="procesarLaboratorios(); actualizarEstadoLab();"
-    ></textarea>
+<!-- MÓDULO: CONVERSOR DE MAYÚSCULAS Y MINÚSCULAS -->
+        <div class="card conversor-texto-card">
+          <div class="card-title conversor-texto-titulo">
+            <span>🔤 MAYUSCULAS/minusculas</span>
+            <span id="conversorContador" class="conversor-contador">0 car.</span>
+          </div>
 
-    <label class="lab-etiqueta-salida">Resultado:</label>
-    <div class="lab-result lab-output-cientifico" id="labOutput">Esperando datos...</div>
+          <textarea
+            id="textoConversor"
+            class="conversor-textarea"
+            oninput="actualizarContadorConversor()"
+            placeholder="Escribe o pega aquí el texto..."
+          ></textarea>
 
-    <div class="lab-acciones-fila">
-      <button type="button" id="btnCopiarLab" class="lab-btn-accion lab-btn-copiar" onclick="animarYEjecutar(this, () => copiarResultadoConCheck(this))">
-        Copiar Formato
-      </button>
-      <button type="button" class="lab-btn-accion lab-btn-limpiar" onclick="animarYEjecutar(this, () => { limpiarResultadoLaboratorios(); actualizarEstadoLab(); })">
-        Limpiar
-      </button>
-    </div>
-  </div>
-
-  <!-- MÓDULO: CONVERSOR DE MAYÚSCULAS Y MINÚSCULAS -->
-  <div class="card conversor-texto-card">
-    <div class="card-title conversor-texto-titulo">
-      <span>🔤 MAYUSCULAS/minusculas</span>
-      <span id="conversorContador" class="conversor-contador">0 car.</span>
-    </div>
-
-    <textarea
-      id="textoConversor"
-      class="conversor-textarea"
-      oninput="actualizarContadorConversor()"
-      placeholder="Escribe o pega aquí el texto..."
-    ></textarea>
-
-    <div class="conversor-botones-fila">
-      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('mayusculas'))" title="Convertir a MAYÚSCULAS">
-        MAYUS
-      </button>
-      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('minusculas'))" title="Convertir a minúsculas">
-        minus
-      </button>
-      <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('capitalizar'))" title="Capitalizar Palabras">
-        Capital
-      </button>
-      <button type="button" class="conversor-btn conversor-btn-justif" onclick="animarYEjecutar(this, () => justificarTextoConversor())" title="Alternar justificado">
-        Justif
-      </button>
-      <button type="button" class="conversor-btn conversor-btn-copiar" onclick="animarYEjecutar(this, () => copiarTextoConversorConPalomita(this))" title="Copiar texto">
-        📋
-      </button>
-      <button type="button" class="conversor-btn conversor-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarTextoConversor())" title="Limpiar texto">
-        Limpiar
-      </button>
-    </div>
-  </div>
-
-</div> <!-- Cierra la Columna 3 -->  
-
-    
-
-<script>
-
-// FIN DE HTML //
+          <div class="conversor-botones-fila">
+            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('mayusculas'))" title="Convertir a MAYÚSCULAS">
+              MAYUS
+            </button>
+            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('minusculas'))" title="Convertir a minúsculas">
+              minus
+            </button>
+            <button type="button" class="conversor-btn" onclick="animarYEjecutar(this, () => convertirTexto('capitalizar'))" title="Capitalizar Palabras">
+              Capital
+            </button>
+            <button type="button" class="conversor-btn conversor-btn-justif" onclick="animarYEjecutar(this, () => justificarTextoConversor())" title="Alternar justificado">
+              Justif
+            </button>
+            <button type="button" class="conversor-btn conversor-btn-copiar" onclick="animarYEjecutar(this, () => copiarTextoConversorConPalomita(this))" title="Copiar texto">
+              📋
+            </button>
+            <button type="button" class="conversor-btn conversor-btn-limpiar" onclick="animarYEjecutar(this, () => limpiarTextoConversor())" title="Limpiar texto">
+              Limpiar
+            </button>
+          </div>
+        </div>
 
 
+      </div>
 
+  <script>
+
+
+  // FIN DE HTML //
+  
 // Enlace directo a tu API de Google Sheets
   const API_URL = "https://script.google.com/macros/s/AKfycbzxCZMtBDIP2L6CyQzvb5VOUSESSmPp6Fm33cdvImBAauikTlxpS-xGm30AsZWDX52Rjw/exec";
 
@@ -1636,6 +1703,7 @@ function renderizarLista(lista) {
 const API_ROTACIONES_URL = "https://script.google.com/macros/s/AKfycbzxCZMtBDIP2L6CyQzvb5VOUSESSmPp6Fm33cdvImBAauikTlxpS-xGm30AsZWDX52Rjw/exec";
 const STORAGE_ROTACIONES_KEY = "perrito2_rotaciones_guardia_v1";
 const ORDEN_CICLO_GUARDIAS = ["Guardia A", "Guardia B", "Guardia C", "Guardia D"];
+const DIAS_SEMANA_NOMBRES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
 const ROTACIONES_GUARDIA_DEFAULT = [
   {
@@ -1774,24 +1842,207 @@ function ocultarTooltipFestivo() {
   }
 }
 
+function poblarSelectRotaciones() {
+  const select = document.getElementById("tipoMip");
+  if (!select) return;
+  const prevVal = select.value;
+
+  select.innerHTML = "";
+  rotacionesGuardia.forEach(rot => {
+    const opt = document.createElement("option");
+    opt.value = rot.id;
+    opt.textContent = rot.nombre;
+    select.appendChild(opt);
+  });
+
+  if (prevVal && [...select.options].some(o => o.value === prevVal)) {
+    select.value = prevVal;
+  } else if (rotacionesGuardia[0]) {
+    select.value = rotacionesGuardia[0].id;
+  }
+}
+
+function togglePanelRotacionesGuardia() {
+  const panel = document.getElementById("panelRotacionesGuardia");
+  if (!panel) return;
+  const mostrar = panel.style.display === "none" || getComputedStyle(panel).display === "none";
+  panel.style.display = mostrar ? "block" : "none";
+  if (mostrar) {
+    renderListaRotacionesGuardia();
+  }
+}
+
+function sincronizarDiaSemanaRotacion() {
+  const fIni = parseFechaISO(document.getElementById("rotFechaInicio")?.value);
+  const diaSel = document.getElementById("rotDiaSemana");
+  const ayuda = document.getElementById("rotAyudaDia");
+  if (!fIni || !diaSel) return;
+
+  const diaReal = fIni.getDay();
+  diaSel.value = String(diaReal);
+  if (ayuda) {
+    ayuda.textContent = `Fecha seleccionada cae en ${DIAS_SEMANA_NOMBRES[diaReal]}. Puedes ajustar el día de inicio si lo requieres.`;
+  }
+}
+
+function limpiarFormRotacionGuardia() {
+  const idEl = document.getElementById("rotacionEditId");
+  const titEl = document.getElementById("tituloFormRotacion");
+  const nomEl = document.getElementById("rotNombreInput");
+  const iniEl = document.getElementById("rotFechaInicio");
+  const finEl = document.getElementById("rotFechaFin");
+  const letEl = document.getElementById("rotLetraInicio");
+  const diaEl = document.getElementById("rotDiaSemana");
+
+  if (idEl) idEl.value = "";
+  if (titEl) titEl.textContent = "➕ Nueva Rotación / Promoción";
+  if (nomEl) nomEl.value = "";
+  if (iniEl) iniEl.value = "";
+  if (finEl) finEl.value = "";
+  if (letEl) letEl.value = "A";
+  if (diaEl) diaEl.value = "1";
+}
+
+function editarRotacionGuardia(id) {
+  const rot = rotacionesGuardia.find(r => r.id === id);
+  if (!rot) return;
+  document.getElementById("rotacionEditId").value = rot.id;
+  document.getElementById("tituloFormRotacion").textContent = "✏️ Editando Rotación";
+  document.getElementById("rotNombreInput").value = rot.nombre;
+  document.getElementById("rotFechaInicio").value = rot.fechaInicio;
+  document.getElementById("rotFechaFin").value = rot.fechaFin;
+  document.getElementById("rotLetraInicio").value = rot.letraInicio || "A";
+  document.getElementById("rotDiaSemana").value = String(rot.diaSemana ?? 1);
+}
+
+function onCambiarSeleccionRotacion(selectEl) {
+  if (selectEl) {
+    selectEl.classList.remove("guardio-select-cambiado");
+    void selectEl.offsetWidth;
+    selectEl.classList.add("guardio-select-cambiado");
+  }
+  actualizarGuardias();
+}
+  
+async function guardarRotacionGuardia() {
+  const idEdit = document.getElementById("rotacionEditId").value.trim();
+  const nombre = document.getElementById("rotNombreInput").value.trim();
+  const fechaInicio = document.getElementById("rotFechaInicio").value;
+  const fechaFin = document.getElementById("rotFechaFin").value;
+  const letraInicio = document.getElementById("rotLetraInicio").value;
+  const diaSemana = Number(document.getElementById("rotDiaSemana").value);
+
+  if (!nombre || !fechaInicio || !fechaFin) {
+    alert("Completa el nombre, fecha de inicio y fecha de término de la rotación.");
+    return;
+  }
+
+  const dIni = parseFechaISO(fechaInicio);
+  const dFin = parseFechaISO(fechaFin);
+  if (!dIni || !dFin || dFin < dIni) {
+    alert("Revisa que la fecha de término sea igual o posterior a la fecha de inicio.");
+    return;
+  }
+
+  const nuevaRot = {
+    id: idEdit || ("rot-" + Date.now()),
+    nombre,
+    fechaInicio,
+    fechaFin,
+    letraInicio,
+    diaSemana
+  };
+
+  if (idEdit) {
+    rotacionesGuardia = rotacionesGuardia.map(r => (r.id === idEdit ? nuevaRot : r));
+  } else {
+    rotacionesGuardia.push(nuevaRot);
+  }
+
+  guardarRotacionesLocal(rotacionesGuardia);
+  poblarSelectRotaciones();
+  document.getElementById("tipoMip").value = nuevaRot.id;
+  renderListaRotacionesGuardia();
+  limpiarFormRotacionGuardia();
+  actualizarGuardias();
+  await sincronizarRotacionesNube(false);
+}
+
+async function eliminarRotacionGuardia(id) {
+  if (rotacionesGuardia.length <= 1) {
+    alert("Debe permanecer al menos una rotación activa.");
+    return;
+  }
+  const rot = rotacionesGuardia.find(r => r.id === id);
+  if (!rot) return;
+  if (!confirm(`¿Eliminar "${rot.nombre}"?`)) return;
+
+  rotacionesGuardia = rotacionesGuardia.filter(r => r.id !== id);
+  guardarRotacionesLocal(rotacionesGuardia);
+  poblarSelectRotaciones();
+  renderListaRotacionesGuardia();
+  actualizarGuardias();
+  await sincronizarRotacionesNube(false);
+}
+
+function renderListaRotacionesGuardia() {
+  const cont = document.getElementById("listaRotacionesGuardia");
+  if (!cont) return;
+
+  if (!rotacionesGuardia.length) {
+    cont.innerHTML = `<div style="font-size:0.7rem; color:#64748B;">Sin rotaciones configuradas.</div>`;
+    return;
+  }
+
+  cont.innerHTML = rotacionesGuardia.map(rot => {
+    const diaNombre = DIAS_SEMANA_NOMBRES[Number(rot.diaSemana)] || "";
+    return `
+      <div class="guardio-item-rot">
+        <div>
+          <strong>${rot.nombre}</strong><br>
+          <span style="color:#475569;">${rot.fechaInicio} → ${rot.fechaFin} · Inicia: <b>Guardia ${rot.letraInicio}</b> (${diaNombre})</span>
+        </div>
+        <div class="guardio-item-btns">
+          <button type="button" class="guardio-item-btn" onclick="editarRotacionGuardia('${rot.id}')">✏️</button>
+          <button type="button" class="guardio-item-btn" onclick="eliminarRotacionGuardia('${rot.id}')">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 async function sincronizarRotacionesNube(forzarLectura = false) {
   const endpoint = API_ROTACIONES_URL || (typeof API_URL !== "undefined" ? API_URL : "");
-  if (!endpoint || !forzarLectura) return;
+  if (!endpoint) return;
 
   try {
-    const resp = await fetch(`${endpoint}?action=get_rotaciones_guardia`);
-    const data = await resp.json();
-    if (Array.isArray(data?.rotaciones) && data.rotaciones.length) {
-      rotacionesGuardia = data.rotaciones;
-      guardarRotacionesLocal(rotacionesGuardia);
-      actualizarGuardias();
+    if (forzarLectura) {
+      const resp = await fetch(`${endpoint}?action=get_rotaciones_guardia`);
+      const data = await resp.json();
+      if (Array.isArray(data?.rotaciones) && data.rotaciones.length) {
+        rotacionesGuardia = data.rotaciones;
+        guardarRotacionesLocal(rotacionesGuardia);
+        poblarSelectRotaciones();
+        renderListaRotacionesGuardia();
+        actualizarGuardias();
+      }
+      return;
     }
+
+    await fetch(endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "save_rotaciones_guardia",
+        rotaciones: rotacionesGuardia
+      })
+    });
   } catch (err) {
     console.warn("Sincronización de rotaciones pendiente/offline:", err);
   }
 }
 
-// Solo muestra la guardia del día actual y actualiza el calendario (sin contador A/B/C/D)
 function actualizarGuardias() {
   const hoy = new Date();
   const fechaHoyEl = document.getElementById("fechaHoyText");
@@ -1809,6 +2060,34 @@ function actualizarGuardias() {
   if (guardiaHoyEl) {
     guardiaHoyEl.innerText = obtenerGuardiaPorFecha(hoy);
   }
+
+  const rotActiva = obtenerRotacionActiva();
+  const fechaFin = parseFechaISO(rotActiva.fechaFin) || new Date(2026, 11, 31);
+
+  let counts = { A: 0, B: 0, C: 0, D: 0 };
+  let tempDate = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  const finDia = new Date(fechaFin.getFullYear(), fechaFin.getMonth(), fechaFin.getDate());
+
+  while (tempDate <= finDia) {
+    const letra = obtenerGuardiaPorFecha(tempDate).replace("Guardia ", "");
+    if (counts[letra] !== undefined) {
+      counts[letra]++;
+    }
+    tempDate.setDate(tempDate.getDate() + 1);
+  }
+
+  ["A", "B", "C", "D"].forEach(letra => {
+    const el = document.getElementById(`rest${letra}`);
+    if (el) {
+      el.innerText = counts[letra];
+      const card = el.closest(".metric-card");
+      if (card) {
+        card.classList.remove("guardio-metric-pulso");
+        void card.offsetWidth;
+        card.classList.add("guardio-metric-pulso");
+      }
+    }
+  });
 
   generarCalendario();
 }
@@ -1887,9 +2166,10 @@ function generarCalendario() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  poblarSelectRotaciones();
   actualizarGuardias();
   sincronizarRotacionesNube(true);
-});
+});  
 
 // FIN DE GUARDIOMETRO Y CALENDARIO
   
@@ -2431,8 +2711,7 @@ function copiarResultado() {
   });
 }
 
-
-  // Inicialización
+// Inicialización
   renderizarLista(usuarios);
   actualizarGuardias();
   renderizarPostits();
@@ -2573,67 +2852,67 @@ const cuentasMedicos = {
     // ==========================================
     (function aplicarPaletaDiariaCoordinada() {
 const paletas = [
-// 01. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+  // 01. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
 // 02. Fondo Rojo Navidad + Header Verde Pino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
+{bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
 // 03. Fondo Verde Esmeralda + Header Rojo Carmesí + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
-// 04. Fondo Rojo Vino + Header Dorado Navideño + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #450a0a, #b91c1c, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#d97706" } ,
-// 05. Fondo Verde Pino + Header Dorado Brillante + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #14532d, #15803d, #ffffff, #166534, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#d97706" , titleColor : "#ffffff" , primary : "#b45309" } ,
-// 06. Fondo Rojo Muérdago + Header Verde Bosque + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #b91c1c, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
-// 07. Fondo Verde Menta Invernal + Header Rojo Navidad + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #065f46, #34d399, #ffffff, #059669, #a7f3d0)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
-// 08. Fondo Dorado Champán + Header Rojo Carmesí + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #78350f, #f59e0b, #ffffff, #b45309, #fde047)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
-// 09. Fondo Verde Abeto + Header Rojo Acebo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #052e16, #15803d, #ffffff, #166534, #86efac)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b91c1c" , titleColor : "#ffffff" , primary : "#dc2626" } ,
-// 10. Fondo Rojo Cereza Navideño + Header Verde Esmeralda + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #e11d48, #ffffff, #9f1239, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#047857" , titleColor : "#ffffff" , primary : "#10b981" } ,
-// 11. Fondo Verde Jade Invernal + Header Rojo Vino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #064e3b, #059669, #ffffff, #047857, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#7f1d1d" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
-// 12. Fondo Rojo Navidad Clásico + Header Verde Bosque + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #b91c1c, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
-// 13. Fondo Dorado Festivo + Header Verde Pino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #78350f, #eab308, #ffffff, #ca8a04, #fef08a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
-// 14. Fondo Verde Bosque + Header Rojo Carmesí + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #15803d, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
-// 15. Fondo Rojo Carmesí + Header Verde Menta + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #be123c, #fda4af)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#065f46" , titleColor : "#ffffff" , primary : "#059669" } ,
-// 16. Fondo Verde Pino + Header Rojo Navidad + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #166534, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#ef4444" } ,
-// 17. Fondo Rojo Acebo + Header Dorado Navideño + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #991b1b, #dc2626, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#f59e0b" } ,
-// 18. Fondo Verde Esmeralda + Header Dorado Festivo + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #059669, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#ca8a04" , titleColor : "#ffffff" , primary : "#eab308" } ,
-// 19. Fondo Rojo Navidad + Header Verde Esmeralda + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #ef4444, #ffffff, #991b1b, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#047857" , titleColor : "#ffffff" , primary : "#10b981" } ,
-// 20. Fondo Verde Bosque + Header Dorado Brillante + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #052e16, #15803d, #ffffff, #14532d, #4ade80)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#d97706" , titleColor : "#ffffff" , primary : "#f59e0b" } ,
-// 21. Fondo Rojo Vino + Header Verde Bosque + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #991b1b, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
-// 22. Fondo Dorado Ámbar + Header Rojo Navidad + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #78350f, #f59e0b, #ffffff, #d97706, #fde68a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
-// 23. Fondo Verde Menta + Header Verde Pino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #10b981, #a7f3d0)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#15803d" } ,
-// 24. Fondo Rojo Carmesí + Header Rojo Vino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #e11d48, #ffffff, #b91c1c, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#450a0a" , titleColor : "#ffffff" , primary : "#dc2626" } ,
-// 25. Fondo Verde Pino + Header Verde Bosque + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #14532d, #10b981, #ffffff, #15803d, #86efac)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
-// 26. Fondo Rojo Navidad + Header Dorado Navideño + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #dc2626, #fca5a5)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b45309" , titleColor : "#ffffff" , primary : "#d97706" } ,
-// 27. Fondo Verde Esmeralda + Header Rojo Navidad + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #047857, #34d399, #ffffff, #065f46, #6ee7b7)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
-// 28. Fondo Dorado Navideño + Header Verde Bosque + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #92400e, #f59e0b, #ffffff, #b45309, #fef08a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
-// 29. Fondo Rojo Acebo + Header Verde Pino + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
-// 30. Fondo Verde Bosque + Header Rojo Carmesí + Detalles Blanco Brillante
-{ bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #15803d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#15803d" } ,
- ];
+{bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 04. Fondo Rojo Cereza + Header Verde Esmeralda + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#064e3b" , titleColor : "#ffffff" , primary : "#059669" } ,
+// 05. Fondo Verde Pino + Header Rojo Sangre + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b91c1c" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 06. Fondo Rojo Terciopelo + Header Verde Bosque + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 07. Fondo Verde Abeto + Header Rojo Rubí + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #14532d, #4ade80, #ffffff, #166534, #16a34a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#881337" , titleColor : "#ffffff" , primary : "#be123c" } ,
+// 08. Fondo Rojo Caramelo + Header Verde Abeto + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#22c55e" } ,
+// 09. Fondo Verde Oscuro + Header Rojo Navidad + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #022c22, #15803d, #ffffff, #065f46, #16a34a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 10. Fondo Rojo Intenso + Header Verde Menta Oscuro + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#064e3b" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 11. Fondo Verde Menta + Header Rojo Terciopelo + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #059669, #10b981)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#7f1d1d" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 12. Fondo Rojo Navidad + Header Verde Pino Oscuro + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 13. Fondo Verde Bosque + Header Rojo Carmesí + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 14. Fondo Rojo Cereza + Header Verde Bosque + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 15. Fondo Verde Esmeralda + Header Rojo Sangre + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#b91c1c" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 16. Fondo Rojo Terciopelo + Header Verde Esmeralda + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#047857" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 17. Fondo Verde Pino + Header Rojo Navidad + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 18. Fondo Rojo Caramelo + Header Verde Pino + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#16a34a" } ,
+// 19. Fondo Verde Abeto + Header Rojo Terciopelo + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #14532d, #4ade80, #ffffff, #166534, #16a34a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#7f1d1d" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 20. Fondo Rojo Intenso + Header Verde Bosque + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #7f1d1d, #dc2626, #ffffff, #991b1b, #ef4444)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#22c55e" } ,
+// 21. Fondo Verde Oscuro + Header Rojo Carmesí + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #022c22, #15803d, #ffffff, #065f46, #16a34a)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 22. Fondo Rojo Navidad + Header Verde Esmeralda + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#064e3b" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 23. Fondo Verde Menta + Header Rojo Rubí + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #064e3b, #34d399, #ffffff, #059669, #10b981)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#881337" , titleColor : "#ffffff" , primary : "#be123c" } ,
+// 24. Fondo Rojo Cereza + Header Verde Abeto + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #881337, #e11d48, #ffffff, #9f1239, #fb7185)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#22c55e" } ,
+// 25. Fondo Verde Bosque + Header Rojo Navidad + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #052e16, #16a34a, #ffffff, #14532d, #22c55e)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#dc2626" , titleColor : "#ffffff" , primary : "#b91c1c" } ,
+// 26. Fondo Rojo Terciopelo + Header Verde Pino Oscuro + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #450a0a, #dc2626, #ffffff, #7f1d1d, #f87171)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#052e16" , titleColor : "#ffffff" , primary : "#15803d" } ,
+// 27. Fondo Verde Esmeralda + Header Rojo Terciopelo + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #064e3b, #10b981, #ffffff, #047857, #34d399)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#7f1d1d" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 28. Fondo Rojo Caramelo + Header Verde Esmeralda + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #9f1239, #f43f5e, #ffffff, #881337, #e11d48)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#064e3b" , titleColor : "#ffffff" , primary : "#10b981" } ,
+// 29. Fondo Verde Pino + Header Rojo Carmesí + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #14532d, #22c55e, #ffffff, #052e16, #15803d)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#991b1b" , titleColor : "#ffffff" , primary : "#dc2626" } ,
+// 30. Fondo Rojo Navidad + Header Verde Bosque + Detalles Blanco Brillante
+{bg : "linear-gradient(-45deg, #991b1b, #ef4444, #ffffff, #7f1d1d, #dc2626)" , cardBg : "#ffffff" , border : "#ffffff" , headerBg : "#14532d" , titleColor : "#ffffff" , primary : "#16a34a" }
+];
 
         // Calcular día del año (1-366)
         const ahora = new Date();
@@ -2717,211 +2996,41 @@ const paletas = [
         `;
         document.head.appendChild(style);
     })();
-  
- 
-// MAYUSCULAS
 
-function convertirTexto(modo) {
-  const textarea = document.getElementById('textoConversor');
-  if (!textarea) return;
-
-  const texto = textarea.value;
-  if (!texto) return;
-
-  if (modo === 'mayusculas') {
-    textarea.value = texto.toLocaleUpperCase('es-MX');
-  } else if (modo === 'minusculas') {
-    textarea.value = texto.toLocaleLowerCase('es-MX');
-  } else if (modo === 'capitalizar') {
-    textarea.value = texto
-      .toLocaleLowerCase('es-MX')
-      .replace(/(^|\s|[.!?]\s*)([a-záéíóúüñ])/giu, (match, prefijo, letra) => {
-        return prefijo + letra.toLocaleUpperCase('es-MX');
-      });
-  }
-}
-
-function justificarTextoConversor() {
-  const textarea = document.getElementById('textoConversor');
-  if (!textarea) return;
-
-  // Aplica justificación visual al textarea y limpia espacios sobrantes por línea
-  textarea.value = textarea.value
-    .split('\n')
-    .map(linea => linea.replace(/[ \t]+/g, ' ').trim())
-    .join('\n');
-
-  textarea.style.textAlign = 'justify';
-  textarea.style.textJustify = 'inter-word';
-}
-
+      //AGREGAR CUENTAS DESPLEGABLE
 function copiarTextoConversor() {
-  const textarea = document.getElementById('textoConversor');
-  if (!textarea || !textarea.value) return;
-
-  const textoACopiar = textarea.value;
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(textoACopiar).catch(() => {
-      textarea.select();
-      document.execCommand('copy');
+    const txt = document.getElementById('textoConversor');
+    if (!txt || !txt.value) return;
+    
+    // Buscamos el botón de copiar dentro del cuadro
+    const btn = event.target;
+    const textoOriginal = btn.textContent;
+    
+    txt.select();
+    navigator.clipboard.writeText(txt.value).then(() => {
+        // Cambiamos el texto y estilo del botón temporalmente
+        btn.classList.add('btn-copiado');
+        btn.textContent = '✓ ¡Copiado!';
+        
+        setTimeout(() => {
+            btn.classList.remove('btn-copiado');
+            btn.textContent = textoOriginal;
+        }, 1200);
     });
-  } else {
-    textarea.select();
-    document.execCommand('copy');
+}
+function toggleAgregarCuenta() {
+  const contenido = document.getElementById('contenidoAgregarCuenta');
+  const flecha = document.getElementById('flechaAgregarCuenta');
+  if (!contenido) return;
+
+  const estaOculto = contenido.style.display === 'none';
+  contenido.style.display = estaOculto ? 'block' : 'none';
+  if (flecha) {
+    flecha.textContent = estaOculto ? '▾' : '▸';
   }
 }
-
-
-function limpiarBusquedaCuentas() {
-  const input = document.getElementById("searchInput");
-  if (!input) return;
-  input.value = "";
-  if (typeof filtrarUsuarios === "function") {
-    filtrarUsuarios();
-  }
-  input.focus();
-}
-  
-function limpiarResultadoLaboratorios() {
-  const input = document.getElementById("labInput");
-  const output = document.getElementById("labOutput");
-  if (input) input.value = "";
-  if (output) output.textContent = "Esperando datos...";
-}
-
-function normalizarTextoBuscador(str) {
-  return (str || "")
-    .toString()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
-
-function limpiarTextoConversor() {
-  const txt = document.getElementById("textoConversor");
-  if (!txt) return;
-  txt.value = "";
-  txt.style.textAlign = "left";
-  actualizarContadorConversor();
-  txt.focus();
-}
-
-function actualizarContadorConversor() {
-  const txt = document.getElementById("textoConversor");
-  const badge = document.getElementById("conversorContador");
-  if (!txt || !badge) return;
-  const len = txt.value.length;
-  badge.textContent = `${len} car.`;
-  badge.classList.remove("pulso-contador");
-  void badge.offsetWidth;
-  badge.classList.add("pulso-contador");
-  setTimeout(() => badge.classList.remove("pulso-contador"), 220);
-}
-
-function animarYEjecutar(btn, accion) {
-  if (btn) {
-    btn.classList.remove("btn-seleccionado");
-    void btn.offsetWidth;
-    btn.classList.add("btn-seleccionado");
-    setTimeout(() => btn.classList.remove("btn-seleccionado"), 360);
-  }
-  if (typeof accion === "function") {
-    accion();
-  }
-  actualizarContadorConversor();
-}
-
-function mostrarPalomitaCopiado(btn) {
-  if (!btn) return;
-  const original = btn.dataset.originalHtml || btn.innerHTML;
-  btn.dataset.originalHtml = original;
-  btn.classList.add("btn-copiado");
-  btn.innerHTML = "✓";
-  clearTimeout(btn._timerPalomita);
-  btn._timerPalomita = setTimeout(() => {
-    btn.classList.remove("btn-copiado");
-    btn.innerHTML = original;
-  }, 1200);
-}
-
-function copiarTextoConversorConPalomita(btn) {
-  const txt = document.getElementById("textoConversor");
-  const valor = txt ? txt.value : "";
-  if (typeof copiarTextoConversor === "function") {
-    copiarTextoConversor(btn);
-  } else if (valor && navigator.clipboard) {
-    navigator.clipboard.writeText(valor).catch(() => {});
-  }
-  mostrarPalomitaCopiado(btn);
-}
-
-function limpiarTextoConversor() {
-  const txt = document.getElementById("textoConversor");
-  if (!txt) return;
-  txt.value = "";
-  txt.style.textAlign = "left";
-  actualizarContadorConversor();
-  txt.focus();
-}
-
-function actualizarContadorConversor() {
-  const txt = document.getElementById("textoConversor");
-  const badge = document.getElementById("conversorContador");
-  if (!txt || !badge) return;
-  const len = txt.value.length;
-  badge.textContent = `${len} car.`;
-}
-
-if (typeof animarYEjecutar !== "function") {
-  function animarYEjecutar(btn, accion) {
-    if (btn) {
-      btn.classList.remove("btn-seleccionado");
-      void btn.offsetWidth;
-      btn.classList.add("btn-seleccionado");
-      setTimeout(() => btn.classList.remove("btn-seleccionado"), 360);
-    }
-    if (typeof accion === "function") {
-      accion();
-    }
-  }
-}
-
-function actualizarEstadoLab() {
-  const input = document.getElementById("labInput");
-  const output = document.getElementById("labOutput");
-  const badge = document.getElementById("labEstadoBadge");
-  const texto = document.getElementById("labEstadoTexto");
-  const tieneTexto = input && input.value.trim().length > 0;
-
-  if (badge) badge.classList.toggle("procesando", Boolean(tieneTexto));
-  if (texto) texto.textContent = tieneTexto ? "ANALYZING" : "READY";
-  if (output && tieneTexto) {
-    output.classList.remove("escaneo-activo");
-    void output.offsetWidth;
-    output.classList.add("escaneo-activo");
-    setTimeout(() => output.classList.remove("escaneo-activo"), 780);
-  }
-}
-
-function copiarResultadoConCheck(btn) {
-  if (typeof copiarResultado === "function") {
-    copiarResultado(btn);
-  }
-  if (!btn) return;
-  const original = btn.dataset.labOrig || btn.textContent;
-  btn.dataset.labOrig = original;
-  btn.textContent = "✓ Copiado";
-  clearTimeout(btn._labTimer);
-  btn._labTimer = setTimeout(() => {
-    btn.textContent = original;
-  }, 1200);
-}
-  
-
 
 </script>
+  
 </body>
 </html>
