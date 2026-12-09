@@ -2900,8 +2900,18 @@
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const urlPDF = URL.createObjectURL(blob);
-      window.open(urlPDF, "_blank");
+     const nuevaVentana = window.open(urlPDF, "_blank");
+if (!nuevaVentana) {
+  const link = document.createElement("a");
+  link.href = urlPDF;
+  link.download = "INTERCONSULTA_X2.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+setTimeout(() => URL.revokeObjectURL(urlPDF), 15000);
     }
+  
   </script>
 </body>
 </html>
