@@ -1413,7 +1413,13 @@
     <div class="ic-col-derecha-vacia" id="columnaDerechaInferior"></div>
   </section>
 
-  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+   <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script>
+    if (!window.PDFLib) {
+      const respaldoPdfLib = document.createElement("script");
+      respaldoPdfLib.src = "https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js";
+      document.head.appendChild(respaldoPdfLib);
+    }
 
   <script>
     // Enlace directo a tu API de Google Sheets
@@ -2745,6 +2751,7 @@
     actualizarGuardias();
     sincronizarCuentasNube();
 
+
     // ==========================================
     // INTERCONSULTAS (PDF-LIB + PLANTILLA JPG)
     // ==========================================
@@ -2783,134 +2790,140 @@
     }
 
     async function generarPDFInterconsulta() {
-      if (!window.PDFLib) {
-        alert("No se cargó PDF-LIB. Revisa tu conexión a internet o la etiqueta <script> de pdf-lib.");
-        return;
-      }
-
-      const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
-      const v = (id) => normalizarMayusICPerrito(document.getElementById(id)?.value || "");
-      const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
-
-      const d = {
-        nombre: v("icNombre"),
-        cuenta: v("icCuenta"),
-        edad: v("icEdad"),
-        sexo: v("icSexo"),
-        fecha: v("icFecha"),
-        espSolicitante: v("icEspSolicitante"),
-        turno: v("icTurno"),
-        camaArea: v("icCamaArea"),
-        espSolicitada: v("icEspSolicitada"),
-        presentacion: v("icPresentacion"),
-        motivoIngreso: v("icMotivoIngreso"),
-        motivoInterconsulta: v("icMotivoInterconsulta"),
-        medicoSolicita: v("icMedicoSolicita"),
-        medicoRecibe: v("icMedicoRecibe")
-      };
-
-      const bloqueClinico = [
-        `PRESENTACION DE PACIENTE: ${d.presentacion}`,
-        `MOTIVO DE INGRESO: ${d.motivoIngreso}`,
-        `MOTIVO DE LA INTERCONSULTA: ${d.motivoInterconsulta}`
-      ].join("\n");
-
-      const COORDENADAS_BASE = {
-        nombre: { x: 95, y: 665, size: 7.5, maxWidth: 160 },
-        cuenta: { x: 295, y: 665, size: 7.5, maxWidth: 90 },
-        edad: { x: 95, y: 648, size: 7.5, maxWidth: 70 },
-        sexo: { x: 185, y: 648, size: 7.5, maxWidth: 80 },
-        fecha: { x: 295, y: 648, size: 7.5, maxWidth: 90 },
-        espSolicitante: { x: 130, y: 631, size: 7.5, maxWidth: 140 },
-        turno: { x: 295, y: 631, size: 7.5, maxWidth: 90 },
-        camaArea: { x: 95, y: 614, size: 7.5, maxWidth: 90 },
-        espSolicitada: { x: 250, y: 614, size: 7.5, maxWidth: 135 },
-        primeraVez: { x: 135, y: 597, size: 8, maxWidth: 20 },
-        subsecuente: { x: 265, y: 597, size: 8, maxWidth: 20 },
-        bloqueClinico: { x: 45, y: 565, size: 7, maxWidth: 510 },
-        medicoSolicita: { x: 55, y: 445, size: 7, maxWidth: 220 },
-        medicoRecibe: { x: 315, y: 445, size: 7, maxWidth: 220 }
-      };
-
-      const DESPLAZAMIENTO_COPIA_INFERIOR = -360;
-
-      const rutaPlantilla = "./plantillas/IC-PERRITO.jpg";
-      const resp = await fetch(rutaPlantilla);
-      if (!resp.ok) {
-        alert(`No se pudo cargar ${rutaPlantilla}. Verifica que exista en el repositorio con ese nombre exacto.`);
-        return;
-      }
-
-      const bytesJPG = await resp.arrayBuffer();
-      const pdfDoc = await PDFDocument.create();
-      const anchoCarta = 612;
-      const altoCarta = 792;
-      const pagina = pdfDoc.addPage([anchoCarta, altoCarta]);
-
-      const imagenJPG = await pdfDoc.embedJpg(bytesJPG);
-      pagina.drawImage(imagenJPG, {
-        x: 0,
-        y: 0,
-        width: anchoCarta,
-        height: altoCarta
-      });
-
-      const fuenteBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      const fuenteRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-      const escribirCampo = (texto, cfg, offsetY = 0, bold = true) => {
-        if (!texto) return;
-        pagina.drawText(String(texto).toUpperCase(), {
-          x: cfg.x,
-          y: cfg.y + offsetY,
-          size: cfg.size,
-          font: bold ? fuenteBold : fuenteRegular,
-          color: rgb(0, 0, 0),
-          maxWidth: cfg.maxWidth,
-          lineHeight: cfg.size * 1.2
-        });
-      };
-
-      const estamparCopia = (offsetY = 0) => {
-        escribirCampo(d.nombre, COORDENADAS_BASE.nombre, offsetY);
-        escribirCampo(d.cuenta, COORDENADAS_BASE.cuenta, offsetY);
-        escribirCampo(d.edad, COORDENADAS_BASE.edad, offsetY);
-        escribirCampo(d.sexo, COORDENADAS_BASE.sexo, offsetY);
-        escribirCampo(d.fecha, COORDENADAS_BASE.fecha, offsetY);
-        escribirCampo(d.espSolicitante, COORDENADAS_BASE.espSolicitante, offsetY);
-        escribirCampo(d.turno, COORDENADAS_BASE.turno, offsetY);
-        escribirCampo(d.camaArea, COORDENADAS_BASE.camaArea, offsetY);
-        escribirCampo(d.espSolicitada, COORDENADAS_BASE.espSolicitada, offsetY);
-
-        if (esSubsecuente) {
-          escribirCampo("X", COORDENADAS_BASE.subsecuente, offsetY);
-        } else {
-          escribirCampo("X", COORDENADAS_BASE.primeraVez, offsetY);
+      try {
+        if (!window.PDFLib) {
+          alert("No se cargó PDF-LIB. Revisa tu conexión a internet o la etiqueta <script> de pdf-lib.");
+          return;
         }
 
-        escribirCampo(bloqueClinico, COORDENADAS_BASE.bloqueClinico, offsetY, false);
+        const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
+        const v = (id) => normalizarMayusICPerrito(document.getElementById(id)?.value || "");
+        const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
 
-        escribirCampo(d.medicoSolicita, COORDENADAS_BASE.medicoSolicita, offsetY);
-        escribirCampo(d.medicoRecibe, COORDENADAS_BASE.medicoRecibe, offsetY);
-      };
+        const d = {
+          nombre: v("icNombre"),
+          cuenta: v("icCuenta"),
+          edad: v("icEdad"),
+          sexo: v("icSexo"),
+          fecha: v("icFecha"),
+          espSolicitante: v("icEspSolicitante"),
+          turno: v("icTurno"),
+          camaArea: v("icCamaArea"),
+          espSolicitada: v("icEspSolicitada"),
+          presentacion: v("icPresentacion"),
+          motivoIngreso: v("icMotivoIngreso"),
+          motivoInterconsulta: v("icMotivoInterconsulta"),
+          medicoSolicita: v("icMedicoSolicita"),
+          medicoRecibe: v("icMedicoRecibe")
+        };
 
-      estamparCopia(0);
-      estamparCopia(DESPLAZAMIENTO_COPIA_INFERIOR);
+        const bloqueClinico = [
+          `PRESENTACION DE PACIENTE: ${d.presentacion}`,
+          `MOTIVO DE INGRESO: ${d.motivoIngreso}`,
+          `MOTIVO DE LA INTERCONSULTA: ${d.motivoInterconsulta}`
+        ].join("\n");
 
-      const pdfBytes = await pdfDoc.save();
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const urlPDF = URL.createObjectURL(blob);
-     const nuevaVentana = window.open(urlPDF, "_blank");
-if (!nuevaVentana) {
-  const link = document.createElement("a");
-  link.href = urlPDF;
-  link.download = "INTERCONSULTA_X2.pdf";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-setTimeout(() => URL.revokeObjectURL(urlPDF), 15000);
+        const COORDENADAS_BASE = {
+          nombre: { x: 95, y: 665, size: 7.5, maxWidth: 160 },
+          cuenta: { x: 295, y: 665, size: 7.5, maxWidth: 90 },
+          edad: { x: 95, y: 648, size: 7.5, maxWidth: 70 },
+          sexo: { x: 185, y: 648, size: 7.5, maxWidth: 80 },
+          fecha: { x: 295, y: 648, size: 7.5, maxWidth: 90 },
+          espSolicitante: { x: 130, y: 631, size: 7.5, maxWidth: 140 },
+          turno: { x: 295, y: 631, size: 7.5, maxWidth: 90 },
+          camaArea: { x: 95, y: 614, size: 7.5, maxWidth: 90 },
+          espSolicitada: { x: 250, y: 614, size: 7.5, maxWidth: 135 },
+          primeraVez: { x: 135, y: 597, size: 8, maxWidth: 20 },
+          subsecuente: { x: 265, y: 597, size: 8, maxWidth: 20 },
+          bloqueClinico: { x: 45, y: 565, size: 7, maxWidth: 510 },
+          medicoSolicita: { x: 55, y: 445, size: 7, maxWidth: 220 },
+          medicoRecibe: { x: 315, y: 445, size: 7, maxWidth: 220 }
+        };
+
+        const DESPLAZAMIENTO_COPIA_INFERIOR = -360;
+
+        const rutaPlantilla = "./IC-PERRITO.jpg";
+        const resp = await fetch(rutaPlantilla);
+        if (!resp.ok) {
+          alert(`No se pudo cargar ${rutaPlantilla}. Verifica que exista en el repositorio con ese nombre exacto.`);
+          return;
+        }
+
+        const bytesJPG = await resp.arrayBuffer();
+        const pdfDoc = await PDFDocument.create();
+        const anchoCarta = 612;
+        const altoCarta = 792;
+        const pagina = pdfDoc.addPage([anchoCarta, altoCarta]);
+
+        const imagenJPG = await pdfDoc.embedJpg(bytesJPG);
+        pagina.drawImage(imagenJPG, {
+          x: 0,
+          y: 0,
+          width: anchoCarta,
+          height: altoCarta
+        });
+
+        const fuenteBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        const fuenteRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+        const escribirCampo = (texto, cfg, offsetY = 0, bold = true) => {
+          if (!texto) return;
+          pagina.drawText(String(texto).toUpperCase(), {
+            x: cfg.x,
+            y: cfg.y + offsetY,
+            size: cfg.size,
+            font: bold ? fuenteBold : fuenteRegular,
+            color: rgb(0, 0, 0),
+            maxWidth: cfg.maxWidth,
+            lineHeight: cfg.size * 1.2
+          });
+        };
+
+        const estamparCopia = (offsetY = 0) => {
+          escribirCampo(d.nombre, COORDENADAS_BASE.nombre, offsetY);
+          escribirCampo(d.cuenta, COORDENADAS_BASE.cuenta, offsetY);
+          escribirCampo(d.edad, COORDENADAS_BASE.edad, offsetY);
+          escribirCampo(d.sexo, COORDENADAS_BASE.sexo, offsetY);
+          escribirCampo(d.fecha, COORDENADAS_BASE.fecha, offsetY);
+          escribirCampo(d.espSolicitante, COORDENADAS_BASE.espSolicitante, offsetY);
+          escribirCampo(d.turno, COORDENADAS_BASE.turno, offsetY);
+          escribirCampo(d.camaArea, COORDENADAS_BASE.camaArea, offsetY);
+          escribirCampo(d.espSolicitada, COORDENADAS_BASE.espSolicitada, offsetY);
+
+          if (esSubsecuente) {
+            escribirCampo("X", COORDENADAS_BASE.subsecuente, offsetY);
+          } else {
+            escribirCampo("X", COORDENADAS_BASE.primeraVez, offsetY);
+          }
+
+          escribirCampo(bloqueClinico, COORDENADAS_BASE.bloqueClinico, offsetY, false);
+          escribirCampo(d.medicoSolicita, COORDENADAS_BASE.medicoSolicita, offsetY);
+          escribirCampo(d.medicoRecibe, COORDENADAS_BASE.medicoRecibe, offsetY);
+        };
+
+        estamparCopia(0);
+        estamparCopia(DESPLAZAMIENTO_COPIA_INFERIOR);
+
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], { type: "application/pdf" });
+        const urlPDF = URL.createObjectURL(blob);
+
+        const nuevaVentana = window.open(urlPDF, "_blank");
+        if (!nuevaVentana) {
+          const link = document.createElement("a");
+          link.href = urlPDF;
+          link.download = "INTERCONSULTA_X2.pdf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }
+        setTimeout(() => URL.revokeObjectURL(urlPDF), 15000);
+      } catch (err) {
+        console.error("Error al generar PDF:", err);
+        alert("Error al generar el PDF: " + (err && err.message ? err.message : err));
+      }
     }
+
   
   </script>
 </body>
