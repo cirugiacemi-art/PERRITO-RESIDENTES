@@ -1413,13 +1413,14 @@
     <div class="ic-col-derecha-vacia" id="columnaDerechaInferior"></div>
   </section>
 
-   <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script>
     if (!window.PDFLib) {
       const respaldoPdfLib = document.createElement("script");
-      respaldoPdfLib.src = "https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js";
+      respaldoPdfLib.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
       document.head.appendChild(respaldoPdfLib);
     }
+  </script>
 
   <script>
     // Enlace directo a tu API de Google Sheets
@@ -2751,7 +2752,6 @@
     actualizarGuardias();
     sincronizarCuentasNube();
 
-
     // ==========================================
     // INTERCONSULTAS (PDF-LIB + PLANTILLA JPG)
     // ==========================================
@@ -2785,18 +2785,27 @@
     function normalizarMayusICPerrito(val) {
       return String(val || "")
         .toUpperCase()
+        .replace(/[^\x20-\x7E\xA0-\xFF]/g, "")
         .replace(/\s+/g, " ")
         .trim();
     }
 
+    function asegurarPDFLibCargado() {
+      return new Promise((resolve, reject) => {
+        if (window.PDFLib) return resolve(window.PDFLib);
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+        s.onload = () => window.PDFLib ? resolve(window.PDFLib) : reject(new Error("PDFLib no disponible tras cargar CDN."));
+        s.onerror = () => reject(new Error("No se pudo descargar pdf-lib desde el CDN."));
+        document.head.appendChild(s);
+      });
+    }
+
     async function generarPDFInterconsulta() {
       try {
-        if (!window.PDFLib) {
-          alert("No se cargó PDF-LIB. Revisa tu conexión a internet o la etiqueta <script> de pdf-lib.");
-          return;
-        }
+        const PDFLibInstance = await asegurarPDFLibCargado();
+        const { PDFDocument, rgb, StandardFonts } = PDFLibInstance;
 
-        const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
         const v = (id) => normalizarMayusICPerrito(document.getElementById(id)?.value || "");
         const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
 
@@ -2845,7 +2854,7 @@
         const rutaPlantilla = "./IC-PERRITO.jpg";
         const resp = await fetch(rutaPlantilla);
         if (!resp.ok) {
-          alert(`No se pudo cargar ${rutaPlantilla}. Verifica que exista en el repositorio con ese nombre exacto.`);
+          alert(`No se pudo cargar ${rutaPlantilla} (HTTP ${resp.status}). Verifica que exista en la raíz del repositorio con ese nombre exacto.`);
           return;
         }
 
@@ -2868,7 +2877,8 @@
 
         const escribirCampo = (texto, cfg, offsetY = 0, bold = true) => {
           if (!texto) return;
-          pagina.drawText(String(texto).toUpperCase(), {
+          const textoSeguro = String(texto).toUpperCase().replace(/[^\n\x20-\x7E\xA0-\xFF]/g, "");
+          pagina.drawText(textoSeguro, {
             x: cfg.x,
             y: cfg.y + offsetY,
             size: cfg.size,
@@ -2923,8 +2933,6 @@
         alert("Error al generar el PDF: " + (err && err.message ? err.message : err));
       }
     }
-
-  
   </script>
 </body>
 </html>
