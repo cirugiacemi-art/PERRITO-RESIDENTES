@@ -2814,7 +2814,6 @@ function copiarResultado() {
     }
 
     function dibujarRejillaCalibracion(pagina, fuente, rgb, ancho, alto) {
-      // Líneas verticales (Eje X) cada 20 pt
       for (let x = 20; x < ancho; x += 20) {
         const esMayor = x % 100 === 0;
         pagina.drawLine({
@@ -2842,7 +2841,6 @@ function copiarResultado() {
         }
       }
 
-      // Líneas horizontales (Eje Y) cada 20 pt
       for (let y = 20; y < alto; y += 20) {
         const esMayor = y % 100 === 0;
         pagina.drawLine({
@@ -2897,27 +2895,27 @@ function copiarResultado() {
         ].join("\n");
 
         // ============================================================
-        // TABLA DE COORDENADAS (X = izquierda->derecha, Y = abajo->arriba)
+        // TABLA DE COORDENADAS CALIBRADAS (X = izq->der, Y = abajo->arriba)
         // ============================================================
         const COORDENADAS_BASE = {
-          nombre:         { x: 95,  y: 665, size: 7.5, maxWidth: 160 },
-          cuenta:         { x: 295, y: 665, size: 7.5, maxWidth: 90  },
-          edad:           { x: 95,  y: 648, size: 7.5, maxWidth: 70  },
-          sexo:           { x: 185, y: 648, size: 7.5, maxWidth: 80  },
-          fecha:          { x: 295, y: 648, size: 7.5, maxWidth: 90  },
-          espSolicitante: { x: 130, y: 631, size: 7.5, maxWidth: 140 },
-          turno:          { x: 295, y: 631, size: 7.5, maxWidth: 90  },
-          camaArea:       { x: 95,  y: 614, size: 7.5, maxWidth: 90  },
-          espSolicitada:  { x: 250, y: 614, size: 7.5, maxWidth: 135 },
-          primeraVez:     { x: 135, y: 597, size: 8.0, maxWidth: 20  },
-          subsecuente:    { x: 265, y: 597, size: 8.0, maxWidth: 20  },
-          bloqueClinico:  { x: 45,  y: 565, size: 7.0, maxWidth: 510 },
-          medicoSolicita: { x: 55,  y: 445, size: 7.0, maxWidth: 220 },
-          medicoRecibe:   { x: 315, y: 445, size: 7.0, maxWidth: 220 }
+          nombre:         { x: 125, y: 673, size: 7.5, maxWidth: 235 },
+          cuenta:         { x: 435, y: 673, size: 7.5, maxWidth: 130 },
+          edad:           { x: 62,  y: 657, size: 7.5, maxWidth: 75  },
+          sexo:           { x: 195, y: 657, size: 7.5, maxWidth: 85  },
+          fecha:          { x: 335, y: 657, size: 7.5, maxWidth: 95  },
+          espSolicitante: { x: 135, y: 640, size: 7.5, maxWidth: 145 },
+          turno:          { x: 340, y: 640, size: 7.5, maxWidth: 85  },
+          camaArea:       { x: 490, y: 640, size: 7.5, maxWidth: 85  },
+          espSolicitada:  { x: 135, y: 623, size: 7.5, maxWidth: 165 },
+          primeraVez:     { x: 378, y: 623, size: 8.5, maxWidth: 20  },
+          subsecuente:    { x: 485, y: 623, size: 8.5, maxWidth: 20  },
+          bloqueClinico:  { x: 42,  y: 582, size: 7.2, maxWidth: 528 },
+          medicoSolicita: { x: 52,  y: 434, size: 7.0, maxWidth: 220 },
+          medicoRecibe:   { x: 330, y: 434, size: 7.0, maxWidth: 220 }
         };
 
         // Distancia vertical exacta entre el formato superior y el inferior
-        const DESPLAZAMIENTO_COPIA_INFERIOR = -360;
+        const DESPLAZAMIENTO_COPIA_INFERIOR = -382;
 
         const bytesJPG = await cargarBytesImagenPlantilla();
         const pdfDoc = await PDFDocument.create();
@@ -2950,7 +2948,7 @@ function copiarResultado() {
             font: bold ? fuenteBold : fuenteRegular,
             color: MODO_CALIBRACION ? rgb(0.8, 0, 0) : rgb(0, 0, 0),
             maxWidth: cfg.maxWidth,
-            lineHeight: cfg.size * 1.2
+            lineHeight: cfg.size * 1.25
           });
         };
 
