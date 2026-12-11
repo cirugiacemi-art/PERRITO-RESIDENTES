@@ -2748,7 +2748,7 @@ function copiarResultado() {
 // ==========================================
     // INTERCONSULTAS (PDF-LIB + PLANTILLA JPG)
     // ==========================================
-    const MODO_CALIBRACION = true; // <-- Cambia a false cuando ya queden alineados
+    const MODO_CALIBRACION = false;
 
     function forzarMayusculasCampo(el) {
       if (!el) return;
@@ -2813,109 +2813,54 @@ function copiarResultado() {
       throw new Error("No se pudo cargar la plantilla IC-PERRITO.jpg");
     }
 
-    function dibujarRejillaCalibracion(pagina, fuente, rgb, ancho, alto) {
-      for (let x = 20; x < ancho; x += 20) {
-        const esMayor = x % 100 === 0;
-        pagina.drawLine({
-          start: { x, y: 0 },
-          end: { x, y: alto },
-          thickness: esMayor ? 0.6 : 0.25,
-          color: esMayor ? rgb(0.85, 0.1, 0.1) : rgb(0.8, 0.8, 0.8),
-          opacity: 0.55
-        });
-        if (x % 40 === 0) {
-          pagina.drawText(String(x), {
-            x: x + 1,
-            y: alto - 10,
-            size: 5.5,
-            font: fuente,
-            color: rgb(0.85, 0.1, 0.1)
-          });
-          pagina.drawText(String(x), {
-            x: x + 1,
-            y: 392,
-            size: 5.5,
-            font: fuente,
-            color: rgb(0.85, 0.1, 0.1)
-          });
-        }
-      }
-
-      for (let y = 20; y < alto; y += 20) {
-        const esMayor = y % 100 === 0;
-        pagina.drawLine({
-          start: { x: 0, y },
-          end: { x: ancho, y },
-          thickness: esMayor ? 0.6 : 0.25,
-          color: esMayor ? rgb(0.1, 0.2, 0.85) : rgb(0.8, 0.8, 0.8),
-          opacity: 0.55
-        });
-        pagina.drawText(String(y), {
-          x: 3,
-          y: y + 1,
-          size: 5.5,
-          font: fuente,
-          color: rgb(0.1, 0.2, 0.85)
-        });
-      }
-    }
-
     async function generarPDFInterconsulta() {
       try {
         const PDFLibInstance = await asegurarPDFLibCargado();
         const { PDFDocument, rgb, StandardFonts } = PDFLibInstance;
 
-        const v = (id, fallback = "") => {
-          const val = normalizarMayusICPerrito(document.getElementById(id)?.value || "");
-          return val || (MODO_CALIBRACION ? fallback : "");
-        };
+        const v = (id) => normalizarMayusICPerrito(document.getElementById(id)?.value || "");
         const esSubsecuente = Boolean(document.getElementById("icTipoSubsecuente")?.checked);
 
         const d = {
-          nombre: v("icNombre", "JUAN PEREZ LOPEZ"),
-          cuenta: v("icCuenta", "123456-7"),
-          edad: v("icEdad", "45 ANOS"),
-          sexo: v("icSexo", "MASCULINO"),
-          fecha: v("icFecha", "10/12/2026"),
-          espSolicitante: v("icEspSolicitante", "CIRUGIA GENERAL"),
-          turno: v("icTurno", "MATUTINO"),
-          camaArea: v("icCamaArea", "CAMA 12 / HOSP"),
-          espSolicitada: v("icEspSolicitada", "MEDICINA INTERNA"),
-          presentacion: v("icPresentacion", "PACIENTE MASCULINO DE 45 ANOS CON ANTECEDENTE DE DM2."),
-          motivoIngreso: v("icMotivoIngreso", "DOLOR ABDOMINAL AGUDO EN ESTUDIO."),
-          motivoInterconsulta: v("icMotivoInterconsulta", "VALORACION PREOPERATORIA INTEGRAL."),
-          medicoSolicita: v("icMedicoSolicita", "DR. MEDICO SOLICITANTE / MIP"),
-          medicoRecibe: v("icMedicoRecibe", "DR. MEDICO INTERCONSULTANTE")
+          nombre: v("icNombre"),
+          cuenta: v("icCuenta"),
+          edad: v("icEdad"),
+          sexo: v("icSexo"),
+          fecha: v("icFecha"),
+          espSolicitante: v("icEspSolicitante"),
+          turno: v("icTurno"),
+          camaArea: v("icCamaArea"),
+          espSolicitada: v("icEspSolicitada"),
+          presentacion: v("icPresentacion"),
+          motivoIngreso: v("icMotivoIngreso"),
+          motivoInterconsulta: v("icMotivoInterconsulta"),
+          medicoSolicita: v("icMedicoSolicita"),
+          medicoRecibe: v("icMedicoRecibe")
         };
 
-        const bloqueClinico = [
-          `PRESENTACION DE PACIENTE: ${d.presentacion}`,
-          `MOTIVO DE INGRESO: ${d.motivoIngreso}`,
-          `MOTIVO DE LA INTERCONSULTA: ${d.motivoInterconsulta}`
-        ].join("\n");
-
         // ============================================================
-        // TABLA DE COORDENADAS CALIBRADAS (X = izq->der, Y = abajo->arriba)
+        // COORDENADAS CALIBRADAS SOBRE PLANTILLA ISSET (612 x 792 pt)
         // ============================================================
         const COORDENADAS_BASE = {
-          nombre:         { x: 125, y: 673, size: 7.5, maxWidth: 235 },
-          cuenta:         { x: 435, y: 673, size: 7.5, maxWidth: 130 },
-          edad:           { x: 62,  y: 657, size: 7.5, maxWidth: 75  },
-          sexo:           { x: 195, y: 657, size: 7.5, maxWidth: 85  },
-          fecha:          { x: 335, y: 657, size: 7.5, maxWidth: 95  },
-          espSolicitante: { x: 135, y: 640, size: 7.5, maxWidth: 145 },
-          turno:          { x: 340, y: 640, size: 7.5, maxWidth: 85  },
-          camaArea:       { x: 490, y: 640, size: 7.5, maxWidth: 85  },
-          espSolicitada:  { x: 135, y: 623, size: 7.5, maxWidth: 165 },
-          primeraVez:     { x: 378, y: 623, size: 8.5, maxWidth: 20  },
-          subsecuente:    { x: 485, y: 623, size: 8.5, maxWidth: 20  },
-          bloqueClinico:  { x: 42,  y: 582, size: 7.2, maxWidth: 528 },
-          medicoSolicita: { x: 52,  y: 434, size: 7.0, maxWidth: 220 },
-          medicoRecibe:   { x: 330, y: 434, size: 7.0, maxWidth: 220 }
+          nombre:              { x: 120, y: 702, size: 7.5, maxWidth: 230 },
+          cuenta:              { x: 432, y: 702, size: 7.5, maxWidth: 135 },
+          edad:                { x: 68,  y: 684, size: 7.5, maxWidth: 75  },
+          sexo:                { x: 198, y: 684, size: 7.5, maxWidth: 85  },
+          fecha:               { x: 342, y: 684, size: 7.5, maxWidth: 95  },
+          espSolicitante:      { x: 138, y: 666, size: 7.5, maxWidth: 145 },
+          turno:               { x: 342, y: 666, size: 7.5, maxWidth: 85  },
+          camaArea:            { x: 492, y: 666, size: 7.5, maxWidth: 80  },
+          espSolicitada:       { x: 138, y: 648, size: 7.5, maxWidth: 165 },
+          primeraVez:          { x: 382, y: 648, size: 8.5, maxWidth: 20  },
+          subsecuente:         { x: 488, y: 648, size: 8.5, maxWidth: 20  },
+          presentacion:        { x: 44,  y: 616, size: 7.0, maxWidth: 524 },
+          motivoIngreso:       { x: 44,  y: 572, size: 7.0, maxWidth: 524 },
+          motivoInterconsulta: { x: 44,  y: 528, size: 7.0, maxWidth: 524 },
+          medicoSolicita:      { x: 54,  y: 444, size: 7.0, maxWidth: 220 },
+          medicoRecibe:        { x: 332, y: 444, size: 7.0, maxWidth: 220 }
         };
 
-        // Distancia vertical exacta entre el formato superior y el inferior
-        const DESPLAZAMIENTO_COPIA_INFERIOR = -382;
+        const DESPLAZAMIENTO_COPIA_INFERIOR = -392;
 
         const bytesJPG = await cargarBytesImagenPlantilla();
         const pdfDoc = await PDFDocument.create();
@@ -2934,10 +2879,6 @@ function copiarResultado() {
         const fuenteBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
         const fuenteRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-        if (MODO_CALIBRACION) {
-          dibujarRejillaCalibracion(pagina, fuenteRegular, rgb, anchoCarta, altoCarta);
-        }
-
         const escribirCampo = (texto, cfg, offsetY = 0, bold = true) => {
           if (!texto) return;
           const textoSeguro = String(texto).toUpperCase().replace(/[^\n\x20-\x7E\xA0-\xFF]/g, "");
@@ -2946,9 +2887,9 @@ function copiarResultado() {
             y: cfg.y + offsetY,
             size: cfg.size,
             font: bold ? fuenteBold : fuenteRegular,
-            color: MODO_CALIBRACION ? rgb(0.8, 0, 0) : rgb(0, 0, 0),
+            color: rgb(0, 0, 0),
             maxWidth: cfg.maxWidth,
-            lineHeight: cfg.size * 1.25
+            lineHeight: cfg.size * 1.2
           });
         };
 
@@ -2969,7 +2910,9 @@ function copiarResultado() {
             escribirCampo("X", COORDENADAS_BASE.primeraVez, offsetY);
           }
 
-          escribirCampo(bloqueClinico, COORDENADAS_BASE.bloqueClinico, offsetY, false);
+          escribirCampo(d.presentacion, COORDENADAS_BASE.presentacion, offsetY, false);
+          escribirCampo(d.motivoIngreso, COORDENADAS_BASE.motivoIngreso, offsetY, false);
+          escribirCampo(d.motivoInterconsulta, COORDENADAS_BASE.motivoInterconsulta, offsetY, false);
           escribirCampo(d.medicoSolicita, COORDENADAS_BASE.medicoSolicita, offsetY);
           escribirCampo(d.medicoRecibe, COORDENADAS_BASE.medicoRecibe, offsetY);
         };
