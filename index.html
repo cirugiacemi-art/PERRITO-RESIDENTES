@@ -2891,23 +2891,23 @@ function copiarResultado() {
         };
 
         // ============================================================
-        // TABLA DE COORDENADAS (X = izq->der, Y = abajo->arriba)
+        // TABLA DE COORDENADAS AJUSTADA DESDE NOMBRE (120,690) Y FIRMA (54,432)
         // ============================================================
         const COORDENADAS_BASE = {
-          nombre:              { x: 120, y: 690, size: 7.5, maxWidth: 230 },
-          cuenta:              { x: 432, y: 690, size: 7.5, maxWidth: 135 },
-          edad:                { x: 68,  y: 672, size: 7.5, maxWidth: 75  },
-          sexo:                { x: 198, y: 672, size: 7.5, maxWidth: 85  },
-          fecha:               { x: 342, y: 672, size: 7.5, maxWidth: 95  },
-          espSolicitante:      { x: 138, y: 654, size: 7.5, maxWidth: 145 },
-          turno:               { x: 342, y: 654, size: 7.5, maxWidth: 85  },
-          camaArea:            { x: 492, y: 654, size: 7.5, maxWidth: 80  },
-          espSolicitada:       { x: 138, y: 636, size: 7.5, maxWidth: 165 },
-          primeraVez:          { x: 382, y: 636, size: 8.5, maxWidth: 20  },
-          subsecuente:         { x: 488, y: 636, size: 8.5, maxWidth: 20  },
-          presentacion:        { x: 44,  y: 604, size: 7.0, maxWidth: 524 },
-          motivoIngreso:       { x: 44,  y: 560, size: 7.0, maxWidth: 524 },
-          motivoInterconsulta: { x: 44,  y: 516, size: 7.0, maxWidth: 524 },
+          nombre:              { x: 120, y: 690, size: 7.5, maxWidth: 235 },
+          cuenta:              { x: 442, y: 690, size: 7.5, maxWidth: 125 },
+          edad:                { x: 64,  y: 676, size: 7.5, maxWidth: 70  },
+          sexo:                { x: 192, y: 676, size: 7.5, maxWidth: 85  },
+          fecha:               { x: 336, y: 676, size: 7.5, maxWidth: 95  },
+          espSolicitante:      { x: 142, y: 662, size: 7.5, maxWidth: 140 },
+          turno:               { x: 344, y: 662, size: 7.5, maxWidth: 80  },
+          camaArea:            { x: 486, y: 662, size: 7.5, maxWidth: 82  },
+          espSolicitada:       { x: 142, y: 648, size: 7.5, maxWidth: 160 },
+          primeraVez:          { x: 386, y: 648, size: 8.5, maxWidth: 20  },
+          subsecuente:         { x: 492, y: 648, size: 8.5, maxWidth: 20  },
+          presentacion:        { x: 44,  y: 618, size: 7.0, maxWidth: 524 },
+          motivoIngreso:       { x: 44,  y: 576, size: 7.0, maxWidth: 524 },
+          motivoInterconsulta: { x: 44,  y: 534, size: 7.0, maxWidth: 524 },
           medicoSolicita:      { x: 54,  y: 432, size: 7.0, maxWidth: 220 },
           medicoRecibe:        { x: 332, y: 432, size: 7.0, maxWidth: 220 }
         };
@@ -2999,7 +2999,6 @@ function copiarResultado() {
         alert("Error al generar el PDF: " + (err && err.message ? err.message : err));
       }
     }
-
   </script>
 </body>
 </html>
