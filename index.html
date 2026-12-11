@@ -2745,7 +2745,7 @@ function copiarResultado() {
     actualizarGuardias();
     sincronizarCuentasNube();
 
-    // ==========================================
+// ==========================================
     // INTERCONSULTAS (PDF-LIB + PLANTILLA JPG)
     // ==========================================
     function forzarMayusculasCampo(el) {
@@ -2792,6 +2792,25 @@ function copiarResultado() {
         s.onerror = () => reject(new Error("No se pudo descargar pdf-lib desde el CDN."));
         document.head.appendChild(s);
       });
+    }
+
+    async function cargarBytesImagenPlantilla() {
+      const rutas = [
+        "./IC-PERRITO.jpg",
+        "https://raw.githubusercontent.com/cirugiacemi-art/PERRITO-RESIDENTES/main/IC-PERRITO.jpg"
+      ];
+
+      for (const url of rutas) {
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            return await resp.arrayBuffer();
+          }
+        } catch (_) {
+          // Intenta con la siguiente ruta
+        }
+      }
+      throw new Error("No se pudo cargar la plantilla IC-PERRITO.jpg");
     }
 
     async function generarPDFInterconsulta() {
@@ -2844,14 +2863,7 @@ function copiarResultado() {
 
         const DESPLAZAMIENTO_COPIA_INFERIOR = -360;
 
-        const rutaPlantilla = "./IC-PERRITO.jpg";
-        const resp = await fetch(rutaPlantilla);
-        if (!resp.ok) {
-          alert(`No se pudo cargar ${rutaPlantilla} (HTTP ${resp.status}). Verifica que exista en la raíz del repositorio con ese nombre exacto.`);
-          return;
-        }
-
-        const bytesJPG = await resp.arrayBuffer();
+        const bytesJPG = await cargarBytesImagenPlantilla();
         const pdfDoc = await PDFDocument.create();
         const anchoCarta = 612;
         const altoCarta = 792;
@@ -2926,6 +2938,7 @@ function copiarResultado() {
         alert("Error al generar el PDF: " + (err && err.message ? err.message : err));
       }
     }
+
   </script>
 </body>
 </html>
