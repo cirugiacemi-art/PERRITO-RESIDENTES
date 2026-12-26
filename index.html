@@ -1322,6 +1322,130 @@
       background: linear-gradient(135deg, #1E293B 0%, #334155 100%) !important;
       border: 1.5px solid #94A3B8 !important;
     }
+
+.perrito-postal-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, #EFF6FF 0%, #FEF3C7 55%, #FCE7F3 100%) !important;
+  border: 2px solid rgba(37, 99, 235, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1) !important;
+}
+
+.perrito-huellas-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  pointer-events: none;
+  background-image: radial-gradient(#1E3A8A 2px, transparent 2px);
+  background-size: 22px 22px;
+  animation: huellasDeriva 9s linear infinite;
+}
+
+@keyframes huellasDeriva {
+  0% { background-position: 0 0; }
+  100% { background-position: 66px -66px; }
+}
+
+.perrito-sello-agua {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px dashed rgba(30, 58, 138, 0.22);
+  color: rgba(30, 58, 138, 0.26);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 1.1;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.perrito-asomo {
+  position: absolute;
+  left: 14px;
+  bottom: -14px;
+  font-size: 2.3rem;
+  line-height: 1;
+  transform: translateY(10px) rotate(-8deg);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.perrito-postal-card:hover .perrito-asomo,
+.perrito-postal-card.asomado .perrito-asomo {
+  transform: translateY(-10px) rotate(4deg);
+}
+
+.perrito-zzz {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: rgba(79, 70, 229, 0.45);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.perrito-postal-card.siesta .perrito-zzz {
+  opacity: 1;
+  animation: zzzFlota 2.6s ease-in-out infinite;
+}
+
+@keyframes zzzFlota {
+  0%, 100% { transform: translateY(4px) scale(0.95); }
+  50% { transform: translateY(-5px) scale(1.06); }
+}
+
+.perrito-postal-contenido {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 8px 14px;
+}
+
+.perrito-postal-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1E3A8A;
+  border: 1px solid rgba(30, 58, 138, 0.16);
+  margin-bottom: 6px;
+}
+
+.perrito-postal-titulo {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: 0.4px;
+}
+
+.perrito-postal-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 2px;
+}
+    
   </style>
 </head>
 <body id="app-body">
@@ -1424,6 +1548,24 @@
                 <button class="btn-danger" onclick="eliminarUsuario()">Eliminar</button>
               </div>
             </div>
+
+
+<!-- INICIO: Postal Decorativa Perrito Guardia -->
+<div class="card perrito-postal-card" id="perritoPostalCard" aria-label="Postal decorativa Perrito 2">
+  <div class="perrito-huellas-bg" aria-hidden="true"></div>
+  <div class="perrito-zzz" id="perritoZzz" aria-hidden="true">Zzz</div>
+  <div class="perrito-sello-agua" aria-hidden="true">MISIÓN<br>CUMPLIDA<br><small>2026</small></div>
+
+  <div class="perrito-asomo" id="perritoAsomo" title="Perrito de guardia">🐶</div>
+
+  <div class="perrito-postal-contenido">
+    <div class="perrito-postal-tag" id="perritoClimaBadge">☀️ TURNO VESPERTINO</div>
+    <div class="perrito-postal-titulo">CEMI · GUARDIA ACTIVA</div>
+    <div class="perrito-postal-sub">Pasa el cursor o guarda un cambio para asomarlo.</div>
+  </div>
+</div>
+<!-- FIN: Postal Decorativa Perrito Guardia -->
+  
           </div>
 
     <!-- COLUMNA 2: Guardiómetro y Calendario -->
@@ -3262,6 +3404,56 @@ function copiarResultado() {
         alert("Error al generar el PDF: " + (err && err.message ? err.message : err));
       }
     }
+
+(function initPerritoPostal() {
+  const card = document.getElementById("perritoPostalCard");
+  const sprite = document.getElementById("perritoAsomo");
+  const badge = document.getElementById("perritoClimaBadge");
+  if (!card || !sprite || !badge) return;
+
+  function actualizarClimaGuardia() {
+    const h = new Date().getHours();
+    if (h >= 6 && h < 12) {
+      sprite.textContent = "🐶";
+      badge.textContent = "🕶️ PASE MATUTINO";
+    } else if (h >= 12 && h < 19) {
+      sprite.textContent = "🐕";
+      badge.textContent = "☀️ TURNO VESPERTINO";
+    } else if (h >= 19 && h < 23) {
+      sprite.textContent = "🐶";
+      badge.textContent = "🩺 GUARDIA NOCTURNA";
+    } else {
+      sprite.textContent = "😴";
+      badge.textContent = "🌙 MADRUGADA CEMI";
+    }
+  }
+
+  let siestaTimer = null;
+  let asomoTimer = null;
+
+  function marcarActividad() {
+    card.classList.remove("siesta");
+    clearTimeout(siestaTimer);
+    siestaTimer = setTimeout(() => card.classList.add("siesta"), 90000);
+  }
+
+  window.asomarPerritoPostal = function asomarPerritoPostal() {
+    card.classList.add("asomado");
+    clearTimeout(asomoTimer);
+    asomoTimer = setTimeout(() => card.classList.remove("asomado"), 1400);
+    marcarActividad();
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("button")) window.asomarPerritoPostal();
+    else marcarActividad();
+  });
+
+  actualizarClimaGuardia();
+  marcarActividad();
+  setInterval(actualizarClimaGuardia, 60000);
+})();
+    
   </script>
 </body>
 </html>
