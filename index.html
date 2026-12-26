@@ -1445,6 +1445,134 @@
   color: #475569;
   margin-top: 2px;
 }
+
+  /* === PARCHE VISUAL PERRITO 2 (MODERNO + ORGÁNICO) === */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --ease-organico: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rebote: cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+/* Fondo más profundo y orgánico con halos suaves */
+body {
+  background-attachment: fixed !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.24), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(253, 224, 71, 0.22), transparent 38%),
+    radial-gradient(circle at 70% 85%, rgba(56, 189, 248, 0.22), transparent 45%);
+  animation: auroraSuave 18s ease-in-out infinite alternate;
+}
+@keyframes auroraSuave {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2%, 2%, 0) scale(1.05); }
+}
+
+/* Header principal renovado (glass + halo + cinta con desvanecimiento lateral) */
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), color-mix(in srgb, var(--primary) 82%, #0f172a)) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
+  transition: opacity 0.25s ease;
+}
+header h1 {
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  letter-spacing: 0.08em;
+}
+.word-rain-wrapper {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Tarjetas con elevación orgánica */
+.card, .juegos-hub {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: transform 0.28s var(--ease-organico), box-shadow 0.28s var(--ease-organico) !important;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Despliegue orgánico para <details> (Subespecialidades, etc.) */
+details.subesp-acordeon[open] .subesp-grid {
+  animation: desplegarOrganico 0.32s var(--ease-organico) both;
+}
+@keyframes desplegarOrganico {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 12px);
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 12px);
+    transform: translateY(0);
+  }
+}
+
+/* Botones con respuesta táctil y brillo direccional */
+button, .btn-filtro-esp, .mip-chat-chip {
+  transition: transform 0.2s var(--ease-rebote), box-shadow 0.2s var(--ease-organico), filter 0.2s ease !important;
+}
+button:active, .btn-filtro-esp:active {
+  transform: scale(0.95) !important;
+}
+
+/* Tooltip global flotante para cualquier botón */
+.ui-tip-flotante {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 8px)) scale(0.94);
+  transition: opacity 0.15s var(--ease-organico), transform 0.18s var(--ease-rebote);
+}
+.ui-tip-flotante.visible {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 12px)) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, header::after, .card, button, .ui-tip-flotante {
+    animation: none !important;
+    transition: none !important;
+  }
+}
     
   </style>
 </head>
@@ -3453,6 +3581,88 @@ function copiarResultado() {
   marcarActividad();
   setInterval(actualizarClimaGuardia, 60000);
 })();
+
+(function parcheVisualPerrito2() {
+  // 1. Halo reactivo en el header
+  const header = document.querySelector("header");
+  if (header) {
+    header.addEventListener("pointermove", (e) => {
+      const r = header.getBoundingClientRect();
+      header.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      header.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+
+  // 2. Tooltip único para botones (usa data-tooltip, aria-label o title sin duplicar nativo)
+  const tip = document.createElement("div");
+  tip.className = "ui-tip-flotante";
+  tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+
+  let objetivoActual = null;
+
+  function leerTextoTip(el) {
+    if (el.dataset.tooltip) return el.dataset.tooltip;
+    if (el.title) {
+      el.dataset.tooltip = el.title;
+      el.removeAttribute("title");
+      return el.dataset.tooltip;
+    }
+    const txt = (el.textContent || "").trim();
+    if (el.classList.contains("btn-filtro-esp")) return `Filtrar por ${txt}`;
+    if (el.classList.contains("conversor-btn")) return `Aplicar formato ${txt}`;
+    return "";
+  }
+
+  function posicionarTip(el) {
+    const r = el.getBoundingClientRect();
+    const x = Math.min(window.innerWidth - 120, Math.max(120, r.left + r.width / 2));
+    const y = Math.max(36, r.top);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
+
+  document.addEventListener("pointerover", (e) => {
+    const btn = e.target.closest("button, [role='button'], .btn-filtro-esp");
+    if (!btn) return;
+    const msg = leerTextoTip(btn);
+    if (!msg) return;
+    objetivoActual = btn;
+    tip.textContent = msg;
+    posicionarTip(btn);
+    tip.classList.add("visible");
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    if (objetivoActual && !objetivoActual.contains(e.relatedTarget)) {
+      objetivoActual = null;
+      tip.classList.remove("visible");
+    }
+  });
+
+  document.addEventListener("scroll", () => {
+    if (objetivoActual && tip.classList.contains("visible")) posicionarTip(objetivoActual);
+  }, { passive: true });
+
+  // 3. Animación orgánica al mostrar bloques ocultos con display:none
+  const obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type !== "attributes" || m.attributeName !== "style") continue;
+      const el = m.target;
+      if (el.style.display && el.style.display !== "none") {
+        el.animate(
+          [
+            { opacity: 0, transform: "translateY(-8px) scale(0.985)" },
+            { opacity: 1, transform: "translateY(0) scale(1)" }
+          ],
+          { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+      }
+    }
+  });
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
+})();
+    
     
   </script>
 </body>
