@@ -1447,14 +1447,15 @@
 }
 
   /* === PARCHE VISUAL PERRITO 2 (MODERNO + ORGÁNICO) === */
+/* === PARCHE DEFINITIVO PERRITO 2 === */
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.68);
   --ease-organico: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-rebote: cubic-bezier(0.34, 1.48, 0.64, 1);
 }
 
-/* Fondo más profundo y orgánico con halos suaves */
+/* Fondo con halos suaves */
 body {
   background-attachment: fixed !important;
 }
@@ -1475,35 +1476,74 @@ body::before {
   100% { transform: translate3d(2%, 2%, 0) scale(1.05); }
 }
 
-/* Header principal renovado (glass + halo + cinta con desvanecimiento lateral) */
+/* Header: conserva tamaño compacto original + logo más grande */
 header {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), color-mix(in srgb, var(--primary) 82%, #0f172a)) !important;
+  padding: 12px 18px !important;
+  margin-bottom: 18px !important;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.84), color-mix(in srgb, var(--primary) 84%, #0f172a)) !important;
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--glass-border) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 header::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
-  transition: opacity 0.25s ease;
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
+}
+header img[src*="PERRITO2"],
+header .logo-perrito,
+body > div > img[alt="PERRITO 2"] {
+  max-height: 132px !important;
+  width: auto !important;
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32));
+  transition: transform 0.28s var(--ease-rebote);
+}
+header img[src*="PERRITO2"]:hover {
+  transform: scale(1.14) rotate(-1.5deg);
 }
 header h1 {
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  font-size: 1.9rem !important;
   letter-spacing: 0.08em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 .word-rain-wrapper {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Tarjetas con elevación orgánica */
+/* Selector de 3 temas dentro del header */
+.tema-switcher {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tema-btn {
+  padding: 4px 10px !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+.tema-btn.activo {
+  background: #FDE047 !important;
+  color: #0F172A !important;
+  border-color: #FDE047 !important;
+}
+
+/* Tarjetas base + foco activo */
 .card, .juegos-hub {
   background: var(--glass-bg) !important;
   backdrop-filter: blur(10px);
@@ -1511,14 +1551,95 @@ header h1 {
   border: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-radius: 18px !important;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-  transition: transform 0.28s var(--ease-organico), box-shadow 0.28s var(--ease-organico) !important;
+  transition: transform 0.28s var(--ease-organico), box-shadow 0.28s var(--ease-organico), border-color 0.22s ease !important;
 }
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.card:focus-within {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent), 0 14px 30px rgba(15, 23, 42, 0.12) !important;
 }
 
-/* Despliegue orgánico para <details> (Subespecialidades, etc.) */
+/* Scrollbars finos y temáticos */
+.user-list,
+.consultorios-wrapper,
+.subesp-grid,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--primary) 45%, #94A3B8) transparent;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 45%, #94A3B8);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Contador junto a filtros de especialidad */
+.filtro-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--primary) 12%, #FFFFFF);
+  color: var(--primary-dark);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  margin-left: 6px;
+}
+
+/* 3 Temas */
+body[data-tema="glass-dia"] {
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.72);
+}
+
+body[data-tema="guardia-nocturna"] {
+  --glass-bg: rgba(15, 23, 42, 0.88);
+  --glass-border: rgba(148, 163, 184, 0.24);
+}
+body[data-tema="guardia-nocturna"] .card,
+body[data-tema="guardia-nocturna"] .juegos-hub,
+body[data-tema="guardia-nocturna"] .user-card {
+  background: var(--glass-bg) !important;
+  color: #F1F5F9 !important;
+  border-color: var(--glass-border) !important;
+}
+body[data-tema="guardia-nocturna"] .card-title,
+body[data-tema="guardia-nocturna"] .user-info strong { color: #F8FAFC !important; }
+body[data-tema="guardia-nocturna"] .user-info span { color: #94A3B8 !important; }
+body[data-tema="guardia-nocturna"] input,
+body[data-tema="guardia-nocturna"] select,
+body[data-tema="guardia-nocturna"] textarea {
+  background: rgba(30, 41, 59, 0.92) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+body[data-tema="guardia-nocturna"] table th {
+  background: #1E293B !important;
+  color: #FDE047 !important;
+}
+body[data-tema="guardia-nocturna"] table td {
+  background: rgba(15, 23, 42, 0.75) !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+body[data-tema="cemi-editorial"] {
+  --glass-bg: #FAF8F5;
+  --glass-border: #D6D3D1;
+}
+body[data-tema="cemi-editorial"] header {
+  background: linear-gradient(135deg, #1E293B, #1E3A8A) !important;
+}
+
+/* Transición orgánica en despliegues */
 details.subesp-acordeon[open] .subesp-grid {
   animation: desplegarOrganico 0.32s var(--ease-organico) both;
 }
@@ -1535,15 +1656,58 @@ details.subesp-acordeon[open] .subesp-grid {
   }
 }
 
-/* Botones con respuesta táctil y brillo direccional */
-button, .btn-filtro-esp, .mip-chat-chip {
-  transition: transform 0.2s var(--ease-rebote), box-shadow 0.2s var(--ease-organico), filter 0.2s ease !important;
+/* Botones: realce, micro-desplazamiento y barrido de luz */
+button,
+.btn-filtro-esp,
+.mip-chat-chip,
+.tema-btn,
+.conversor-btn {
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.22s var(--ease-rebote),
+    box-shadow 0.22s var(--ease-organico),
+    filter 0.2s ease !important;
 }
-button:active, .btn-filtro-esp:active {
-  transform: scale(0.95) !important;
+button:hover,
+.btn-filtro-esp:hover,
+.mip-chat-chip:hover,
+.tema-btn:hover {
+  transform: translateY(-2.5px) scale(1.03) !important;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+  filter: brightness(1.06);
+}
+.user-card button:hover,
+.conversor-btn-copiar:hover {
+  transform: translateX(2px) translateY(-1px) scale(1.03) !important;
+}
+button::after,
+.btn-filtro-esp::after,
+.tema-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.45s var(--ease-organico);
+  pointer-events: none;
+}
+button:hover::after,
+.btn-filtro-esp:hover::after,
+.tema-btn:hover::after {
+  left: 140%;
+}
+button:active,
+.btn-filtro-esp:active,
+.tema-btn:active {
+  transform: translateY(0) scale(0.96) !important;
 }
 
-/* Tooltip global flotante para cualquier botón */
+/* Tooltip flotante global */
 .ui-tip-flotante {
   position: fixed;
   z-index: 2147483647;
@@ -1568,9 +1732,10 @@ button:active, .btn-filtro-esp:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, header::after, .card, button, .ui-tip-flotante {
+  body::before, header::after, .card, button, .ui-tip-flotante, button::after {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
   }
 }
     
@@ -3582,9 +3747,11 @@ function copiarResultado() {
   setInterval(actualizarClimaGuardia, 60000);
 })();
 
-(function parcheVisualPerrito2() {
-  // 1. Halo reactivo en el header
+/////////////////////////////////////////////////////////////////
+    (function parcheDefinitivoPerrito2() {
   const header = document.querySelector("header");
+
+  // 1. Halo reactivo en el header
   if (header) {
     header.addEventListener("pointermove", (e) => {
       const r = header.getBoundingClientRect();
@@ -3593,7 +3760,37 @@ function copiarResultado() {
     });
   }
 
-  // 2. Tooltip único para botones (usa data-tooltip, aria-label o title sin duplicar nativo)
+  // 2. Selector de 3 temas en el header
+  const temas = [
+    { id: "glass-dia", label: "✨ Glass Día" },
+    { id: "guardia-nocturna", label: "🌙 Guardia Nocturna" },
+    { id: "cemi-editorial", label: "📰 CEMI Editorial" }
+  ];
+  const temaGuardado = localStorage.getItem("perrito2_tema") || "glass-dia";
+  document.body.dataset.tema = temaGuardado;
+
+  if (header && !document.getElementById("temaSwitcher")) {
+    const wrap = document.createElement("div");
+    wrap.id = "temaSwitcher";
+    wrap.className = "tema-switcher";
+
+    temas.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tema-btn" + (t.id === temaGuardado ? " activo" : "");
+      btn.textContent = t.label;
+      btn.dataset.tooltip = `Cambiar estética a ${t.label}`;
+      btn.onclick = () => {
+        document.body.dataset.tema = t.id;
+        localStorage.setItem("perrito2_tema", t.id);
+        wrap.querySelectorAll(".tema-btn").forEach((b) => b.classList.toggle("activo", b === btn));
+      };
+      wrap.appendChild(btn);
+    });
+    header.appendChild(wrap);
+  }
+
+  // 3. Tooltip flotante único para botones
   const tip = document.createElement("div");
   tip.className = "ui-tip-flotante";
   tip.setAttribute("role", "tooltip");
@@ -3644,8 +3841,32 @@ function copiarResultado() {
     if (objetivoActual && tip.classList.contains("visible")) posicionarTip(objetivoActual);
   }, { passive: true });
 
-  // 3. Animación orgánica al mostrar bloques ocultos con display:none
-  const obs = new MutationObserver((mutations) => {
+  // 4. Contador en vivo junto a los chips de especialidad
+  const filtrosWrap = document.querySelector(".filtro-especialidades");
+  const userList = document.getElementById("userList") || document.querySelector(".user-list");
+  let pill = document.getElementById("filtroCountPill");
+  if (filtrosWrap && !pill) {
+    pill = document.createElement("span");
+    pill.id = "filtroCountPill";
+    pill.className = "filtro-count-pill";
+    filtrosWrap.appendChild(pill);
+  }
+
+  function actualizarConteoCuentas() {
+    if (!pill || !userList) return;
+    const cards = Array.from(userList.querySelectorAll(".user-card"));
+    const visibles = cards.filter((c) => getComputedStyle(c).display !== "none").length;
+    pill.textContent = `${visibles} cuentas`;
+  }
+
+  if (userList) {
+    const listObs = new MutationObserver(actualizarConteoCuentas);
+    listObs.observe(userList, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+    actualizarConteoCuentas();
+  }
+
+  // 5. Transición orgánica al mostrar bloques ocultos con display:none
+  const bodyObs = new MutationObserver((mutations) => {
     for (const m of mutations) {
       if (m.type !== "attributes" || m.attributeName !== "style") continue;
       const el = m.target;
@@ -3660,7 +3881,7 @@ function copiarResultado() {
       }
     }
   });
-  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
+  bodyObs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
 })();
     
     
