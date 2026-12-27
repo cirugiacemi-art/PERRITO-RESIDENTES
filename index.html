@@ -1450,6 +1450,7 @@
 /* === PARCHE DEFINITIVO PERRITO 2 === */
 /* === PARCHE COMPLETO PERRITO (SIN TEMAS · HEADER DINÁMICO · BOTONES A LA DERECHA) === */
 /* === PARCHE COMPLETO PERRITO 2 · CSS === */
+/* === PARCHE COMPLETO PERRITO 2 · CSS === */
 :root {
   --glass-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(255, 255, 255, 0.68);
@@ -1576,18 +1577,20 @@ header h1 {
   background: var(--primary-dark, #991B1B);
 }
 
-/* Contador junto a filtros de especialidad */
+/* Contador persistente junto a filtros de especialidad */
 .filtro-count-pill {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
-  padding: 2px 8px;
+  flex-shrink: 0;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   background: color-mix(in srgb, var(--primary, #DC2626) 12%, #FFFFFF);
   color: var(--primary-dark, #991B1B);
   border: 1px solid color-mix(in srgb, var(--primary, #DC2626) 30%, transparent);
   margin-left: 6px;
+  white-space: nowrap;
 }
 
 /* Transición orgánica en despliegues */
@@ -3733,18 +3736,21 @@ function copiarResultado() {
   }
 
   // 2. Agrupar botones sueltos de .card-title a la derecha
-  document.querySelectorAll(".card-title").forEach((titleEl) => {
-    const extras = Array.from(titleEl.children).filter((el, i) => {
-      if (i === 0) return false;
-      return el.tagName === "BUTTON" || el.classList.contains("btn-group-row");
+  function alinearAccionesCards() {
+    document.querySelectorAll(".card-title").forEach((titleEl) => {
+      const extras = Array.from(titleEl.children).filter((el, i) => {
+        if (i === 0) return false;
+        return el.tagName === "BUTTON" || el.classList.contains("btn-group-row");
+      });
+      if (extras.length > 1 && !titleEl.querySelector(".card-acciones-der")) {
+        const grupo = document.createElement("div");
+        grupo.className = "card-acciones-der";
+        extras.forEach((el) => grupo.appendChild(el));
+        titleEl.appendChild(grupo);
+      }
     });
-    if (extras.length > 1 && !titleEl.querySelector(".card-acciones-der")) {
-      const grupo = document.createElement("div");
-      grupo.className = "card-acciones-der";
-      extras.forEach((el) => grupo.appendChild(el));
-      titleEl.appendChild(grupo);
-    }
-  });
+  }
+  alinearAccionesCards();
 
   // 3. Tooltip flotante único para botones
   const tip = document.createElement("div");
@@ -3797,47 +3803,102 @@ function copiarResultado() {
     if (objetivoActual && tip.classList.contains("visible")) posicionarTip(objetivoActual);
   }, { passive: true });
 
-  // 4. Contador en vivo junto a los chips de especialidad
-  const filtrosWrap = document.querySelector(".filtro-especialidades");
-  const userList = document.getElementById("userList") || document.querySelector(".user-list");
-  let pill = document.getElementById("filtroCountPill");
-  if (filtrosWrap && !pill) {
-    pill = document.createElement("span");
-    pill.id = "filtroCountPill";
-    pill.className = "filtro-count-pill";
-    filtrosWrap.appendChild(pill);
+  // 4. Contador persistente (se reinyecta si el filtro re-renderiza los chips)
+  let rafId = null;
+  let timerSync = null;
+
+  function obtenerContenedorFiltros() {
+    return (
+      document.querySelector(".filtro-especialidades") ||
+      document.querySelector(".filtros-especialidad") ||
+      document.querySelector("[class*='filtro']")?.parentElement ||
+      null
+    );
   }
 
-  function actualizarConteoCuentas() {
-    if (!pill || !userList) return;
-    const cards = Array.from(userList.querySelectorAll(".user-card"));
-    const visibles = cards.filter((c) => getComputedStyle(c).display !== "none").length;
-    pill.textContent = `${visibles} cuentas`;
+  function obtenerListaCuentas() {
+    return document.getElementById("userList") || document.querySelector(".user-list");
   }
 
-  if (userList) {
-    const listObs = new MutationObserver(actualizarConteoCuentas);
-    listObs.observe(userList, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
-    actualizarConteoCuentas();
+  function asegurarYActualizarContador() {
+    const filtrosWrap = obtenerContenedorFiltros();
+    const userList = obtenerListaCuentas();
+    if (!filtrosWrap) return;
+
+    let pill = document.getElementById("filtroCountPill");
+    if (!pill || !filtrosWrap.contains(pill)) {
+      if (pill) pill.remove();
+      pill = document.createElement("span");
+      pill.id = "filtroCountPill";
+      pill.className = "filtro-count-pill";
+      filtrosWrap.appendChild(pill);
+    }
+
+    if (!userList) return;
+    const cards = Array.from(userList.querySelectorAll(".user-card, [class*='user-card'], .cuenta-card"));
+    const visibles = cards.filter((c) => {
+      if (c.hidden) return false;
+      const st = getComputedStyle(c);
+      return st.display !== "none" && st.visibility !== "hidden";
+    }).length;
+
+    const total = cards.length;
+    const texto = total > 0 && visibles !== total ? `${visibles} / ${total} cuentas` : `${visibles || total} cuentas`;
+    if (pill.textContent !== texto) pill.textContent = texto;
   }
 
-  // 5. Transición orgánica al mostrar bloques ocultos con display:none
-  const bodyObs = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      if (m.type !== "attributes" || m.attributeName !== "style") continue;
-      const el = m.target;
-      if (el.style.display && el.style.display !== "none") {
-        el.animate(
-          [
-            { opacity: 0, transform: "translateY(-8px) scale(0.985)" },
-            { opacity: 1, transform: "translateY(0) scale(1)" }
-          ],
-          { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
-      }
+  function programarActualizacionContador() {
+    cancelAnimationFrame(rafId);
+    clearTimeout(timerSync);
+    rafId = requestAnimationFrame(asegurarYActualizarContador);
+    timerSync = setTimeout(asegurarYActualizarContador, 80);
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".btn-filtro-esp, [class*='filtro'], button")) {
+      programarActualizacionContador();
     }
   });
-  bodyObs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.matches("input[type='search'], input[type='text'], [id*='buscar' i]")) {
+      programarActualizacionContador();
+    }
+  });
+
+  // 5. Transición orgánica + vigilancia persistente del contador
+  const bodyObs = new MutationObserver((mutations) => {
+    let tocarContador = false;
+    for (const m of mutations) {
+      if (m.type === "childList") {
+        if (m.target.id !== "filtroCountPill") tocarContador = true;
+      } else if (m.type === "attributes") {
+        const el = m.target;
+        if (m.attributeName === "style" && el.style.display && el.style.display !== "none") {
+          el.animate(
+            [
+              { opacity: 0, transform: "translateY(-8px) scale(0.985)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" }
+            ],
+            { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          );
+        }
+        if (el.closest?.("#userList, .user-list, .filtro-especialidades")) {
+          tocarContador = true;
+        }
+      }
+    }
+    if (tocarContador) programarActualizacionContador();
+  });
+
+  bodyObs.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "hidden"]
+  });
+
+  programarActualizacionContador();
 })();
     
     
