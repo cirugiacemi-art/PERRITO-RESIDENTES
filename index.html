@@ -1449,6 +1449,7 @@
   /* === PARCHE VISUAL PERRITO 2 (MODERNO + ORGÁNICO) === */
 /* === PARCHE DEFINITIVO PERRITO 2 === */
 /* === PARCHE COMPLETO PERRITO (SIN TEMAS · HEADER DINÁMICO · BOTONES A LA DERECHA) === */
+/* === PARCHE COMPLETO PERRITO 2 · CSS === */
 :root {
   --glass-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(255, 255, 255, 0.68);
@@ -1477,23 +1478,22 @@ body::before {
   100% { transform: translate3d(2%, 2%, 0) scale(1.05); }
 }
 
-/* Header: tamaño original + paleta diaria intacta + logo más grande */
+/* Header: respeta paleta diaria + tamaño original + logo más grande */
 header {
   position: relative;
   overflow: hidden;
   padding: 14px 20px !important;
   margin-bottom: 20px !important;
-  background: linear-gradient(135deg, var(--primary, #4169E1), var(--primary-dark, #1D4ED8)) !important;
+  background-color: var(--header-bg, var(--primary, #DC2626)) !important;
+  background-image:
+    radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.14)) !important;
   border: 1px solid var(--glass-border) !important;
   border-radius: 20px !important;
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.2), transparent 60%);
+  content: none !important;
 }
 header img[src*="PERRITO2"],
 header .logo-perrito,
@@ -1538,17 +1538,6 @@ header h1 {
   align-items: center !important;
   gap: 6px !important;
 }
-/* Refuerzo para Post-its, Consultorios, Calendario y Guardiómetro */
-.card-title button[id*="guardar" i],
-.card-title button[id*="save" i],
-.card-title button[onclick*="guardar" i],
-.card-title button[onclick*="Guardar" i],
-.card-title button[onclick*="nueva" i],
-.card-title button[onclick*="Nueva" i],
-.card-title button[onclick*="fecha" i],
-.card-title button[onclick*="Fecha" i] {
-  margin-left: auto !important;
-}
 
 /* Tarjetas + foco activo */
 .card, .juegos-hub {
@@ -1565,8 +1554,8 @@ header h1 {
   box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 .card:focus-within {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent), 0 14px 30px rgba(15, 23, 42, 0.12) !important;
+  border-color: var(--primary, #DC2626) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #DC2626) 22%, transparent), 0 14px 30px rgba(15, 23, 42, 0.12) !important;
 }
 
 /* Scrollbars finos y temáticos */
@@ -1575,16 +1564,16 @@ header h1 {
 .subesp-grid,
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--primary) 45%, #94A3B8) transparent;
+  scrollbar-color: color-mix(in srgb, var(--primary, #DC2626) 45%, #94A3B8) transparent;
 }
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--primary) 45%, #94A3B8);
+  background: color-mix(in srgb, var(--primary, #DC2626) 45%, #94A3B8);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-dark);
+  background: var(--primary-dark, #991B1B);
 }
 
 /* Contador junto a filtros de especialidad */
@@ -1595,9 +1584,9 @@ header h1 {
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: color-mix(in srgb, var(--primary) 12%, #FFFFFF);
-  color: var(--primary-dark);
-  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary, #DC2626) 12%, #FFFFFF);
+  color: var(--primary-dark, #991B1B);
+  border: 1px solid color-mix(in srgb, var(--primary, #DC2626) 30%, transparent);
   margin-left: 6px;
 }
 
@@ -3705,19 +3694,45 @@ function copiarResultado() {
 })();
 
 /////////////////////////////////////////////////////////////////
-(function parcheCompletoPerrito() {
+/////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
+
+/* === PARCHE COMPLETO PERRITO 2 · JS === */
+(function parcheCompletoPerrito2() {
   const header = document.querySelector("header");
 
-  // 1. Halo reactivo en el header (respetando la paleta diaria)
+  // 1. Sincronizar header con la paleta diaria + halo reactivo
+  function aplicarColorDia() {
+    if (!header) return;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const bodyStyle = getComputedStyle(document.body);
+    const primary = (rootStyle.getPropertyValue("--primary") || bodyStyle.getPropertyValue("--primary") || "").trim();
+    const headerBg = (rootStyle.getPropertyValue("--header-bg") || bodyStyle.getPropertyValue("--header-bg") || "").trim();
+    const bgBody = bodyStyle.backgroundColor;
+    const colorElegido = headerBg || primary || (bgBody && bgBody !== "rgba(0, 0, 0, 0)" ? bgBody : "");
+
+    if (colorElegido) {
+      header.style.setProperty("--header-bg", colorElegido);
+    }
+    const actual = getComputedStyle(header).backgroundColor;
+    if (actual) {
+      document.documentElement.style.setProperty("--primary", actual);
+    }
+  }
+
   if (header) {
+    aplicarColorDia();
     header.addEventListener("pointermove", (e) => {
       const r = header.getBoundingClientRect();
       header.style.setProperty("--mx", `${e.clientX - r.left}px`);
       header.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
+    const paletteObs = new MutationObserver(aplicarColorDia);
+    paletteObs.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+    paletteObs.observe(document.body, { attributes: true, attributeFilter: ["style", "class"] });
   }
 
-  // 2. Agrupar botones sueltos de .card-title a la derecha sin pegarlos al título
+  // 2. Agrupar botones sueltos de .card-title a la derecha
   document.querySelectorAll(".card-title").forEach((titleEl) => {
     const extras = Array.from(titleEl.children).filter((el, i) => {
       if (i === 0) return false;
