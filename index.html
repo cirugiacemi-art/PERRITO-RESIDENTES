@@ -1448,14 +1448,15 @@
 
   /* === PARCHE VISUAL PERRITO 2 (MODERNO + ORGÁNICO) === */
 /* === PARCHE DEFINITIVO PERRITO 2 === */
+/* === PARCHE COMPLETO PERRITO (SIN TEMAS · HEADER DINÁMICO · BOTONES A LA DERECHA) === */
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(255, 255, 255, 0.68);
   --ease-organico: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-rebote: cubic-bezier(0.34, 1.48, 0.64, 1);
 }
 
-/* Fondo con halos suaves */
+/* Fondo y halos suaves */
 body {
   background-attachment: fixed !important;
 }
@@ -1476,15 +1477,13 @@ body::before {
   100% { transform: translate3d(2%, 2%, 0) scale(1.05); }
 }
 
-/* Header: conserva tamaño compacto original + logo más grande */
+/* Header: tamaño original + paleta diaria intacta + logo más grande */
 header {
   position: relative;
   overflow: hidden;
-  padding: 12px 18px !important;
-  margin-bottom: 18px !important;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.84), color-mix(in srgb, var(--primary) 84%, #0f172a)) !important;
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  padding: 14px 20px !important;
+  margin-bottom: 20px !important;
+  background: linear-gradient(135deg, var(--primary, #4169E1), var(--primary-dark, #1D4ED8)) !important;
   border: 1px solid var(--glass-border) !important;
   border-radius: 20px !important;
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
@@ -1494,22 +1493,21 @@ header::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.18), transparent 60%);
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.2), transparent 60%);
 }
 header img[src*="PERRITO2"],
 header .logo-perrito,
 body > div > img[alt="PERRITO 2"] {
-  max-height: 132px !important;
+  max-height: 136px !important;
   width: auto !important;
-  transform: scale(1.08);
+  transform: scale(1.1);
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32));
   transition: transform 0.28s var(--ease-rebote);
 }
 header img[src*="PERRITO2"]:hover {
-  transform: scale(1.14) rotate(-1.5deg);
+  transform: scale(1.16) rotate(-1.5deg);
 }
 header h1 {
-  font-size: 1.9rem !important;
   letter-spacing: 0.08em;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
@@ -1518,32 +1516,41 @@ header h1 {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Selector de 3 temas dentro del header */
-.tema-switcher {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  gap: 6px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
+/* Reubicación de botones de Guardar / acciones a la derecha del título */
+.card-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
 }
-.tema-btn {
-  padding: 4px 10px !important;
-  font-size: 0.7rem !important;
-  font-weight: 700 !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.18) !important;
-  color: #F8FAFC !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+.card-title > *:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
 }
-.tema-btn.activo {
-  background: #FDE047 !important;
-  color: #0F172A !important;
-  border-color: #FDE047 !important;
+.card-title .card-acciones-der,
+.card-title .btn-group-row,
+.card-title > button,
+.card-title > div:not(:first-child) {
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+/* Refuerzo para Post-its, Consultorios, Calendario y Guardiómetro */
+.card-title button[id*="guardar" i],
+.card-title button[id*="save" i],
+.card-title button[onclick*="guardar" i],
+.card-title button[onclick*="Guardar" i],
+.card-title button[onclick*="nueva" i],
+.card-title button[onclick*="Nueva" i],
+.card-title button[onclick*="fecha" i],
+.card-title button[onclick*="Fecha" i] {
+  margin-left: auto !important;
 }
 
-/* Tarjetas base + foco activo */
+/* Tarjetas + foco activo */
 .card, .juegos-hub {
   background: var(--glass-bg) !important;
   backdrop-filter: blur(10px);
@@ -1594,51 +1601,6 @@ header h1 {
   margin-left: 6px;
 }
 
-/* 3 Temas */
-body[data-tema="glass-dia"] {
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --glass-border: rgba(255, 255, 255, 0.72);
-}
-
-body[data-tema="guardia-nocturna"] {
-  --glass-bg: rgba(15, 23, 42, 0.88);
-  --glass-border: rgba(148, 163, 184, 0.24);
-}
-body[data-tema="guardia-nocturna"] .card,
-body[data-tema="guardia-nocturna"] .juegos-hub,
-body[data-tema="guardia-nocturna"] .user-card {
-  background: var(--glass-bg) !important;
-  color: #F1F5F9 !important;
-  border-color: var(--glass-border) !important;
-}
-body[data-tema="guardia-nocturna"] .card-title,
-body[data-tema="guardia-nocturna"] .user-info strong { color: #F8FAFC !important; }
-body[data-tema="guardia-nocturna"] .user-info span { color: #94A3B8 !important; }
-body[data-tema="guardia-nocturna"] input,
-body[data-tema="guardia-nocturna"] select,
-body[data-tema="guardia-nocturna"] textarea {
-  background: rgba(30, 41, 59, 0.92) !important;
-  color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.35) !important;
-}
-body[data-tema="guardia-nocturna"] table th {
-  background: #1E293B !important;
-  color: #FDE047 !important;
-}
-body[data-tema="guardia-nocturna"] table td {
-  background: rgba(15, 23, 42, 0.75) !important;
-  color: #E2E8F0 !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
-}
-
-body[data-tema="cemi-editorial"] {
-  --glass-bg: #FAF8F5;
-  --glass-border: #D6D3D1;
-}
-body[data-tema="cemi-editorial"] header {
-  background: linear-gradient(135deg, #1E293B, #1E3A8A) !important;
-}
-
 /* Transición orgánica en despliegues */
 details.subesp-acordeon[open] .subesp-grid {
   animation: desplegarOrganico 0.32s var(--ease-organico) both;
@@ -1660,7 +1622,6 @@ details.subesp-acordeon[open] .subesp-grid {
 button,
 .btn-filtro-esp,
 .mip-chat-chip,
-.tema-btn,
 .conversor-btn {
   position: relative;
   overflow: hidden;
@@ -1672,8 +1633,7 @@ button,
 }
 button:hover,
 .btn-filtro-esp:hover,
-.mip-chat-chip:hover,
-.tema-btn:hover {
+.mip-chat-chip:hover {
   transform: translateY(-2.5px) scale(1.03) !important;
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
   filter: brightness(1.06);
@@ -1683,8 +1643,7 @@ button:hover,
   transform: translateX(2px) translateY(-1px) scale(1.03) !important;
 }
 button::after,
-.btn-filtro-esp::after,
-.tema-btn::after {
+.btn-filtro-esp::after {
   content: "";
   position: absolute;
   top: 0;
@@ -1697,13 +1656,11 @@ button::after,
   pointer-events: none;
 }
 button:hover::after,
-.btn-filtro-esp:hover::after,
-.tema-btn:hover::after {
+.btn-filtro-esp:hover::after {
   left: 140%;
 }
 button:active,
-.btn-filtro-esp:active,
-.tema-btn:active {
+.btn-filtro-esp:active {
   transform: translateY(0) scale(0.96) !important;
 }
 
@@ -3748,10 +3705,10 @@ function copiarResultado() {
 })();
 
 /////////////////////////////////////////////////////////////////
-    (function parcheDefinitivoPerrito2() {
+(function parcheCompletoPerrito() {
   const header = document.querySelector("header");
 
-  // 1. Halo reactivo en el header
+  // 1. Halo reactivo en el header (respetando la paleta diaria)
   if (header) {
     header.addEventListener("pointermove", (e) => {
       const r = header.getBoundingClientRect();
@@ -3760,35 +3717,19 @@ function copiarResultado() {
     });
   }
 
-  // 2. Selector de 3 temas en el header
-  const temas = [
-    { id: "glass-dia", label: "✨ Glass Día" },
-    { id: "guardia-nocturna", label: "🌙 Guardia Nocturna" },
-    { id: "cemi-editorial", label: "📰 CEMI Editorial" }
-  ];
-  const temaGuardado = localStorage.getItem("perrito2_tema") || "glass-dia";
-  document.body.dataset.tema = temaGuardado;
-
-  if (header && !document.getElementById("temaSwitcher")) {
-    const wrap = document.createElement("div");
-    wrap.id = "temaSwitcher";
-    wrap.className = "tema-switcher";
-
-    temas.forEach((t) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tema-btn" + (t.id === temaGuardado ? " activo" : "");
-      btn.textContent = t.label;
-      btn.dataset.tooltip = `Cambiar estética a ${t.label}`;
-      btn.onclick = () => {
-        document.body.dataset.tema = t.id;
-        localStorage.setItem("perrito2_tema", t.id);
-        wrap.querySelectorAll(".tema-btn").forEach((b) => b.classList.toggle("activo", b === btn));
-      };
-      wrap.appendChild(btn);
+  // 2. Agrupar botones sueltos de .card-title a la derecha sin pegarlos al título
+  document.querySelectorAll(".card-title").forEach((titleEl) => {
+    const extras = Array.from(titleEl.children).filter((el, i) => {
+      if (i === 0) return false;
+      return el.tagName === "BUTTON" || el.classList.contains("btn-group-row");
     });
-    header.appendChild(wrap);
-  }
+    if (extras.length > 1 && !titleEl.querySelector(".card-acciones-der")) {
+      const grupo = document.createElement("div");
+      grupo.className = "card-acciones-der";
+      extras.forEach((el) => grupo.appendChild(el));
+      titleEl.appendChild(grupo);
+    }
+  });
 
   // 3. Tooltip flotante único para botones
   const tip = document.createElement("div");
